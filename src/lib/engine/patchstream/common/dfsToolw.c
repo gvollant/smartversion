@@ -402,11 +402,19 @@ void DispMessageForUser(dfwcharpc lpszMessageCaption,dfwcharpc lpszMessagePlain)
 #endif
 }
 
+static UINT GetConvertCodePage()
+{
+#if defined(WDIFSTRM)
+    return CP_UTF8;
+#else
+    return CP_ACP;
+#endif
+}
 
 BOOL ConvertAnsiToUnicodeEx(const char *lpszAnsi, dfwchar * lpszUnicode,
                           dfuLong32 dfUnicodeSize,BOOL fTransformSlashToOperatingSystemCompatibleSlash)
 {
-  return (MultiByteToWideChar(CP_ACP, 0 /*WC_DEFAULTCHAR */ ,
+  return (MultiByteToWideChar(GetConvertCodePage(), 0 /*WC_DEFAULTCHAR */,
                               (LPCSTR) lpszAnsi, -1,
                               (LPWSTR) lpszUnicode, dfUnicodeSize / 1) > 0);
   return TRUE;
@@ -417,7 +425,7 @@ BOOL ConvertUnicodeToAnsiEx(const dfwchar * lpszUnicode, char *lpszAnsi,
 {
   int iRet;
 
-  iRet = WideCharToMultiByte(CP_ACP, 0 /*WC_DEFAULTCHAR */ , lpszUnicode, -1,
+  iRet = WideCharToMultiByte(GetConvertCodePage(), 0 /*WC_DEFAULTCHAR */ , lpszUnicode, -1,
                              lpszAnsi, dfAnsiSize, NULL, NULL);
   return iRet > 0;
 }

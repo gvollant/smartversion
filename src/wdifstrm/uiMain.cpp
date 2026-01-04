@@ -858,7 +858,7 @@ MYOPENFILENAME ofn;
 
     InitOpenFileName((MYOPENFILENAME*)&ofn,guiItem.GetHwndMain(),IDS_TYPEOPENDFS,szFilter,sizeof(szFilter)-1,
                           pszFn,uiSize,NULL,0,0);
-    if (!GetOpenFileName((OPENFILENAME*)&ofn))
+    if (!SvfGetOpenFileNameUnicodeA(&ofn))
         return FALSE;
 
     return TRUE;
@@ -2362,7 +2362,7 @@ BOOL DoExtract(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInfo,BOOL fZipFileBuil
         ofn.lpstrDefExt="zip";
         //ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_HIDEREADONLY;
         ofn.Flags = OFN_PATHMUSTEXIST | OFN_OVERWRITEPROMPT | OFN_HIDEREADONLY;
-        if (!GetSaveFileName((OPENFILENAME*)&ofn))
+        if (!SvfGetSaveFileNameUnicodeA(&ofn))
             return FALSE;
     }
     else
@@ -3354,7 +3354,7 @@ DWORD dwszFileSizeInTchar;
                           lpszFiles,dwszFileSizeInTchar,NULL,0,0);
     ofn.Flags |= OFN_ALLOWMULTISELECT|OFN_EXPLORER;
     ofn.lpstrInitialDir = GetCurrentDirectory();
-    if (!GetOpenFileName((OPENFILENAME*)&ofn))
+    if (!SvfGetOpenFileNameUnicodeA(&ofn))
     {
         DfsFree(lpszFiles);
         return FALSE;
@@ -3969,7 +3969,7 @@ BOOL fFirst=TRUE;
     InitOpenFileName((MYOPENFILENAME*)&ofn,hDlg,IDS_TYPEOPENALL,szFilter,sizeof(szFilter)-1,
                           szFiles,sizeof(szFiles)/sizeof(TCHAR),NULL,0,0);
     ofn.Flags |= OFN_ALLOWMULTISELECT|OFN_EXPLORER;
-    if (!GetOpenFileName((OPENFILENAME*)&ofn))
+    if (!SvfGetOpenFileNameUnicode(&ofn))
         return FALSE;
 
     ClearFileToAddArrayWithDelete(&(pADDCONTENTDFSDLGParam->ftaArray),TRUE,FALSE);
@@ -4380,7 +4380,7 @@ BOOL DoNewDfs(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInfo,LRUMENU &lrum,FILE
                               szFileNameDfs,MAX_PATH,NULL,0,0);
         ofn.Flags = OFN_PATHMUSTEXIST | OFN_OVERWRITEPROMPT | OFN_HIDEREADONLY;
         ofn.lpstrDefExt="svf";
-        if (!GetSaveFileName((OPENFILENAME*)&ofn))
+        if (!SvfGetSaveFileNameUnicodeA(&ofn))
             fRet= FALSE;
 
         if (fRet)
@@ -5147,7 +5147,7 @@ BOOL DoGenerateSubDfsUserSelected(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInf
     #ifdef _DEBUG
     lstrcpy(szFileNameDfs,"g:\\gil\\tstsubdfs.svf");
     #else
-    if (!GetSaveFileName((OPENFILENAME*)&ofn))
+    if (!SvfGetSaveFileNameUnicodeA(&ofn))
     {
         fRet= FALSE;
         fCancelDlg=TRUE;
@@ -5303,7 +5303,7 @@ BOOL DoAppendSvfToSvf(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInfo,LRUMENU &l
 
             InitOpenFileName((MYOPENFILENAME*)&ofn,guiItem.GetHwndMain(),IDS_TYPEOPENDFS,szFilter,sizeof(szFilter)-1,
                                 szOpenFileName,MAX_PATH,NULL,0,0);
-            if (!GetOpenFileName((OPENFILENAME*)&ofn))
+            if (!SvfGetOpenFileNameUnicodeA(&ofn))
                 return FALSE;
         }
 
@@ -6465,6 +6465,10 @@ BOOL VERSIONPROPERTIESDLG::DlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARA
                                 DfsFree(pVersionPropertiesDlgParam->lpName);
                             dfAlloc=(GetWindowTextLength(GetDlgItem(hDlg,IDC_EDITVERSIONNAME))*
                                               sizeof(TCHAR))+0x10;
+
+                            WCHAR pNameW[0x500];
+                            GetDlgItemTextW(hDlg, IDC_EDITVERSIONNAME, pNameW, sizeof(pNameW)/sizeof(WCHAR));
+
                             pVersionPropertiesDlgParam->lpName = (LPTSTR)DfsMalloc(dfAlloc*2);
 
                             GetDlgItemText(hDlg,IDC_EDITVERSIONNAME,pVersionPropertiesDlgParam->lpName,dfAlloc);
@@ -7247,7 +7251,7 @@ BOOL fRet=TRUE;
     {
         InitOpenFileName((MYOPENFILENAME*)&ofn,guiItem.GetHwndMain(),IDS_TYPEOPENZIP,szFilter,sizeof(szFilter)-1,
                             szZipFileName,MAX_PATH,NULL,0,0);
-        if (!GetOpenFileName((OPENFILENAME*)&ofn))
+        if (!SvfGetOpenFileNameUnicodeA(&ofn))
             return FALSE;
         lpszZipFile = szZipFileName;
     }
@@ -7275,7 +7279,7 @@ BOOL fRet=TRUE;
     {
         InitOpenFileName((MYOPENFILENAME*)&ofn,guiItem.GetHwndMain(),IDS_TYPEOPENZIP,szFilter,sizeof(szFilter)-1,
                             szZipFileName,MAX_PATH,NULL,0,0);
-        if (!GetOpenFileName((OPENFILENAME*)&ofn))
+        if (!SvfGetOpenFileNameUnicodeA(&ofn))
             return FALSE;
         lpszZipFile = szZipFileName;
     }
