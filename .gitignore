@@ -30,3 +30,18 @@
 *.exe
 *.out
 *.app
+
+# Download external
+external
+rbldext
+newext
+
+# Build
+bin
+obj
+project\vstudio\Win32
+project\vstudio\x64
+project\vstudio\ARM64
+project\vstudio\pkgARM64
+project\vstudio\pkgWin32
+project\vstudio\pkgx64
