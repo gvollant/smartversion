@@ -101,9 +101,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\common\tuklib_progname.c" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\check.c" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc32_fast.c" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc32_table.c" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc64_fast.c" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc64_table.c" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\sha256.c" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\common\alone_decoder.c" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\common\alone_encoder.c" />
@@ -302,11 +300,15 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\common\tuklib_progname.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\api\lzma.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\check.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc32_arm64.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc32_loongarch.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc32_table_be.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc32_table_le.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc64_table_be.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc64_table_le.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc_common.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc_macros.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc_x86_clmul.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\common\alone_decoder.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\common\block_decoder.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\common\block_encoder.h" />

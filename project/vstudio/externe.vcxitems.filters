@@ -339,13 +339,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc32_fast.c">
       <Filter>xz\src\liblzma\check</Filter>
     </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc32_table.c">
-      <Filter>xz\src\liblzma\check</Filter>
-    </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc64_fast.c">
-      <Filter>xz\src\liblzma\check</Filter>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc64_table.c">
       <Filter>xz\src\liblzma\check</Filter>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\sha256.c">
@@ -1147,6 +1141,18 @@
     </ClInclude>
     <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\zlib\crc32.h">
       <Filter>zlib</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc_common.h">
+      <Filter>xz\src\liblzma\check</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc_x86_clmul.h">
+      <Filter>xz\src\liblzma\check</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc32_arm64.h">
+      <Filter>xz\src\liblzma\check</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)..\..\external\xz\src\liblzma\check\crc32_loongarch.h">
+      <Filter>xz\src\liblzma\check</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

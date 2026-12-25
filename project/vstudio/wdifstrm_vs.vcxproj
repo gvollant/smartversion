@@ -74,7 +74,7 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Template|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Template|ARM'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
@@ -84,7 +84,7 @@
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseDebugInfo|ARM'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
@@ -96,7 +96,7 @@
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
@@ -108,65 +108,65 @@
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
     <WindowsSDKDesktopARMSupport>true</WindowsSDKDesktopARMSupport>
     <WindowsSDKDesktopARM64Support>true</WindowsSDKDesktopARM64Support>
     <WholeProgramOptimization>true</WholeProgramOptimization>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Template|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Template|ARM64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseDebugInfo|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseDebugInfo|ARM64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
     <WindowsSDKDesktopARMSupport>true</WindowsSDKDesktopARMSupport>
     <WindowsSDKDesktopARM64Support>true</WindowsSDKDesktopARM64Support>
     <WholeProgramOptimization>true</WholeProgramOptimization>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -410,6 +410,7 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <CompileAs>Default</CompileAs>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -459,6 +460,7 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <CompileAs>Default</CompileAs>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -507,6 +509,7 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <CompileAs>Default</CompileAs>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;WIN64;WINX64;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -555,6 +558,7 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <CompileAs>Default</CompileAs>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;WIN64;WINX64;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -599,6 +603,7 @@
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <CompileAs>Default</CompileAs>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -644,6 +649,7 @@
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <CompileAs>Default</CompileAs>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -690,6 +696,7 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <CompileAs>Default</CompileAs>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>_DEBUG;WIN64;WINX64;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -734,6 +741,7 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <CompileAs>Default</CompileAs>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>_DEBUG;WIN64;WINX64;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -780,6 +788,7 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <CompileAs>Default</CompileAs>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -829,6 +838,7 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <CompileAs>Default</CompileAs>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -879,6 +889,7 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <CompileAs>Default</CompileAs>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;WIN64;WINX64;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -927,6 +938,7 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <CompileAs>Default</CompileAs>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;WIN64;WINX64;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -949,24 +961,28 @@
     <Link />
     <ClCompile>
       <AdditionalIncludeDirectories>..\..\src\wdifstrm;..\..\external;..\..\external\xz\src\liblzma\api;..\..\external\xz\msvc;..\..\external\xz\lib;..\..\external\xz\windows\vs2019;..\..\external\xz\windows\vs2022;..\..\external\xz\windows;..\..\external\xz\src\common;..\..\external\xz\src\liblzma\common;..\..\external\xz\src\liblzma\check;..\..\external\xz\src\liblzma\rangecoder;..\..\external\xz\src\liblzma\lz;..\..\external\xz\src\liblzma\lzma;..\..\external\xz\src\liblzma\delta;..\..\external\xz\src\liblzma\simple;..\..\external\zlib;..\..\external\bzip;..\..\external\lzham;..\..\external\lzham\include;..\..\external\lzham\lzhamdecomp;..\..\external\lzham\lzhamcomp;..\..\external\fastlzlib;..\..\external\fastlzlib\lz4;..\..\external\zstd\lib;..\..\external\zstd\lib\dictBuilder;..\..\external\zstd\lib\common;..\..\external\xz-embedded\include\linux;..\..\src\lib\hash;..\..\src\misc\minizip;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Template|ARM'">
     <Link />
     <ClCompile>
       <AdditionalIncludeDirectories>..\..\src\wdifstrm;..\..\external;..\..\external\xz\src\liblzma\api;..\..\external\xz\msvc;..\..\external\xz\lib;..\..\external\xz\windows\vs2019;..\..\external\xz\windows\vs2022;..\..\external\xz\windows;..\..\external\xz\src\common;..\..\external\xz\src\liblzma\common;..\..\external\xz\src\liblzma\check;..\..\external\xz\src\liblzma\rangecoder;..\..\external\xz\src\liblzma\lz;..\..\external\xz\src\liblzma\lzma;..\..\external\xz\src\liblzma\delta;..\..\external\xz\src\liblzma\simple;..\..\external\zlib;..\..\external\bzip;..\..\external\lzham;..\..\external\lzham\include;..\..\external\lzham\lzhamdecomp;..\..\external\lzham\lzhamcomp;..\..\external\fastlzlib;..\..\external\fastlzlib\lz4;..\..\external\zstd\lib;..\..\external\zstd\lib\dictBuilder;..\..\external\zstd\lib\common;..\..\external\xz-embedded\include\linux;..\..\src\lib\hash;..\..\src\misc\minizip;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Template|x64'">
     <Link />
     <ClCompile>
       <AdditionalIncludeDirectories>..\..\src\wdifstrm;..\..\external;..\..\external\xz\src\liblzma\api;..\..\external\xz\msvc;..\..\external\xz\lib;..\..\external\xz\windows\vs2019;..\..\external\xz\windows\vs2022;..\..\external\xz\windows;..\..\external\xz\src\common;..\..\external\xz\src\liblzma\common;..\..\external\xz\src\liblzma\check;..\..\external\xz\src\liblzma\rangecoder;..\..\external\xz\src\liblzma\lz;..\..\external\xz\src\liblzma\lzma;..\..\external\xz\src\liblzma\delta;..\..\external\xz\src\liblzma\simple;..\..\external\zlib;..\..\external\bzip;..\..\external\lzham;..\..\external\lzham\include;..\..\external\lzham\lzhamdecomp;..\..\external\lzham\lzhamcomp;..\..\external\fastlzlib;..\..\external\fastlzlib\lz4;..\..\external\zstd\lib;..\..\external\zstd\lib\dictBuilder;..\..\external\zstd\lib\common;..\..\external\xz-embedded\include\linux;..\..\src\lib\hash;..\..\src\misc\minizip;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Template|ARM64'">
     <Link />
     <ClCompile>
       <AdditionalIncludeDirectories>..\..\src\wdifstrm;..\..\external;..\..\external\xz\src\liblzma\api;..\..\external\xz\msvc;..\..\external\xz\lib;..\..\external\xz\windows\vs2019;..\..\external\xz\windows\vs2022;..\..\external\xz\windows;..\..\external\xz\src\common;..\..\external\xz\src\liblzma\common;..\..\external\xz\src\liblzma\check;..\..\external\xz\src\liblzma\rangecoder;..\..\external\xz\src\liblzma\lz;..\..\external\xz\src\liblzma\lzma;..\..\external\xz\src\liblzma\delta;..\..\external\xz\src\liblzma\simple;..\..\external\zlib;..\..\external\bzip;..\..\external\lzham;..\..\external\lzham\include;..\..\external\lzham\lzhamdecomp;..\..\external\lzham\lzhamcomp;..\..\external\fastlzlib;..\..\external\fastlzlib\lz4;..\..\external\zstd\lib;..\..\external\zstd\lib\dictBuilder;..\..\external\zstd\lib\common;..\..\external\xz-embedded\include\linux;..\..\src\lib\hash;..\..\src\misc\minizip;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
