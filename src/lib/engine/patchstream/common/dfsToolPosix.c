@@ -575,6 +575,9 @@ int CompareUnicodeAndAnsiString(dfwcharpc str1,const char* lpszAnsi,BOOL fCaseSe
 }
 
 
+void InitConsole()
+{
+}
 
     unsigned long dfPhysicalMemoryKBvalue=0;
 

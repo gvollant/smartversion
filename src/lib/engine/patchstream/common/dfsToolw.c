@@ -274,6 +274,11 @@ BOOL IsUnicodeApiSupported()
   return fUnicodeSupported ;
 }
 
+void InitConsole()
+{
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+}
 
 #ifdef DIFSTRM_USING_WINRT_API
 
