@@ -2017,6 +2017,146 @@ BOOL FreeUnicodeConverted(STRCONVERTANSITOUNICODE* pStrConvertAnsiToUnicode,
     return TRUE;
 }
 
+#define svf_my_max(a,b) (((DWORD(a))>(DWORD(b)))?(DWORD(a)):(DWORD(b)))
+
+static WCHAR* svf_utf8_to_utf16(const char* s, DWORD maxalloc=0)
+{
+    if (!s) return NULL;
+    int len = MultiByteToWideChar(CP_UTF8, 0, s, -1, NULL, 0);
+    if (len <= 0) return NULL;
+    WCHAR* out = (WCHAR*)malloc(svf_my_max(len,maxalloc) * sizeof(WCHAR));
+    MultiByteToWideChar(CP_UTF8, 0, s, -1, out, len);
+    return out;
+}
+
+static WCHAR* svf_utf8_filter_to_utf16(const char* filter)
+{
+    if (!filter) return NULL;
+
+    const char* p = filter;
+    int totalWchars = 0;
+
+    for (;;)
+    {
+        int len = (int)strlen(p);
+        if (len == 0)
+        {
+            totalWchars += 1;
+            if (p[0] == '\0' && p[1] == '\0')
+                break;
+            p += 1;
+            continue;
+        }
+
+        int wlen = MultiByteToWideChar(CP_UTF8, 0, p, len + 1, NULL, 0);
+        if (wlen <= 0) return NULL;
+        totalWchars += wlen;
+        p += len + 1;
+    }
+
+    WCHAR* out = (WCHAR*)malloc(totalWchars * sizeof(WCHAR));
+    if (!out) return NULL;
+
+    p = filter;
+    WCHAR* w = out;
+
+    for (;;)
+    {
+        int len = (int)strlen(p);
+        if (len == 0)
+        {
+            *w++ = L'\0';
+            if (p[0] == '\0' && p[1] == '\0')
+                break;
+            p += 1;
+            continue;
+        }
+
+        int wlen = MultiByteToWideChar(CP_UTF8, 0, p, len + 1, w,
+                                       totalWchars - (int)(w - out));
+        if (wlen <= 0)
+        {
+            free(out);
+            return NULL;
+        }
+        w += wlen;
+        p += len + 1;
+    }
+
+    return out;
+}
+
+static char* svf_utf16_to_utf8(const WCHAR* s, DWORD maxalloc = 0)
+{
+    if (!s) return NULL;
+    int len = WideCharToMultiByte(CP_UTF8, 0, s, -1, NULL, 0, NULL, NULL);
+    if (len <= 0) return NULL;
+    char* out = (char*)malloc(svf_my_max(len, maxalloc));
+    WideCharToMultiByte(CP_UTF8, 0, s, -1, out, len, NULL, NULL);
+    return out;
+}
+
+BOOL SvfGetOpenSaveFileNameUnicodeA(MYOPENFILENAMEA* ofnA, BOOL Save)
+{
+    if (!ofnA) return FALSE;
+    if (!IsUnicodeSupported())
+      return Save ? GetSaveFileNameA((OPENFILENAMEA*)ofnA) : GetOpenFileNameA((OPENFILENAMEA*)ofnA);
+
+    // Convert input strings to UTF‑16
+    WCHAR* filterW = svf_utf8_filter_to_utf16(ofnA->lpstrFilter);
+    WCHAR* fileW   = svf_utf8_to_utf16(ofnA->lpstrFile, ofnA->nMaxFile);
+    WCHAR* titleW  = svf_utf8_to_utf16(ofnA->lpstrTitle);
+    WCHAR* initDirW = svf_utf8_to_utf16(ofnA->lpstrInitialDir);
+
+    OPENFILENAMEW ofnW = {0};
+    ofnW.lStructSize = sizeof(ofnW);
+    ofnW.hwndOwner = ofnA->hwndOwner;
+    ofnW.hInstance = ofnA->hInstance;
+    ofnW.lpstrFilter = filterW;
+    ofnW.lpstrFile = fileW;
+    ofnW.nMaxFile = ofnA->nMaxFile;
+    ofnW.lpstrTitle = titleW;
+    ofnW.lpstrInitialDir = initDirW;
+    ofnW.Flags = ofnA->Flags;
+    ofnW.lpstrDefExt = svf_utf8_to_utf16(ofnA->lpstrDefExt);
+
+    BOOL result = Save ? GetSaveFileNameW((OPENFILENAMEW*)&ofnW) : GetOpenFileNameW((OPENFILENAMEW*)&ofnW);
+
+    if (result)
+    {
+        // Convert returned file path back to UTF‑8
+        char* fileUtf8 = svf_utf16_to_utf8(ofnW.lpstrFile);
+
+        // Copy back into caller buffer (truncated if needed)
+        if (fileUtf8)
+        {
+            strncpy(ofnA->lpstrFile, fileUtf8, ofnA->nMaxFile - 1);
+            ofnA->lpstrFile[ofnA->nMaxFile - 1] = '\0';
+            free(fileUtf8);
+        }
+    }
+
+    // Cleanup
+    free(filterW);
+    free(fileW);
+    free(titleW);
+    free(initDirW);
+    free((void*)ofnW.lpstrDefExt);
+
+    return result;
+}
+
+BOOL SvfGetOpenFileNameUnicodeA(MYOPENFILENAMEA* ofnA)
+{
+    return SvfGetOpenSaveFileNameUnicodeA(ofnA, FALSE);
+}
+
+BOOL SvfGetSaveFileNameUnicodeA(MYOPENFILENAMEA* ofnA)
+{
+    return SvfGetOpenSaveFileNameUnicodeA(ofnA, TRUE);
+}
+
+
 BOOL GetMyOpenSaveFileName(MYOPENFILENAME* pofn,BOOL fSave)
 {
     BOOL fRet;
@@ -2025,9 +2165,9 @@ BOOL GetMyOpenSaveFileName(MYOPENFILENAME* pofn,BOOL fSave)
     if (!fIsUnicodeSupported)
     {
         if (!fSave)
-            fRet = GetOpenFileName((OPENFILENAME*)pofn);
+            fRet = SvfGetOpenFileNameUnicodeA(pofn);
         else
-            fRet = GetSaveFileName((OPENFILENAME*)pofn);
+            fRet = SvfGetOpenFileNameUnicodeA(pofn);
     }/*
     else
     {
@@ -2089,7 +2229,7 @@ BOOL GetMyOpenSaveFileName(MYOPENFILENAME* pofn,BOOL fSave)
 BOOL GetMyOpenFileName(MYOPENFILENAME* pofn)
 {
     pofn->Flags|= OFN_ENABLESIZING;
-    //return GetOpenFileName((OPENFILENAME*)pofn);
+    //return SvfGetOpenFileNameUnicodeA(pofn);
     return GetMyOpenSaveFileName(pofn,FALSE);
 }
 

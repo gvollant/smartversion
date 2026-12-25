@@ -141,6 +141,8 @@ BOOL ConvertNum64ToUnformattedStrAnsi(dfuLong64 dfNum,char* szAnsi, dfuLong32 df
 
 BOOL ConvertNum64ToUnformattedStrUnicode(dfuLong64 dfNum,dfwchar* szUnicode, dfuLong32 dfBufSize,dfuLong32 dfMinimalTextSize);
 
+void InitConsole();
+
 dfuLong32 SVFAPI GetPhysicalMemoryKb();
 
 #if defined(_TCHAR_DEFINED) && defined(UNICODE)

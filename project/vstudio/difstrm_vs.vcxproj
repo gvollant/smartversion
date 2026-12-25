@@ -82,6 +82,9 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="difstrm.rc" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{83C862DC-2019-4B36-A219-486E9319C76A}</ProjectGuid>
     <RootNamespace>difstrm_vs</RootNamespace>

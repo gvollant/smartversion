@@ -237,6 +237,9 @@ void InitOpenFileName(MYOPENFILENAME * pofn,HWND hWnd,
                     LPTSTR lpstrFile,DWORD dwSizeFile,
                     LPTSTR lpCapt=NULL,WORD wIdCapt=0,int szCapt=0);
 
+BOOL SvfGetOpenFileNameUnicodeA(MYOPENFILENAMEA* ofnA);
+BOOL SvfGetSaveFileNameUnicodeA(MYOPENFILENAMEA* ofnA);
+
 /**************************************************************************/
 
 void SetMUResourceBase(HINSTANCE hInstLangResNew,WORD wIndexStringResNew=0);

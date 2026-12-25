@@ -3133,6 +3133,8 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 
 
     SetErrorMode(SEM_NOALIGNMENTFAULTEXCEPT);   // FOR RISC and ia64
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
     //if (SkipDumpCrashInCommandLine(lpCmdLine))
     //    InstallDumperHandler("SmartVersionGui");
 

@@ -3214,6 +3214,7 @@ int retTryCustomMain;
 
 
     SetErrorMode(SEM_NOALIGNMENTFAULTEXCEPT);   // FOR RISC and ia64
+    InitConsole();
 
     DfsCrc32(0,(BYTE*)" ",1); // init CRC32
 
