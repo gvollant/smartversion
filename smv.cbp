@@ -488,12 +488,21 @@
 		<Unit filename="external/xz/src/liblzma/check/check.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="external/xz/src/liblzma/check/check.h" />
+		<Unit filename="external/xz/src/liblzma/check/crc32_arm64.h" />
 		<Unit filename="external/xz/src/liblzma/check/crc32_fast.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="external/xz/src/liblzma/check/crc32_loongarch.h" />
+		<Unit filename="external/xz/src/liblzma/check/crc32_table_be.h" />
+		<Unit filename="external/xz/src/liblzma/check/crc32_table_le.h" />
 		<Unit filename="external/xz/src/liblzma/check/crc64_fast.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="external/xz/src/liblzma/check/crc64_table_be.h" />
+		<Unit filename="external/xz/src/liblzma/check/crc64_table_le.h" />
+		<Unit filename="external/xz/src/liblzma/check/crc_common.h" />
+		<Unit filename="external/xz/src/liblzma/check/crc_x86_clmul.h" />
 		<Unit filename="external/xz/src/liblzma/check/sha256.c">
 			<Option compilerVar="CC" />
 		</Unit>
