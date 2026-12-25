@@ -121,48 +121,48 @@ defined(BOOST_IOSTREAMS_HAS_LARGE_FILE_EXTENSIONS)
 
 static inline void* my_mmap(void *addr, dfuIntPtr len, int prot, int flags, int fildes, dfuLong64 off)
 {
-	return mmap64(addr, len, prot, flags, fildes, off);
+    return mmap64(addr, len, prot, flags, fildes, off);
 }
 
 
 static inline int my_ftruncate(int fd, dfuLong64 length)
 {
-	return ftruncate64(fd, length);
+    return ftruncate64(fd, length);
 }
 
 static inline DIFSTRM_OFF_T_TYPE my_lseek(int fd, DIFSTRM_OFF_T_TYPE offset, int whence)
 {
-	return lseek64(fd, offset, whence);
+    return lseek64(fd, offset, whence);
 }
 
 #define my_stat_struct stat64
 static inline int my_stat(const char *pathname, struct my_stat_struct *buf)
 {
-	return stat64(pathname, buf);
+    return stat64(pathname, buf);
 }
 
 #else
 
 static inline void* my_mmap(void *addr, dfuIntPtr len, int prot, int flags, int fildes, dfuLong64 off)
 {
-	return mmap(addr, len, prot, flags, fildes, off);
+    return mmap(addr, len, prot, flags, fildes, off);
 }
 
 
 static inline int my_ftruncate(int fd, dfuLong64 length)
 {
-	return ftruncate(fd, length);
+    return ftruncate(fd, length);
 }
 
 static inline DIFSTRM_OFF_T_TYPE my_lseek(int fd, DIFSTRM_OFF_T_TYPE offset, int whence)
 {
-	return lseek(fd, offset, whence);
+    return lseek(fd, offset, whence);
 }
 
 #define my_stat_struct stat
 static inline int my_stat(const char *pathname, struct my_stat_struct *buf)
 {
-	return stat(pathname, buf);
+    return stat(pathname, buf);
 }
 #endif
 /*
@@ -662,10 +662,10 @@ LOWLEVELFILE diskOpenLowLevel(dfwcharpc FileName, TYPEOPEN TypeOpen,
           pLowLevelIntern->pvfio=NULL;
 
           llfRet = (LOWLEVELFILE) pLowLevelIntern;
-		  if (TypeOpen==OPEN_CREATE)
-		  {
-			  my_ftruncate(iOpen, 0);
-		  }
+          if (TypeOpen==OPEN_CREATE)
+          {
+              my_ftruncate(iOpen, 0);
+          }
       }
   }
     return llfRet;
@@ -988,11 +988,11 @@ BOOL SVFAPI SetTempDirectorySystemChar(const char* lpDirectory,dfuLong32 dfSizeB
 
 BOOL SVFAPI GetTempDirectorySystem(dfwcharp lpDirectory,dfuLong32 dfSizeBufferinwChar)
 {
-	if (szTempDir[0]==0)
-		DfUnicodeStrcpy(lpDirectory,GetUnicodeStringDot());
-	else {
-		ConvertAnsiToUnicode(szTempDir,lpDirectory,dfSizeBufferinwChar);
-	}
+    if (szTempDir[0]==0)
+        DfUnicodeStrcpy(lpDirectory,GetUnicodeStringDot());
+    else {
+        ConvertAnsiToUnicode(szTempDir,lpDirectory,dfSizeBufferinwChar);
+    }
     return TRUE;
 }
 
@@ -1085,7 +1085,7 @@ BOOL SVFAPI MyDeleteFile(dfwcharpc lpFileName, H_ERROR_INFO * pei)
     char *szAnsiFileName;
 
     if (IsFileNameForMemorySpace(lpFileName))
-	  return DeleteTempFile(lpFileName, pei);
+      return DeleteTempFile(lpFileName, pei);
 
     szAnsiFileName = BuildWorkableAnsiBufferForUnicodeString(szStdAnsiConvertBuffer,STD_BUF_CHARCNV,lpFileName,TRUE);
 
@@ -1230,8 +1230,8 @@ BOOL SVFAPI GetTemporaryFilename(dfwcharpc lpTreeLetter,dfwcharp lpBuffer, dfuLo
 BOOL SVFAPI SvfGetTempFileName(dfwcharpc lpPathName,dfwcharpc lpPrefixString,dfuLong32 uUnique,dfwcharp lpTempFileName)
 {
 #ifdef DEV_MOBILE
-	BOOL retValue = GetTempMemoryTmpFileName(lpTempFileName, 0x100, 0);
-	return retValue;
+    BOOL retValue = GetTempMemoryTmpFileName(lpTempFileName, 0x100, 0);
+    return retValue;
 #else
     char szTemp[256];
     char* result_temp;
@@ -1270,27 +1270,27 @@ BOOL SVFAPI GetCanonicalFileName(dfwcharpc FileName,
 BOOL SVFAPI SvfMoveFile(dfwcharpc szOldName,dfwcharpc szNewName)
 {
 
-	if (IsFileNameForMemorySpace(szOldName) || (IsFileNameForMemorySpace(szNewName)))
-	{
-		return myRenameFile(szOldName, szNewName, NULL);
-	}
+    if (IsFileNameForMemorySpace(szOldName) || (IsFileNameForMemorySpace(szNewName)))
+    {
+        return myRenameFile(szOldName, szNewName, NULL);
+    }
 
-	char szStdAnsiOldConvertBuffer[STD_BUF_CHARCNV + 1];
-	char szStdAnsiNewConvertBuffer[STD_BUF_CHARCNV + 1];
-	BOOL fRet = FALSE;
-	char *szAnsiOldFileName = BuildWorkableAnsiBufferForUnicodeString(szStdAnsiOldConvertBuffer, STD_BUF_CHARCNV, szOldName, TRUE);
-	char *szAnsiNewFileName = BuildWorkableAnsiBufferForUnicodeString(szStdAnsiNewConvertBuffer, STD_BUF_CHARCNV, szNewName, TRUE);
+    char szStdAnsiOldConvertBuffer[STD_BUF_CHARCNV + 1];
+    char szStdAnsiNewConvertBuffer[STD_BUF_CHARCNV + 1];
+    BOOL fRet = FALSE;
+    char *szAnsiOldFileName = BuildWorkableAnsiBufferForUnicodeString(szStdAnsiOldConvertBuffer, STD_BUF_CHARCNV, szOldName, TRUE);
+    char *szAnsiNewFileName = BuildWorkableAnsiBufferForUnicodeString(szStdAnsiNewConvertBuffer, STD_BUF_CHARCNV, szNewName, TRUE);
 
-	if ((szAnsiOldFileName != NULL) && (szAnsiNewFileName != NULL))
-	{
-		fRet = (rename(szAnsiOldFileName,szAnsiNewFileName) == 0) ? TRUE : FALSE;
-	}
+    if ((szAnsiOldFileName != NULL) && (szAnsiNewFileName != NULL))
+    {
+        fRet = (rename(szAnsiOldFileName,szAnsiNewFileName) == 0) ? TRUE : FALSE;
+    }
 
-	if ((szAnsiOldFileName != NULL) && (szAnsiOldFileName != szStdAnsiOldConvertBuffer))
-		DfsFree(szAnsiOldFileName);
+    if ((szAnsiOldFileName != NULL) && (szAnsiOldFileName != szStdAnsiOldConvertBuffer))
+        DfsFree(szAnsiOldFileName);
 
-	if ((szAnsiNewFileName != NULL) && (szAnsiNewFileName != szStdAnsiNewConvertBuffer))
-		DfsFree(szAnsiNewFileName);
+    if ((szAnsiNewFileName != NULL) && (szAnsiNewFileName != szStdAnsiNewConvertBuffer))
+        DfsFree(szAnsiNewFileName);
     return fRet;
 }
 

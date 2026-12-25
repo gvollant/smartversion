@@ -608,14 +608,14 @@ LOWLEVELFILE memOpenOrBuildPermanentLowLevel(dfwcharpc FileName, TYPEOPEN TypeOp
             vfiAdd.pvfii->Buf=(dfbytep)bufPermanent;
             vfiAdd.pvfii->fIsPermanentReadOnlyBuffer=TRUE;
             vfiAdd.pvfii->posLastWrite = dfProjectedSize;
-			vfiAdd.pvfii->allocatedBufSize = 0;
+            vfiAdd.pvfii->allocatedBufSize = 0;
         }
         else
         {
             vfiAdd.pvfii->Buf=(dfbytep)DfsMalloc((size_t)(dfProjectedSize+1));
             vfiAdd.pvfii->fIsPermanentReadOnlyBuffer=FALSE;
             vfiAdd.pvfii->posLastWrite = 0;
-			vfiAdd.pvfii->allocatedBufSize = (size_t)(dfProjectedSize + 1);
+            vfiAdd.pvfii->allocatedBufSize = (size_t)(dfProjectedSize + 1);
         }
 
         vfiAdd.pvfii->pVirtualFileDate = NULL;
@@ -744,7 +744,7 @@ BOOL memRenameFile(dfwcharpc lpFileName, dfwcharpc lpszCopyFileName, H_ERROR_INF
     BOOL fRet;
     STATIC_ARRAY_C sacVirtualFileNameSpace=GetSacVirtualFileNameSpace();
 
-	VIRTUALFILEITEM* pVfiFile;
+    VIRTUALFILEITEM* pVfiFile;
     vfiSearchInfo.dfVirtualFileName = lpFileName;
     vfiSearch.pvfii = &vfiSearchInfo;
 
@@ -755,8 +755,8 @@ BOOL memRenameFile(dfwcharpc lpFileName, dfwcharpc lpszCopyFileName, H_ERROR_INF
         RELEASE_MUTEX;
         return FALSE;
     }
-	pVfiFile = (VIRTUALFILEITEM*)GetElemPtrSA(sacVirtualFileNameSpace, dwPosItem);
-	// todo : recycle all data possible
+    pVfiFile = (VIRTUALFILEITEM*)GetElemPtrSA(sacVirtualFileNameSpace, dwPosItem);
+    // todo : recycle all data possible
     fRet = DeleteElemSA(sacVirtualFileNameSpace,dwPosItem,1);
 
 
@@ -785,60 +785,60 @@ static dfuIntPtr memCheckSizeRead(LOWLEVELINTERNAL* pLowLevelIntern, dfuIntPtr s
 
 size_t idealBufSizeFor(size_t needed)
 {
-	size_t step = 0x200;
-	while (step <= needed)
-		step *= 2;
-	return step;
+    size_t step = 0x200;
+    while (step <= needed)
+        step *= 2;
+    return step;
 }
 
 static dfuIntPtr memCheckSizeWrite(LOWLEVELINTERNAL* pLowLevelIntern, dfuIntPtr size)
 {
-	if ((pLowLevelIntern->pvfio->pos + size)>pLowLevelIntern->pvfio->pvfi->dfFileSize)
-	{
-		if (pLowLevelIntern->pvfio->pvfi->fIsPermanentReadOnlyBuffer)
-			size = (dfuIntPtr)(pLowLevelIntern->pvfio->pvfi->dfFileSize - pLowLevelIntern->pvfio->pos);
-		else if (pLowLevelIntern->pvfio->pvfi->allocatedBufSize > (pLowLevelIntern->pvfio->pos + size))
-		{
-			pLowLevelIntern->pvfio->pvfi->dfFileSize = pLowLevelIntern->pvfio->pos + size;
-		}
-		else
-		{
-			size_t ideal_size = (size_t)idealBufSizeFor((size_t)(pLowLevelIntern->pvfio->pos + size));
-			void * newBuf = DfsRealloc(pLowLevelIntern->pvfio->pvfi->Buf, ideal_size);
-			if (newBuf == NULL)
-			{
-				size = (dfuIntPtr)(pLowLevelIntern->pvfio->pvfi->dfFileSize - pLowLevelIntern->pvfio->pos);
-			}
-			else
-			{
-				pLowLevelIntern->pvfio->pvfi->Buf = newBuf;
-				pLowLevelIntern->pvfio->pvfi->dfFileSize = pLowLevelIntern->pvfio->pos + size;
-				pLowLevelIntern->pvfio->pvfi->allocatedBufSize = ideal_size;
-			}
-		}
+    if ((pLowLevelIntern->pvfio->pos + size)>pLowLevelIntern->pvfio->pvfi->dfFileSize)
+    {
+        if (pLowLevelIntern->pvfio->pvfi->fIsPermanentReadOnlyBuffer)
+            size = (dfuIntPtr)(pLowLevelIntern->pvfio->pvfi->dfFileSize - pLowLevelIntern->pvfio->pos);
+        else if (pLowLevelIntern->pvfio->pvfi->allocatedBufSize > (pLowLevelIntern->pvfio->pos + size))
+        {
+            pLowLevelIntern->pvfio->pvfi->dfFileSize = pLowLevelIntern->pvfio->pos + size;
+        }
+        else
+        {
+            size_t ideal_size = (size_t)idealBufSizeFor((size_t)(pLowLevelIntern->pvfio->pos + size));
+            void * newBuf = DfsRealloc(pLowLevelIntern->pvfio->pvfi->Buf, ideal_size);
+            if (newBuf == NULL)
+            {
+                size = (dfuIntPtr)(pLowLevelIntern->pvfio->pvfi->dfFileSize - pLowLevelIntern->pvfio->pos);
+            }
+            else
+            {
+                pLowLevelIntern->pvfio->pvfi->Buf = newBuf;
+                pLowLevelIntern->pvfio->pvfi->dfFileSize = pLowLevelIntern->pvfio->pos + size;
+                pLowLevelIntern->pvfio->pvfi->allocatedBufSize = ideal_size;
+            }
+        }
 #if defined(_DEBUG) && defined(WINAPI)
-		else
-			MessageBox(0, "dep", "dep", 0);
+        else
+            MessageBox(0, "dep", "dep", 0);
 #endif
-	}
-	return size;
+    }
+    return size;
 }
 
 static dfuLong32 memLowLevelWrite(LOWLEVELFILE llFile, void const *Buf, dfuLong32 sizeParam, H_ERROR_INFO * pei)
 {
-	dfuIntPtr size = sizeParam;
+    dfuIntPtr size = sizeParam;
     LOWLEVELINTERNAL* pLowLevelIntern = (LOWLEVELINTERNAL*)llFile;
     if (pLowLevelIntern->pvfio->pvfi->fIsPermanentReadOnlyBuffer) {
         return 0;
     }
-	size = memCheckSizeWrite(pLowLevelIntern, (dfuIntPtr)size);
+    size = memCheckSizeWrite(pLowLevelIntern, (dfuIntPtr)size);
 
     DfsMemcpy(pLowLevelIntern->pvfio->pvfi->Buf + pLowLevelIntern->pvfio->pos,Buf,size);
     pLowLevelIntern->pvfio->pos+=size;
     if (pLowLevelIntern->pvfio->pvfi->posLastWrite < pLowLevelIntern->pvfio->pos) {
         pLowLevelIntern->pvfio->pvfi->posLastWrite = pLowLevelIntern->pvfio->pos;
     }
-	return (dfuLong32)size;
+    return (dfuLong32)size;
 }
 
 static BOOL memLowLevelSetFileSize(LOWLEVELFILE llFile, dfuLong32 PosLow, dfuLong32 PosHigh, H_ERROR_INFO * pei)
@@ -851,7 +851,7 @@ static BOOL memLowLevelSetFileSize(LOWLEVELFILE llFile, dfuLong32 PosLow, dfuLon
 static dfuLong32 memLowLevelRead(LOWLEVELFILE llFile, void *Buf, dfuLong32 size, H_ERROR_INFO* pei)
 {
     LOWLEVELINTERNAL* pLowLevelIntern = (LOWLEVELINTERNAL*)llFile;
-	size = (dfuLong32)memCheckSizeRead(pLowLevelIntern, size);
+    size = (dfuLong32)memCheckSizeRead(pLowLevelIntern, size);
     DfsMemcpy(Buf,pLowLevelIntern->pvfio->pvfi->Buf + pLowLevelIntern->pvfio->pos,size);
     pLowLevelIntern->pvfio->pos+=size;
     return size;
@@ -1302,7 +1302,7 @@ BOOL memGetFileFullContentBuffer(dfwcharpc FileName,dfuLong32 dfAccessFlag,dfuLo
     if (phFileContentReadBuf==NULL) {
         return FALSE;
     }
-	memset(pFileContentReadBufInternal, 0, sizeof(FILECONTENTREADBUFINTERNAL));
+    memset(pFileContentReadBufInternal, 0, sizeof(FILECONTENTREADBUFINTERNAL));
     *phFileContentReadBuf=(HFILECONTENTREADBUF)pFileContentReadBufInternal;
 
     pFileContentReadBufInternal->fPartialMapping = FALSE;

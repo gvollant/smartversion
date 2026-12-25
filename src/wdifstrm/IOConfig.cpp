@@ -54,10 +54,10 @@
 
 int IOConfig_SetVirtualFileNameMaximumMemory(int fLimitSize,unsigned long dfMaxSize)
 {
-	return (int)dfsSetVirtualFileNameMaximumMemory((BOOL) fLimitSize,(dfuLong64) dfMaxSize);
+    return (int)dfsSetVirtualFileNameMaximumMemory((BOOL) fLimitSize,(dfuLong64) dfMaxSize);
 }
 
 int IOConfig_dfsUnInitVirtualFileNameSpace(int fClearMaximumMemoryValue)
 {
-	return (int)dfsUnInitVirtualFileNameSpace((BOOL)fClearMaximumMemoryValue);
+    return (int)dfsUnInitVirtualFileNameSpace((BOOL)fClearMaximumMemoryValue);
 }

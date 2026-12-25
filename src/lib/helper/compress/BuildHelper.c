@@ -608,7 +608,7 @@ int SVFAPI RecompressPatch(const char* DfsOrg, const char*DfsToBuild, char*errTe
 
     DfsFeatureParam.fComputeMd5 = fComputeMd5;
     DfsFeatureParam.fComputeSha1 = fComputeSha1;
-	DfsFeatureParam.fComputeSha256 = fComputeSha256;
+    DfsFeatureParam.fComputeSha256 = fComputeSha256;
     DfsFeatureParam.fStripIdenticalBody = TRUE;
 
 

@@ -718,7 +718,7 @@ BOOL FindSeq(HFINDSEQINTL hfsq,
                             dfLengthStopSearch,
                             dfAlign, dfSkipBeginSearch,
                             posOrg, dwSizeOrgRcp);
-							*/
+                            */
   }
 #if (defined (DEBUG) || defined (_DEBUG)) && defined(CHECK_CMP)
   if ((fRet) && ((*dwSizeOrgRcp)>0))

@@ -276,24 +276,24 @@ int SVFAPI GetSvfMonoPatchInfoEx2(const char*patch,
                         );
 
 int SVFAPI GetSvfMonoPatchInfoEx3(const char*patch,
-	                    KINDDFSFILE* pkdfsf,
-	                    char* BaseFileName, dfuLong32 BaseFileNameBufferSize,
-	                    dfuLong64* pSizeBase, DFSTM* pDateBase,
-	                    dfuLong32* pCrc32Base, BOOL *p_Crc32BaseFound,
-	                    unsigned char*bMd5Base, BOOL *p_Md5BaseFound,
-	                    unsigned char*bSha1Base, BOOL *p_Sha1BaseFound,
-	                    unsigned char*bSha256Base, BOOL *p_Sha256BaseFound,
-	                    char* TargetFileName, dfuLong32 TargetFileNameBufferSize,
-	                    dfuLong64* pSizeTarget, DFSTM* pDateTarget,
-	                    dfuLong32* pCrc32Target, BOOL *p_Crc32TargetFound,
-	                    unsigned char*bMd5Target, BOOL *p_Md5TargetFound,
-	                    unsigned char*bSha1Target, BOOL *p_Sha1TargetFound,
-	                    unsigned char*bSha256Target, BOOL *p_Sha256TargetFound,
-	                    dfuLong32* dfStorageStatus,
-	                    dfuLong64* pDeplInPlaceSize, dfuLong64 * pDeplOutPlaceSize, BOOL *p_InsertSizeFound,
-	                    ERROR_MOMENT *perr_moment,
-	                    int* perrinfo, char* errBufTxt, int errBufSize,
-	                    dfuLong32* pNbVersion, dfuLong32* pSuggestedExtractMethod,dfvoidp pBufFullCompressInfo, dfuLong32 fullCompressInfoBufsize);
+                        KINDDFSFILE* pkdfsf,
+                        char* BaseFileName, dfuLong32 BaseFileNameBufferSize,
+                        dfuLong64* pSizeBase, DFSTM* pDateBase,
+                        dfuLong32* pCrc32Base, BOOL *p_Crc32BaseFound,
+                        unsigned char*bMd5Base, BOOL *p_Md5BaseFound,
+                        unsigned char*bSha1Base, BOOL *p_Sha1BaseFound,
+                        unsigned char*bSha256Base, BOOL *p_Sha256BaseFound,
+                        char* TargetFileName, dfuLong32 TargetFileNameBufferSize,
+                        dfuLong64* pSizeTarget, DFSTM* pDateTarget,
+                        dfuLong32* pCrc32Target, BOOL *p_Crc32TargetFound,
+                        unsigned char*bMd5Target, BOOL *p_Md5TargetFound,
+                        unsigned char*bSha1Target, BOOL *p_Sha1TargetFound,
+                        unsigned char*bSha256Target, BOOL *p_Sha256TargetFound,
+                        dfuLong32* dfStorageStatus,
+                        dfuLong64* pDeplInPlaceSize, dfuLong64 * pDeplOutPlaceSize, BOOL *p_InsertSizeFound,
+                        ERROR_MOMENT *perr_moment,
+                        int* perrinfo, char* errBufTxt, int errBufSize,
+                        dfuLong32* pNbVersion, dfuLong32* pSuggestedExtractMethod,dfvoidp pBufFullCompressInfo, dfuLong32 fullCompressInfoBufsize);
 
 int SVFAPI GetSvfMonoPatchInfoStruct(const char*patch,
                         KINDDFSFILE* pkdfsf,
@@ -360,12 +360,12 @@ int SVFAPI GetSvfMonoPatchInfoMemoryEx2(const void*patch_buffer,size_t patch_siz
                         );
 
 int SVFAPI GetSvfMonoPatchInfoMemoryStruct(const void*patch_buffer, size_t patch_size,
-	                    KINDDFSFILE* pkdfsf,
-	                    char* BaseFileName, dfuLong32 BaseFileNameBufferSize, FILE_IN_PATCH_INFO* pBaseFileInfo,
-	                    char* TargetFileName, dfuLong32 TargetFileNameBufferSize, FILE_IN_PATCH_INFO* pTargetFileInfo,
-	                    ERROR_MOMENT *perr_moment,
-	                    int* perrinfo, char* errBufTxt, int errBufSize,
-	                    dfuLong32* pNbVersion, dfuLong32* pSuggestedExtractMethod, dfvoidp pBufFullCompressInfo, dfuLong32 fullCompressInfoBufsize);
+                        KINDDFSFILE* pkdfsf,
+                        char* BaseFileName, dfuLong32 BaseFileNameBufferSize, FILE_IN_PATCH_INFO* pBaseFileInfo,
+                        char* TargetFileName, dfuLong32 TargetFileNameBufferSize, FILE_IN_PATCH_INFO* pTargetFileInfo,
+                        ERROR_MOMENT *perr_moment,
+                        int* perrinfo, char* errBufTxt, int errBufSize,
+                        dfuLong32* pNbVersion, dfuLong32* pSuggestedExtractMethod, dfvoidp pBufFullCompressInfo, dfuLong32 fullCompressInfoBufsize);
 
 
 int SVFAPI ApplyMonofilePatchMemoryToMemory(const char* base,int base_only_dir,

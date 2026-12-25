@@ -131,29 +131,29 @@ BOOL DoWorking2010(LPTSTR& lpFileContent, DWORD& dwFileSize,const char* newstr)
     const char* szSearchEnd="</WholeProgramOptimization>";
     int ilnSrchBegin = (int)strlen(szSearchBegin);
     int ilnSrchEnd = (int)strlen(szSearchEnd);
-	int ilnNewStr = (int)strlen(newstr);
+    int ilnNewStr = (int)strlen(newstr);
     while (dwPos<dwFileSize-ilnSrchBegin)
     {
         if (memcmp(lpFileContent + dwPos, szSearchBegin, ilnSrchBegin)==0)
         {
-			DWORD dwPos2=dwPos;
-			while (dwPos2<dwFileSize-ilnSrchEnd)
-			{
-				if (memcmp(lpFileContent + dwPos2, szSearchEnd, ilnSrchEnd)==0)
-				{
-					/* stuff */
-					DWORD dwNewPos2 = dwPos + ilnSrchBegin + ilnNewStr;
-					memmove(lpFileContent+dwNewPos2,lpFileContent+dwPos2,dwFileSize-dwPos2);
-					memmove(lpFileContent+dwPos+ilnSrchBegin,newstr,ilnNewStr);
-					dwFileSize += (dwNewPos2-(signed)dwPos2);
-					fRet=TRUE;
+            DWORD dwPos2=dwPos;
+            while (dwPos2<dwFileSize-ilnSrchEnd)
+            {
+                if (memcmp(lpFileContent + dwPos2, szSearchEnd, ilnSrchEnd)==0)
+                {
+                    /* stuff */
+                    DWORD dwNewPos2 = dwPos + ilnSrchBegin + ilnNewStr;
+                    memmove(lpFileContent+dwNewPos2,lpFileContent+dwPos2,dwFileSize-dwPos2);
+                    memmove(lpFileContent+dwPos+ilnSrchBegin,newstr,ilnNewStr);
+                    dwFileSize += (dwNewPos2-(signed)dwPos2);
+                    fRet=TRUE;
 
-					break;
-				}
-				dwPos2++;
-			}
+                    break;
+                }
+                dwPos2++;
+            }
         }
-		/*
+        /*
         if (memcmp(lpFileContent + dwPos, szSearch2, ilnSrch2)==0)
         {
             if (*(lpFileContent+dwPos+ilnSrch2+1)=='"')
@@ -179,7 +179,7 @@ int _tmain(int argc, _TCHAR* argv[])
         printf("\nUsage:\n"\
                "PgoAdapt [project.vcproj] #\n" \
                "  Where [project.vcproj] or [project.vcxproj] is filename of a \n"\
-			   "        Visual Studio 2005/2008/2010 project\n" \
+               "        Visual Studio 2005/2008/2010 project\n" \
                "  # = 1 : for standard LTCG (without Profile-Guided Optimization)\n"
                "  # = 2 : for instrument PGO project\n"\
                "  # = 3 : for optimize PGO project\n" \
@@ -194,32 +194,32 @@ int _tmain(int argc, _TCHAR* argv[])
             iWpoVal = (int)atol(argv[3]);
         }
 
-		if (argc==3)
-		{
-			iWpoVal = (int)atol(argv[2]);
-		}
+        if (argc==3)
+        {
+            iWpoVal = (int)atol(argv[2]);
+        }
 
-		if ((iWpoVal<1) || (iWpoVal>4))
-			return 1;
+        if ((iWpoVal<1) || (iWpoVal>4))
+            return 1;
 
         if (!DoLoading(lpFileContent,dwFileSize,argv[1],0x1000))
             return 1;
-		BOOL fRet;
+        BOOL fRet;
         fRet = DoWorking(lpFileContent,dwFileSize,iWpoVal);
-		const char*lpString2010=NULL;
+        const char*lpString2010=NULL;
 
-		if (iWpoVal==1)
-			lpString2010="true";
-		if (iWpoVal==2)
-			lpString2010="PGInstrument";
-		if (iWpoVal==3)
-			lpString2010="PGOptimize";
-		if (iWpoVal==3)
-			lpString2010="PGUpdate";
-		if (lpString2010 != NULL)
-			if (DoWorking2010(lpFileContent,dwFileSize,lpString2010))
-				fRet=TRUE;
-		if (!fRet)
+        if (iWpoVal==1)
+            lpString2010="true";
+        if (iWpoVal==2)
+            lpString2010="PGInstrument";
+        if (iWpoVal==3)
+            lpString2010="PGOptimize";
+        if (iWpoVal==3)
+            lpString2010="PGUpdate";
+        if (lpString2010 != NULL)
+            if (DoWorking2010(lpFileContent,dwFileSize,lpString2010))
+                fRet=TRUE;
+        if (!fRet)
             return 2;
         //if (fModifyDone)
         {

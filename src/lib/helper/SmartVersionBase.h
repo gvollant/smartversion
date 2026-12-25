@@ -63,37 +63,37 @@ typedef signed int smv_int_32;
 
 typedef struct
 {
-	smv_uint_32 df_msec;              /* milisecond [0..999] 10 bits */
-	smv_uint_32 df_sec;               /* seconds after the minute - [0..59]  6 bits */
-	smv_uint_32 df_min;               /* minutes after the hour - [0..59] 6 bits */
-	smv_uint_32 df_hour;              /* hours since midnight - [0..23]  5 bits */
-	smv_uint_32 df_mday;              /* day of the month - [1..31] 5 bits */
-	smv_uint_32 df_mon;               /* months since January - [1..12] 4 bits */
-	smv_uint_32 df_year;              /* years - [0..4095] 12 bits */
-	smv_uint_32 df_timezone_bias;     /* bias [0..255] 8 bits. this is ((bias in minute/15)+128) */
+    smv_uint_32 df_msec;              /* milisecond [0..999] 10 bits */
+    smv_uint_32 df_sec;               /* seconds after the minute - [0..59]  6 bits */
+    smv_uint_32 df_min;               /* minutes after the hour - [0..59] 6 bits */
+    smv_uint_32 df_hour;              /* hours since midnight - [0..23]  5 bits */
+    smv_uint_32 df_mday;              /* day of the month - [1..31] 5 bits */
+    smv_uint_32 df_mon;               /* months since January - [1..12] 4 bits */
+    smv_uint_32 df_year;              /* years - [0..4095] 12 bits */
+    smv_uint_32 df_timezone_bias;     /* bias [0..255] 8 bits. this is ((bias in minute/15)+128) */
 } smv_file_date;
 
 #define SMV_MINIMAL_FILE_SIZE_BUFFER (0x200)
 typedef struct
 {
-	smv_uint_32 struct_size;
+    smv_uint_32 struct_size;
 
-	smv_uint_32 crc32;
-	//dfwcharpc FileName;
-	smv_uint_64 file_size;
-	smv_uint_64 file_size_encoded;
+    smv_uint_32 crc32;
+    //dfwcharpc FileName;
+    smv_uint_64 file_size;
+    smv_uint_64 file_size_encoded;
 
-	smv_uint_64 size_in_place;
-	smv_uint_64 size_inserted;
+    smv_uint_64 size_in_place;
+    smv_uint_64 size_inserted;
 
-	smv_uint_32 flags; // have crc, md5, sha1, date filled, is patch/ref/compress
-	smv_uint_32 flags2;
-	smv_file_date file_date;
-	unsigned char md5[16];
-	unsigned char sha1[20];
-	smv_uint_32 filename_size;
-	unsigned char sha256[32];
-	char filename[SMV_MINIMAL_FILE_SIZE_BUFFER];
+    smv_uint_32 flags; // have crc, md5, sha1, date filled, is patch/ref/compress
+    smv_uint_32 flags2;
+    smv_file_date file_date;
+    unsigned char md5[16];
+    unsigned char sha1[20];
+    smv_uint_32 filename_size;
+    unsigned char sha256[32];
+    char filename[SMV_MINIMAL_FILE_SIZE_BUFFER];
 } smv_file_info;
 
 DECLARE_INTERNALHANDLE(smv_file)

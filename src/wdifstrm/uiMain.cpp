@@ -268,7 +268,7 @@ typedef struct
     //BOOL * pfCompressLzma;
     BOOL * pfMd5;
     BOOL * pfSha1;
-	BOOL * pfSha256;
+    BOOL * pfSha256;
     BOOL * pfUserSelectCprParam;
     DWORD* pdwLangageValue;
 } SETTINGDLGPARAM;
@@ -368,14 +368,14 @@ void AdaptEnableAndSlideValue(HWND hDlg)
     }
 
 
-	if ((hCtlSlider = GetDlgItem(hDlg, IDC_SLIDECOMPRPREF)) != NULL)
-	{
+    if ((hCtlSlider = GetDlgItem(hDlg, IDC_SLIDECOMPRPREF)) != NULL)
+    {
 
-		TCHAR szNewText[MAX_PATH + 8];
-		DWORD dwSlideValue = (DWORD)SendMessage(hCtlSlider, TBM_GETPOS, 0, 0);
-		wsprintf(szNewText, "%u", dwSlideValue);
-		SetDlgItemText(hDlg, IDC_STATICCOMPPREF, szNewText);
-	}
+        TCHAR szNewText[MAX_PATH + 8];
+        DWORD dwSlideValue = (DWORD)SendMessage(hCtlSlider, TBM_GETPOS, 0, 0);
+        wsprintf(szNewText, "%u", dwSlideValue);
+        SetDlgItemText(hDlg, IDC_STATICCOMPPREF, szNewText);
+    }
 }
 
 
@@ -678,7 +678,7 @@ BOOL DoApplicationSettings(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInfo,LRUME
     sdp.pfStripIdentical = &guiItem.pfStripIdentical;
     sdp.pfMd5 = &guiItem.fMd5;
     sdp.pfSha1 = &guiItem.fSha1;
-	sdp.pfSha256 = &guiItem.fSha256;
+    sdp.pfSha256 = &guiItem.fSha256;
 
     fUserSelectCprParam = guiItem.compressionParam.dfBlockCalcSizeSearch != COMPRESSIONPARAM_AUTOVALUE;
     sdp.pfUserSelectCprParam = &fUserSelectCprParam;
@@ -700,9 +700,9 @@ BOOL DoApplicationSettings(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInfo,LRUME
 
             DfsFeatureParam.fComputeMd5 = guiItem.fMd5;
             DfsFeatureParam.fComputeSha1 = guiItem.fSha1;
-			DfsFeatureParam.fComputeSha256 = guiItem.fSha256;
+            DfsFeatureParam.fComputeSha256 = guiItem.fSha256;
             DfsFeatureParam.fStripIdenticalBody = guiItem.pfStripIdentical;
-			// guiItem.pfCompressLzma;
+            // guiItem.pfCompressLzma;
             SetDfsFeatureParam(DfsFileAndInfo.DfsFile,&DfsFeatureParam);
             AdaptDfsFileFeature(DfsFileAndInfo.DfsFile,DfsFileAndInfo.pDirInfo,DfsFileAndInfo.dfNbDir);
         }
@@ -1145,8 +1145,8 @@ COMPARERES ComputeHashFile(dfwcharpc dfwFileNameToOpen,dfuLong64 dfExpectedSize,
         svf_md5_init(&md5Ctx) ;
     if (fCompareSHA1)
         svf_sha1_init(&sha1Ctx) ;
-	if (fCompareSHA256)
-		svf_sha256_init(&sha256Ctx);
+    if (fCompareSHA256)
+        svf_sha256_init(&sha256Ctx);
     dwCrc32=0;
 
     llFile = OpenLowLevel(dfwFileNameToOpen,OPEN_READ,FALSE,FALSE,0,pei);
@@ -1193,8 +1193,8 @@ COMPARERES ComputeHashFile(dfwcharpc dfwFileNameToOpen,dfuLong64 dfExpectedSize,
                         svf_md5_append(&md5Ctx, (const unsigned char*)ptr, dwDone);
                     if (fCompareSHA1)
                         svf_sha1_append(&sha1Ctx, (const unsigned char*)ptr, dwDone);
-					if (fCompareSHA256)
-						svf_sha256_append(&sha256Ctx, (const unsigned char*)ptr, dwDone);
+                    if (fCompareSHA256)
+                        svf_sha256_append(&sha256Ctx, (const unsigned char*)ptr, dwDone);
                 }
             }
             else
@@ -1211,8 +1211,8 @@ COMPARERES ComputeHashFile(dfwcharpc dfwFileNameToOpen,dfuLong64 dfExpectedSize,
 
             if (fCompareSHA1)
                 svf_sha1_finish(&sha1Ctx,bSHA1);
-			if (fCompareSHA256)
-				svf_sha256_finish(&sha256Ctx, bSHA256);
+            if (fCompareSHA256)
+                svf_sha256_finish(&sha256Ctx, bSHA256);
 
             if (ptr != NULL)
                 DfsFree(ptr);
@@ -1298,8 +1298,8 @@ COMPARERES ComputeHashFileOverlapIO(dfwcharpc dfwFileNameToOpen,
           svf_md5_init(&md5Ctx);
       if (fCompareSHA1)
           svf_sha1_init(&sha1Ctx);
-	  if (fCompareSHA256)
-		  svf_sha256_init(&sha256Ctx);
+      if (fCompareSHA256)
+          svf_sha256_init(&sha256Ctx);
 
       if (dwSizeBlock > dfExpectedSize)
         dwSizeBlock = ((((DWORD) dfExpectedSize) / 0x4000) + 1) * 0x4000;
@@ -1353,8 +1353,8 @@ COMPARERES ComputeHashFileOverlapIO(dfwcharpc dfwFileNameToOpen,
             if (fCompareSHA1)
                 svf_sha1_append(&sha1Ctx, (const unsigned char *) ptr, dwLast);
 
-			if (fCompareSHA256)
-				svf_sha256_append(&sha256Ctx, (const unsigned char *)ptr, dwLast);
+            if (fCompareSHA256)
+                svf_sha256_append(&sha256Ctx, (const unsigned char *)ptr, dwLast);
 
             dfComputed += dwLast;
         }
@@ -1392,8 +1392,8 @@ COMPARERES ComputeHashFileOverlapIO(dfwcharpc dfwFileNameToOpen,
       if ((CompareRes == COMPARE_GOOD) && (fCompareSHA1))
           svf_sha1_finish(&sha1Ctx,bSHA1);
 
-	  if ((CompareRes == COMPARE_GOOD) && (fCompareSHA256))
-		  svf_sha256_finish(&sha256Ctx, bSHA256);
+      if ((CompareRes == COMPARE_GOOD) && (fCompareSHA256))
+          svf_sha256_finish(&sha256Ctx, bSHA256);
     }
 
     if (hf != NULL)
@@ -1487,12 +1487,12 @@ BOOL TryCompareBaseFile(GUIITEM &guiItem,LPCSTR lpszDirectory,
         dfuLong32 dwCrc32=0;
         BYTE bMD5[16];
         BYTE bSHA1[20];
-		BYTE bSHA256[32];
+        BYTE bSHA256[32];
         BOOL fComputeCRC,fComputeMD5,fComputeSHA1, fComputeSHA256;
 
         fComputeMD5 = fCompareMD5 || (pCurFileInDirInfo->fMd5Filled);
         fComputeSHA1 = fCompareSHA1 || (pCurFileInDirInfo->fSha1Filled);
-		fComputeSHA256 = fCompareSHA1 || (pCurFileInDirInfo->fSha256Filled);
+        fComputeSHA256 = fCompareSHA1 || (pCurFileInDirInfo->fSha256Filled);
         fComputeCRC = (pCurFileInDirInfo->fCrc32Filled) || fComputeMD5 || fComputeSHA1;
 
 
@@ -1535,7 +1535,7 @@ BOOL TryCompareBaseFile(GUIITEM &guiItem,LPCSTR lpszDirectory,
 
             fCrc32.fMD5Computed = fComputeMD5;
             fCrc32.fSHA1Computed = fComputeSHA1;
-			fCrc32.fSHA256Computed = fComputeSHA256;
+            fCrc32.fSHA256Computed = fComputeSHA256;
 
             if (fCrc32.fMD5Computed)
                 DfsMemcpy(fCrc32.bMD5,bMD5,16);
@@ -4295,11 +4295,11 @@ BOOL ADDCONTENTDFSDLG::DlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lP
 
 void fillCompressionParamForGuiItem(COMPRESSIONPARAM & CompressionParam, const GUIITEM &guiItem)
 {
-	CompressionParam = guiItem.compressionParam;
-	dfuLong32 uZlibCompressRatio = guiItem.compressionParam.uZlibCompressRatio;
+    CompressionParam = guiItem.compressionParam;
+    dfuLong32 uZlibCompressRatio = guiItem.compressionParam.uZlibCompressRatio;
 
 
-	CompressionParam.uZlibCompressRatio = uZlibCompressRatio;
+    CompressionParam.uZlibCompressRatio = uZlibCompressRatio;
 }
 
 BOOL CALLBACK AddContentDfsProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
@@ -4421,7 +4421,7 @@ BOOL DoNewDfs(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInfo,LRUMENU &lrum,FILE
 
                 DfsFeatureParam.fComputeMd5 = guiItem.fMd5;
                 DfsFeatureParam.fComputeSha1 = guiItem.fSha1;
-				DfsFeatureParam.fComputeSha256 = guiItem.fSha256;
+                DfsFeatureParam.fComputeSha256 = guiItem.fSha256;
                 DfsFeatureParam.fStripIdenticalBody = guiItem.pfStripIdentical;
                 SetDfsFeatureParam(DfsFile,&DfsFeatureParam);
 
@@ -4449,8 +4449,8 @@ BOOL DoNewDfs(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInfo,LRUMENU &lrum,FILE
                 }
 #endif
 
-	            COMPRESSIONPARAM CompressionParamAdapted;
-	            fillCompressionParamForGuiItem(CompressionParamAdapted, guiItem);
+                COMPRESSIONPARAM CompressionParamAdapted;
+                fillCompressionParamForGuiItem(CompressionParamAdapted, guiItem);
 
                 dfErr = InsertDirectoryinDfsFile(DfsFile,
                                        ADDCONTENTDFSDLGParam.fStoreFullContent ?
@@ -4808,8 +4808,8 @@ BOOL DoProcessInsertingVersion(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInfo,
                         ConvertTCharToUnicode(ADDCONTENTDFSDLGParam.szVersionComment,dfwVersionComment,dfSizeVersionComment);
 
 
-	                COMPRESSIONPARAM CompressionParamAdapted;
-	                fillCompressionParamForGuiItem(CompressionParamAdapted, guiItem);
+                    COMPRESSIONPARAM CompressionParamAdapted;
+                    fillCompressionParamForGuiItem(CompressionParamAdapted, guiItem);
 
 
                     dfErr = InsertDirectoryinDfsFile(DfsFile,
@@ -5161,11 +5161,11 @@ BOOL DoGenerateSubDfsUserSelected(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInf
         dfuLong32 dwNbMapVersionMap;
         BOOL* lpVersionMap;
         dfuLong32 i;
-		BOOL fReuseOldPatch, fRawAccepted;
+        BOOL fReuseOldPatch, fRawAccepted;
         DFSFEATUREPARAM DfsFeatureParam;
         DfsFeatureParam.fComputeMd5 = guiItem.fMd5;
         DfsFeatureParam.fComputeSha1 = guiItem.fSha1;
-		DfsFeatureParam.fComputeSha256 = guiItem.fSha256;
+        DfsFeatureParam.fComputeSha256 = guiItem.fSha256;
         DfsFeatureParam.fStripIdenticalBody = guiItem.pfStripIdentical;
 
 
@@ -5186,8 +5186,8 @@ BOOL DoGenerateSubDfsUserSelected(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInf
 
         #if defined(_DEBUG) || defined(WIN32)
 
-	    COMPRESSIONPARAM CompressionParamAdapted;
-	    fillCompressionParamForGuiItem(CompressionParamAdapted, guiItem);
+        COMPRESSIONPARAM CompressionParamAdapted;
+        fillCompressionParamForGuiItem(CompressionParamAdapted, guiItem);
 
 /*
         DoReMixDfsEx(DfsFileAndInfo.DfsFile,DfsFileAndInfo.dfNbDir,DfsFileAndInfo.pDirInfo,
@@ -5209,7 +5209,7 @@ BOOL DoGenerateSubDfsUserSelected(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInf
                       &hei
                      );*/
         fReuseOldPatch =! gsdfsdp.fRebuildCompression;
-		fRawAccepted = !gsdfsdp.fRebuildCompression;
+        fRawAccepted = !gsdfsdp.fRebuildCompression;
         fRet = DoGenerateSubDfsEmulEx(DfsFileAndInfo.DfsFile,/*DfsFileAndInfo.dfNbDir,*/DfsFileAndInfo.pDirInfo,
                       NULL,dfwNewDfsFileName, /*BOOL fZipFile,*/
                       &DfsFeatureParam,
@@ -5218,7 +5218,7 @@ BOOL DoGenerateSubDfsUserSelected(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInf
                       wchBaseDirectory,pFileSetBase,
                       dwNbMapVersionMap,
                       lpVersionMap,
-					  !gsdfsdp.fStoreFullContent, fReuseOldPatch, fRawAccepted,
+                      !gsdfsdp.fStoreFullContent, fReuseOldPatch, fRawAccepted,
                       &CompressionParamAdapted,
                       SetPosCallBack,&guiItem,0,2000,&hei
                       /*
@@ -5581,7 +5581,7 @@ BOOL DoRemixForReplaceCurrentDls(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInfo
     DFSFEATUREPARAM DfsFeatureParam;
     DfsFeatureParam.fComputeMd5 = guiItem.fMd5;
     DfsFeatureParam.fComputeSha1 = guiItem.fSha1;
-	DfsFeatureParam.fComputeSha256 = guiItem.fSha256;
+    DfsFeatureParam.fComputeSha256 = guiItem.fSha256;
     DfsFeatureParam.fStripIdenticalBody = guiItem.pfStripIdentical;
 
 
@@ -5603,10 +5603,10 @@ BOOL DoRemixForReplaceCurrentDls(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInfo
         FILESET* pFileSetBase=NULL;
 
 
-	    COMPRESSIONPARAM CompressionParamAdapted;
-	    fillCompressionParamForGuiItem(CompressionParamAdapted, guiItem);
-		BOOL fReuseOldPatch = TRUE;
-		BOOL fRawAccepted = TRUE;
+        COMPRESSIONPARAM CompressionParamAdapted;
+        fillCompressionParamForGuiItem(CompressionParamAdapted, guiItem);
+        BOOL fReuseOldPatch = TRUE;
+        BOOL fRawAccepted = TRUE;
         dfError = DoReMixDfsEx(DfsFileAndInfo.DfsFile, DfsFileAndInfo.dfNbDir, DfsFileAndInfo.pDirInfo,
                             NULL /*pDfsFileWrite*/,(dfwcharp)szwTempFileName /* dfWritingDfsFileName*/,
                             &DfsFeatureParam,
@@ -5615,7 +5615,7 @@ BOOL DoRemixForReplaceCurrentDls(GUIITEM &guiItem,DFSFILEANDINFO &DfsFileAndInfo
                             wchBaseDirectory,pFileSetBase,
                             dfNbVersionRemix, pVersionRemix,
                             DfsFileAndInfo.fBaseDirectoryNeeded,
-							fReuseOldPatch, fRawAccepted,
+                            fReuseOldPatch, fRawAccepted,
                             &CompressionParamAdapted,
                             SetPosCallBack /*pSetExtractPosCallBack*/,&guiItem/* dfUserPtr*/,
                             dwMinProgress, dwMaxProgress,
@@ -7056,8 +7056,8 @@ BOOL FILEPROPERTIESPROCANDPARAM::FillCurFile(HWND hDlg)
     ShowWindow(GetDlgItem(hDlg,IDC_STATICFILEPROPSHA1),(pFileCur->fSha1Filled) ? SW_SHOW : SW_HIDE);
     ShowWindow(GetDlgItem(hDlg,IDC_EDITFILEPROPSHA1),(pFileCur->fSha1Filled) ? SW_SHOW : SW_HIDE);
 
-	ShowWindow(GetDlgItem(hDlg, IDC_STATICFILEPROPSHA256), (pFileCur->fSha256Filled) ? SW_SHOW : SW_HIDE);
-	ShowWindow(GetDlgItem(hDlg, IDC_EDITFILEPROPSHA256), (pFileCur->fSha256Filled) ? SW_SHOW : SW_HIDE);
+    ShowWindow(GetDlgItem(hDlg, IDC_STATICFILEPROPSHA256), (pFileCur->fSha256Filled) ? SW_SHOW : SW_HIDE);
+    ShowWindow(GetDlgItem(hDlg, IDC_EDITFILEPROPSHA256), (pFileCur->fSha256Filled) ? SW_SHOW : SW_HIDE);
 
     if (pFileCur->fSha1Filled)
     {
@@ -7067,13 +7067,13 @@ BOOL FILEPROPERTIESPROCANDPARAM::FillCurFile(HWND hDlg)
         SetDlgItemText(hDlg,IDC_EDITFILEPROPSHA1,szText);
     }
 
-	if (pFileCur->fSha256Filled)
-	{
-		dfuLong32 k;
-		for (k = 0; k<32; k++)
-			wsprintf(((LPTSTR)szText) + (k * 2), "%02x", pFileCur->bSha256[k]);
-		SetDlgItemText(hDlg, IDC_EDITFILEPROPSHA256, szText);
-	}
+    if (pFileCur->fSha256Filled)
+    {
+        dfuLong32 k;
+        for (k = 0; k<32; k++)
+            wsprintf(((LPTSTR)szText) + (k * 2), "%02x", pFileCur->bSha256[k]);
+        SetDlgItemText(hDlg, IDC_EDITFILEPROPSHA256, szText);
+    }
     {
         dfuLong32 dfNumVer,dfNumFile;
         BOOL fIdentical;

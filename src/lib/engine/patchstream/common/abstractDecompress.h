@@ -56,15 +56,15 @@ typedef struct abs_stream_s {
     uInt     avail_out; /* remaining free space at next_out */
     dfuLong64 total_out; /* total nb of bytes output so far */
 
-	t_abstract_decompress fnc_decompress;
-	t_abstract_decompress_end fnc_decompress_end;
+    t_abstract_decompress fnc_decompress;
+    t_abstract_decompress_end fnc_decompress_end;
 
-	void* p_native_stream;
+    void* p_native_stream;
 
-	int contain_prefix;
-	int is_prefix_read;
-	int end_reached;
-	uInt size_prefix;
+    int contain_prefix;
+    int is_prefix_read;
+    int end_reached;
+    uInt size_prefix;
 
 } abstract_decompress_stream;
 

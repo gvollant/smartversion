@@ -106,14 +106,14 @@ typedef ORIGDATA *ORIGDATAPTR;
      }
 
 #define NeedManualSetDataPtrDirty(porgdata) \
-	((((porgdata)->fncSetDirtyMapView) != NULL) ? TRUE : FALSE)
+    ((((porgdata)->fncSetDirtyMapView) != NULL) ? TRUE : FALSE)
 
 #define SetDataPtrDirtyByPosSize(porgdata,beginPosNeed,sizeNeed) \
  { \
    if (((porgdata)->fncSetDirtyMapView) != NULL) \
      { \
-	    ((*((porgdata)->fncSetDirtyMapView))((porgdata),(beginPosNeed),(sizeNeed))); \
-   	 } \
+        ((*((porgdata)->fncSetDirtyMapView))((porgdata),(beginPosNeed),(sizeNeed))); \
+     } \
    \
    \
  }

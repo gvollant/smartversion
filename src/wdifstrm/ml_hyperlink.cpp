@@ -92,23 +92,23 @@ ml_Hyperlink* ml_Hyperlink::GetHyperLinkClass(HWND hwnd)
 
 void ml_Hyperlink::SetText(LPCTSTR lpText)
 {
-	TCHAR *newText = new TCHAR[1 + lstrlen(lpText)];
-	lstrcpy(newText, lpText);
+    TCHAR *newText = new TCHAR[1 + lstrlen(lpText)];
+    lstrcpy(newText, lpText);
 
-	LPTSTR lpFoundSep = (_tcschr(newText, '$'));
-	if (lpFoundSep == NULL)
-	{
-		SetAddress(newText);
-		SetCaption(newText);
-	}
-	else
-	{
-		*lpFoundSep = 0;
+    LPTSTR lpFoundSep = (_tcschr(newText, '$'));
+    if (lpFoundSep == NULL)
+    {
+        SetAddress(newText);
+        SetCaption(newText);
+    }
+    else
+    {
+        *lpFoundSep = 0;
 
-		SetAddress(lpFoundSep+1);
-		SetCaption(newText);
-	}
-	delete[] newText;
+        SetAddress(lpFoundSep+1);
+        SetCaption(newText);
+    }
+    delete[] newText;
 }
 
 LRESULT CALLBACK ml_Hyperlink::WindowProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)

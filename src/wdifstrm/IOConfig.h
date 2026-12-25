@@ -40,8 +40,8 @@
 extern "C" {
 #endif
 
-	int IOConfig_SetVirtualFileNameMaximumMemory(int,unsigned long);
-	int IOConfig_dfsUnInitVirtualFileNameSpace(int);
+    int IOConfig_SetVirtualFileNameMaximumMemory(int,unsigned long);
+    int IOConfig_dfsUnInitVirtualFileNameSpace(int);
 
 #if defined(__cplusplus) && (!defined(ALLINCPP))
 }

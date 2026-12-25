@@ -2704,7 +2704,7 @@ BOOL UncompressGZMem(const BYTE* lpRes,DWORD dwSizeRes,LPSTR & lpBuf,DWORD & dwS
     }
 
 #ifndef ZLIB_NO_PRESENT
-	else
+    else
      { // here GZ file
          BYTE flag = *(lpRes+3);
          const BYTE* lpBegin = lpRes + 0x0a;
@@ -3215,8 +3215,8 @@ HBITMAP LoadBitmapResMutltiTrans(IN HINSTANCE hInstance,IN LPCTSTR lpBitmapName,
 
     lpBmiRead =(BITMAPINFO *)(lpBuf+dwOffBmi);
     lpOffBitsRead= (LPBYTE)lpBuf + dwOffBits;
-	BOOL fHeightInverted = lpBmiRead->bmiHeader.biHeight < 0;
-	LONG absoluteHeight = (!fHeightInverted) ? lpBmiRead->bmiHeader.biHeight : -lpBmiRead->bmiHeader.biHeight;
+    BOOL fHeightInverted = lpBmiRead->bmiHeader.biHeight < 0;
+    LONG absoluteHeight = (!fHeightInverted) ? lpBmiRead->bmiHeader.biHeight : -lpBmiRead->bmiHeader.biHeight;
     lpBufNew = (LPSTR)GlobalAllocPtr(GMEM_MOVEABLE,dwOffBits + ((dwNbTransparencyPaint)*(lpBmiRead->bmiHeader.biWidth*absoluteHeight*4)));
 
 #ifndef ZLIB_NO_PRESENT
@@ -3265,9 +3265,9 @@ HBITMAP LoadBitmapResMutltiTrans(IN HINSTANCE hInstance,IN LPCTSTR lpBitmapName,
             {
                 DWORD dwPosLine = i + (absoluteHeight*((dwNbTransparencyPaint-k)-1));
                 LPBYTE lpPosBmpWrite = lpOffBitsWrite + (AroundUpper((lpBmiRead->bmiHeader.biWidth*3),4)*dwPosLine);
-				LPBYTE lpPosBmpRead = lpOffBitsRead +
-					((!fHeightInverted) ? (AroundUpper((lpBmiRead->bmiHeader.biWidth*dwSizePixelRead), 4)*i) :
-						(AroundUpper((lpBmiRead->bmiHeader.biWidth*dwSizePixelRead), 4)*(absoluteHeight - i)));
+                LPBYTE lpPosBmpRead = lpOffBitsRead +
+                    ((!fHeightInverted) ? (AroundUpper((lpBmiRead->bmiHeader.biWidth*dwSizePixelRead), 4)*i) :
+                        (AroundUpper((lpBmiRead->bmiHeader.biWidth*dwSizePixelRead), 4)*(absoluteHeight - i)));
 
                 if ((CurTransPaint.AlphaStrategy == ALPHA_VERTICAL) && (CurTransPaint.dwNbClrBkGnd==((DWORD)absoluteHeight)))
                 {
@@ -3280,58 +3280,58 @@ HBITMAP LoadBitmapResMutltiTrans(IN HINSTANCE hInstance,IN LPCTSTR lpBitmapName,
                     //RGBTRIPLE rgbTripeOld ;//= *(RGBTRIPLE*)lpPosBmp;
                     RGBTRIPLE* prgbTriple=(RGBTRIPLE*)lpPosBmpWrite;
                     RGBQUAD rgbQuadOld;// = *(RGBQUAD*)lpOldPosBmp;
-					if ((lpBmiRead->bmiHeader.biCompression==BI_BITFIELDS) && (dwSizePixelRead==4))
-					{
-						DWORD sz3=sizeof(BITMAPINFOHEADER);
-						DWORD sz4=sizeof(BITMAPV4HEADER);
-						DWORD dwValue=*(DWORD*)lpPosBmpRead;
+                    if ((lpBmiRead->bmiHeader.biCompression==BI_BITFIELDS) && (dwSizePixelRead==4))
+                    {
+                        DWORD sz3=sizeof(BITMAPINFOHEADER);
+                        DWORD sz4=sizeof(BITMAPV4HEADER);
+                        DWORD dwValue=*(DWORD*)lpPosBmpRead;
 
-						DWORD dwBlueMask=((BITMAPV4HEADER*)(&(lpBmiRead->bmiHeader)))->bV4BlueMask;
-						DWORD dwRedMask=((BITMAPV4HEADER*)(&(lpBmiRead->bmiHeader)))->bV4RedMask;
-						DWORD dwGreenMask=((BITMAPV4HEADER*)(&(lpBmiRead->bmiHeader)))->bV4GreenMask;
-						DWORD dwAlphaMask=((BITMAPV4HEADER*)(&(lpBmiRead->bmiHeader)))->bV4AlphaMask;
+                        DWORD dwBlueMask=((BITMAPV4HEADER*)(&(lpBmiRead->bmiHeader)))->bV4BlueMask;
+                        DWORD dwRedMask=((BITMAPV4HEADER*)(&(lpBmiRead->bmiHeader)))->bV4RedMask;
+                        DWORD dwGreenMask=((BITMAPV4HEADER*)(&(lpBmiRead->bmiHeader)))->bV4GreenMask;
+                        DWORD dwAlphaMask=((BITMAPV4HEADER*)(&(lpBmiRead->bmiHeader)))->bV4AlphaMask;
 
 
                         rgbQuadOld.rgbBlue = 0;
                         rgbQuadOld.rgbGreen = 0;
                         rgbQuadOld.rgbRed = 0;
                         rgbQuadOld.rgbReserved = (BYTE)(0x0);
-						//dwValue=0x12345678;
-						if (dwBlueMask>=0xff)
-							rgbQuadOld.rgbBlue = (BYTE) ((dwValue & dwBlueMask) / (dwBlueMask/0xff));
-						if (dwRedMask>=0xff)
-							rgbQuadOld.rgbRed = (BYTE) ((dwValue & dwRedMask) / (dwRedMask/0xff));
-						if (dwGreenMask>=0xff)
-							rgbQuadOld.rgbGreen = (BYTE) ((dwValue & dwGreenMask) / (dwGreenMask/0xff));
-						if (dwAlphaMask>=0xff)
-							rgbQuadOld.rgbReserved = (BYTE) ((dwValue & dwAlphaMask) / (dwAlphaMask/0xff));
+                        //dwValue=0x12345678;
+                        if (dwBlueMask>=0xff)
+                            rgbQuadOld.rgbBlue = (BYTE) ((dwValue & dwBlueMask) / (dwBlueMask/0xff));
+                        if (dwRedMask>=0xff)
+                            rgbQuadOld.rgbRed = (BYTE) ((dwValue & dwRedMask) / (dwRedMask/0xff));
+                        if (dwGreenMask>=0xff)
+                            rgbQuadOld.rgbGreen = (BYTE) ((dwValue & dwGreenMask) / (dwGreenMask/0xff));
+                        if (dwAlphaMask>=0xff)
+                            rgbQuadOld.rgbReserved = (BYTE) ((dwValue & dwAlphaMask) / (dwAlphaMask/0xff));
 
-						//rgbQuadOld.rgbRed=250;
-						//rgbQuadOld.rgbBlue=20;
-						//rgbQuadOld.rgbGreen=20;
-						/*
-						if (j>40)
-						  rgbQuadOld.rgbReserved=(BYTE)(0x100-(int)rgbQuadOld.rgbReserved);
+                        //rgbQuadOld.rgbRed=250;
+                        //rgbQuadOld.rgbBlue=20;
+                        //rgbQuadOld.rgbGreen=20;
+                        /*
+                        if (j>40)
+                          rgbQuadOld.rgbReserved=(BYTE)(0x100-(int)rgbQuadOld.rgbReserved);
 
-						if (rgbQuadOld.rgbReserved!=0)
-							rgbQuadOld.rgbReserved+=0;
-						rgbQuadOld.rgbReserved=240;
+                        if (rgbQuadOld.rgbReserved!=0)
+                            rgbQuadOld.rgbReserved+=0;
+                        rgbQuadOld.rgbReserved=240;
 
-						*/
-						//rgbQuadOld = *(RGBQUAD*)lpPosBmpRead;
+                        */
+                        //rgbQuadOld = *(RGBQUAD*)lpPosBmpRead;
 
-						if ((rgbQuadOld.rgbReserved!=0) &&  (rgbQuadOld.rgbReserved!=0xff))
-							rgbQuadOld.rgbReserved+=0;
-						rgbQuadOld.rgbReserved=0xff;
-					}
-					else
+                        if ((rgbQuadOld.rgbReserved!=0) &&  (rgbQuadOld.rgbReserved!=0xff))
+                            rgbQuadOld.rgbReserved+=0;
+                        rgbQuadOld.rgbReserved=0xff;
+                    }
+                    else
                     if (dwSizePixelRead==4)
-					{
+                    {
                         rgbQuadOld = *(RGBQUAD*)lpPosBmpRead;
 
-						if ((rgbQuadOld.rgbReserved!=0) &&  (rgbQuadOld.rgbReserved!=0xff))
-							rgbQuadOld.rgbReserved+=0;
-					}
+                        if ((rgbQuadOld.rgbReserved!=0) &&  (rgbQuadOld.rgbReserved!=0xff))
+                            rgbQuadOld.rgbReserved+=0;
+                    }
                     else
                     {
                         rgbQuadOld.rgbBlue = ((RGBTRIPLE*)lpPosBmpRead)->rgbtBlue;
@@ -3395,12 +3395,12 @@ HBITMAP LoadBitmapResMutltiTrans(IN HINSTANCE hInstance,IN LPCTSTR lpBitmapName,
     LPBITMAPINFO lpBmiAligned = (LPBITMAPINFO)GlobalAllocPtr(GHND,dwSizeBitmapHeader);
     memcpy(lpBmiAligned,lpBmiWrite,dwSizeBitmapHeader);
     //hBmp=CreateDIBitmap(hDc,&lpBmiWrite->bmiHeader,CBM_INIT,lpOffBitsWrite,lpBmiWrite,DIB_RGB_COLORS);
-	if (lpBmiAligned->bmiHeader.biCompression==BI_BITFIELDS)
-	{
-		BITMAPV4HEADER * tst=(BITMAPV4HEADER *)lpBmiAligned;
-		DWORD sz=sizeof(BITMAPV4HEADER);
-		lpBmiAligned->bmiHeader.biCompression=BI_RGB;
-	}
+    if (lpBmiAligned->bmiHeader.biCompression==BI_BITFIELDS)
+    {
+        BITMAPV4HEADER * tst=(BITMAPV4HEADER *)lpBmiAligned;
+        DWORD sz=sizeof(BITMAPV4HEADER);
+        lpBmiAligned->bmiHeader.biCompression=BI_RGB;
+    }
     hBmp=CreateDIBitmap(hDc,&lpBmiAligned->bmiHeader,CBM_INIT,lpOffBitsWrite,lpBmiAligned,DIB_RGB_COLORS);
     GlobalFreePtr(lpBmiAligned);
 

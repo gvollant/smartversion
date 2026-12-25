@@ -54,26 +54,26 @@
 
 BOOL GetTempPathWinRT(DWORD nSize,LPWSTR szTempDirectoryWindows)
 {
-	Platform::String^ tmpPath= Windows::Storage::ApplicationData::Current->TemporaryFolder->Path;
-	const wchar_t * tmpStr = tmpPath->Data();
-	LPCWSTR tmpStr2 = tmpPath->Data();
+    Platform::String^ tmpPath= Windows::Storage::ApplicationData::Current->TemporaryFolder->Path;
+    const wchar_t * tmpStr = tmpPath->Data();
+    LPCWSTR tmpStr2 = tmpPath->Data();
 
-	dfuLong32 len = (dfUnicodeStrlen((dfwcharp)tmpStr2)+1)*2;
-	if (len>=nSize)
-		return FALSE;
-	DfsMemcpy(szTempDirectoryWindows,tmpStr2,len);
-	return TRUE;
+    dfuLong32 len = (dfUnicodeStrlen((dfwcharp)tmpStr2)+1)*2;
+    if (len>=nSize)
+        return FALSE;
+    DfsMemcpy(szTempDirectoryWindows,tmpStr2,len);
+    return TRUE;
 }
 
 BOOL GetTempFileNameWinRT(DWORD nSize,LPWSTR szTempDirectoryWindows)
 {
 
-	//String^ createGUID(bool forFileName)
+    //String^ createGUID(bool forFileName)
 
   if (nSize<0x80)
-		return FALSE;
+        return FALSE;
   if (!(GetTempPathWinRT(nSize-0x60,szTempDirectoryWindows)))
-	  return FALSE;
+      return FALSE;
   //wchar_t guidStr[120];
   GUID* g = 0x00;
   g = new GUID;
@@ -83,8 +83,8 @@ BOOL GetTempFileNameWinRT(DWORD nSize,LPWSTR szTempDirectoryWindows)
   //wchar_t* mask = L"%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x";
 
   swprintf( szTempDirectoryWindows+dfUnicodeStrlen((dfwcharpc)szTempDirectoryWindows),
-	  nSize-dfUnicodeStrlen((dfwcharpc)szTempDirectoryWindows),
-	  mymaskForFN,g->Data1,g->Data2,g->Data3,UINT(g->Data4[0]),UINT(g->Data4[1]),UINT(g->Data4[2]),UINT(g->Data4[3]),UINT(g->Data4[4]),UINT(g->Data4[5]),UINT(g->Data4[6]),UINT(g->Data4[7]));
+      nSize-dfUnicodeStrlen((dfwcharpc)szTempDirectoryWindows),
+      mymaskForFN,g->Data1,g->Data2,g->Data3,UINT(g->Data4[0]),UINT(g->Data4[1]),UINT(g->Data4[2]),UINT(g->Data4[3]),UINT(g->Data4[4]),UINT(g->Data4[5]),UINT(g->Data4[6]),UINT(g->Data4[7]));
   delete g;
 
   return TRUE;

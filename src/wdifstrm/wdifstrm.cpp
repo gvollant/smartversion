@@ -1310,8 +1310,8 @@ BOOL WNDMAIN::DoLoadPref()
         long lStripIdentical = 0;
         long lMd5 = 0;
         long lSha1 = 0;
-		long lSha256 = 0;
-		long lLzma = 0;
+        long lSha256 = 0;
+        long lLzma = 0;
 
         LONGSAVEPARAM lsp[9] =
         {
@@ -1322,7 +1322,7 @@ BOOL WNDMAIN::DoLoadPref()
             { "StripIdentical",(long*)&lStripIdentical,1 },
             { "MD5",(long*)&lMd5 ,1 },
             { "SHA1",(long*)&lSha1,0 },
-			{ "SHA256",(long*)&lSha256,0 },
+            { "SHA256",(long*)&lSha256,0 },
             { "LZMA",(long*)&lLzma,0 }
         };
         SaveParam.DoReadLongParam(lsp,9);
@@ -1333,7 +1333,7 @@ BOOL WNDMAIN::DoLoadPref()
         guiItem.pfStripIdentical = lStripIdentical!=0;
         guiItem.fMd5 = lMd5!=0;
         guiItem.fSha1 = lSha1!=0;
-		guiItem.fSha256 = lSha256 != 0;
+        guiItem.fSha256 = lSha256 != 0;
         //guiItem.pfCompressLzma = lLzma!=0;
 
 
@@ -1736,7 +1736,7 @@ BOOL WNDMAIN::DoSavePref()
         long lStripIdentical = (long)guiItem.pfStripIdentical;
         long lMd5 = (long)guiItem.fMd5;
         long lSha1 = (long)guiItem.fSha1;
-		long lSha256 = (long)guiItem.fSha256;
+        long lSha256 = (long)guiItem.fSha256;
         //long lLzma = (long)guiItem.pfCompressLzma;
 
         LONGSAVEPARAM lsp[8] =
@@ -3160,37 +3160,37 @@ int APIENTRY WinMain(HINSTANCE hInstance,
     }
 
 
-	if (lpCmdLine != NULL)
-	{
-		if (lstrlen(lpCmdLine) > 8)
-			if (memcmp(lpCmdLine, "DoRemix ", 8) == 0)
-			{
-				LPCSTR lpCommandLineAnsi = lpCmdLine + 8;
-				DWORD dwSize = (lstrlenA(lpCommandLineAnsi) * 4) + 0x10;
-				dfwcharp pCommandLine = (dfwcharp)DfsMalloc(dwSize + 0x10);
-				ConvertAnsiToUnicode(lpCommandLineAnsi, pCommandLine, dwSize / sizeof(dfwchar));
-				int iRet = (int)MixDfs(NULL, pCommandLine);
-				DfsFree(pCommandLine);
-				return iRet;
-			}
+    if (lpCmdLine != NULL)
+    {
+        if (lstrlen(lpCmdLine) > 8)
+            if (memcmp(lpCmdLine, "DoRemix ", 8) == 0)
+            {
+                LPCSTR lpCommandLineAnsi = lpCmdLine + 8;
+                DWORD dwSize = (lstrlenA(lpCommandLineAnsi) * 4) + 0x10;
+                dfwcharp pCommandLine = (dfwcharp)DfsMalloc(dwSize + 0x10);
+                ConvertAnsiToUnicode(lpCommandLineAnsi, pCommandLine, dwSize / sizeof(dfwchar));
+                int iRet = (int)MixDfs(NULL, pCommandLine);
+                DfsFree(pCommandLine);
+                return iRet;
+            }
 
 
-		if (lstrlen(lpCmdLine) > 15)
-			if (memcmp(lpCmdLine, "RunCommandLine ", 15) == 0)
-			{
-				LPCSTR lpCommandLineAnsi = lpCmdLine + 15;
-				DWORD dwSize = (lstrlenA(lpCommandLineAnsi) * 4) + 0x10;
-				dfwcharp pCommandLine = (dfwcharp)DfsMalloc(dwSize + 0x20);
-				*(pCommandLine + 0) = 's';
-				*(pCommandLine + 1) = 'm';
-				*(pCommandLine + 2) = 'v';
-				*(pCommandLine + 3) = ' ';
-				ConvertAnsiToUnicode(lpCommandLineAnsi, pCommandLine + 4, dwSize / sizeof(dfwchar));
-				int iRet = (int)PerformCommandLine(pCommandLine);
-				DfsFree(pCommandLine);
-				return iRet;
-			}
-	}
+        if (lstrlen(lpCmdLine) > 15)
+            if (memcmp(lpCmdLine, "RunCommandLine ", 15) == 0)
+            {
+                LPCSTR lpCommandLineAnsi = lpCmdLine + 15;
+                DWORD dwSize = (lstrlenA(lpCommandLineAnsi) * 4) + 0x10;
+                dfwcharp pCommandLine = (dfwcharp)DfsMalloc(dwSize + 0x20);
+                *(pCommandLine + 0) = 's';
+                *(pCommandLine + 1) = 'm';
+                *(pCommandLine + 2) = 'v';
+                *(pCommandLine + 3) = ' ';
+                ConvertAnsiToUnicode(lpCommandLineAnsi, pCommandLine + 4, dwSize / sizeof(dfwchar));
+                int iRet = (int)PerformCommandLine(pCommandLine);
+                DfsFree(pCommandLine);
+                return iRet;
+            }
+    }
     // Initialize application by setting up the main window.
     hWndMain = InitApplication(hInstance, nCmdShow);
     if (hWndMain==NULL)

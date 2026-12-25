@@ -110,117 +110,117 @@ int PerformTestIdentical(int nbarg,char* argvid[])
 
 BOOL DoRawUncompressMemTest(const char*file_in, int nbLoop)
 {
-	BOOL success = TRUE;
-	int res;
-	FILE* fin;
+    BOOL success = TRUE;
+    int res;
+    FILE* fin;
 
-	abstract_decompress_stream strm;
-	unsigned char* buf = (unsigned char*)DfsMalloc(2 * (BLOCK_SIZE_RAWUNCOMPRESSDIRECT));
-	unsigned char* buf_in = buf;
-	unsigned char* buf_out = buf + (BLOCK_SIZE_RAWUNCOMPRESSDIRECT);
-	int loop;
-	if (buf == NULL)
-		return FALSE;
-	fin = fopen(file_in, "rb");
-	if (fin == NULL)
-	{
-		printf("cannot open %s\n", file_in);
-		DfsFree(buf);
-		return FALSE;
-	}
+    abstract_decompress_stream strm;
+    unsigned char* buf = (unsigned char*)DfsMalloc(2 * (BLOCK_SIZE_RAWUNCOMPRESSDIRECT));
+    unsigned char* buf_in = buf;
+    unsigned char* buf_out = buf + (BLOCK_SIZE_RAWUNCOMPRESSDIRECT);
+    int loop;
+    if (buf == NULL)
+        return FALSE;
+    fin = fopen(file_in, "rb");
+    if (fin == NULL)
+    {
+        printf("cannot open %s\n", file_in);
+        DfsFree(buf);
+        return FALSE;
+    }
 
-	fseek(fin, 0, SEEK_END);
-	size_t fileSize = (size_t)ftell(fin);
+    fseek(fin, 0, SEEK_END);
+    size_t fileSize = (size_t)ftell(fin);
 
-	unsigned char* fileBuff = DfsMalloc((size_t)fileSize + 1);
+    unsigned char* fileBuff = DfsMalloc((size_t)fileSize + 1);
 
-	fseek(fin, 0, SEEK_SET);
-	if (fread(fileBuff, 1, (size_t)fileSize, fin) != (size_t)fileSize)
-	{
+    fseek(fin, 0, SEEK_SET);
+    if (fread(fileBuff, 1, (size_t)fileSize, fin) != (size_t)fileSize)
+    {
 
-		printf("cannot read file %s\n", file_in);
-		DfsFree(buf);
-		DfsFree(fileBuff);
-		fclose(fin);
-		return FALSE;
-	}
+        printf("cannot read file %s\n", file_in);
+        DfsFree(buf);
+        DfsFree(fileBuff);
+        fclose(fin);
+        return FALSE;
+    }
 
-	for (loop = 0; loop < nbLoop; loop++)
-	{
-		//fseek(fin, 0, SEEK_SET);
-		size_t pos_read = 0;
-		DfsClearStruct(&strm, 0, sizeof(abstract_decompress_stream));
-		res = abstract_init_prefix(&strm);
-		if (res != ABSTR_COMPRESS_Z_OK)
-		{
-			printf("cannot init compress\n");
-			fclose(fin);
-			DfsFree(buf);
-			DfsFree(fileBuff);
-			return FALSE;
-		}
-		int err = ABSTR_DECOMPRESS_Z_OK;
-		while (success)
-		{
-			if (pos_read >= fileSize)
-				break;
-			size_t nb_read = (BLOCK_SIZE_RAWUNCOMPRESSDIRECT < (fileSize - pos_read)) ?
-			BLOCK_SIZE_RAWUNCOMPRESSDIRECT : (fileSize - pos_read);
-			memcpy(buf_in, fileBuff + pos_read, nb_read);
-			pos_read += nb_read;
+    for (loop = 0; loop < nbLoop; loop++)
+    {
+        //fseek(fin, 0, SEEK_SET);
+        size_t pos_read = 0;
+        DfsClearStruct(&strm, 0, sizeof(abstract_decompress_stream));
+        res = abstract_init_prefix(&strm);
+        if (res != ABSTR_COMPRESS_Z_OK)
+        {
+            printf("cannot init compress\n");
+            fclose(fin);
+            DfsFree(buf);
+            DfsFree(fileBuff);
+            return FALSE;
+        }
+        int err = ABSTR_DECOMPRESS_Z_OK;
+        while (success)
+        {
+            if (pos_read >= fileSize)
+                break;
+            size_t nb_read = (BLOCK_SIZE_RAWUNCOMPRESSDIRECT < (fileSize - pos_read)) ?
+            BLOCK_SIZE_RAWUNCOMPRESSDIRECT : (fileSize - pos_read);
+            memcpy(buf_in, fileBuff + pos_read, nb_read);
+            pos_read += nb_read;
 
-			strm.avail_in = (uInt)nb_read;
-			strm.next_in = buf_in;
+            strm.avail_in = (uInt)nb_read;
+            strm.next_in = buf_in;
 
-			while (success)
-			{
-				strm.avail_out = (uInt)(BLOCK_SIZE_RAWUNCOMPRESSDIRECT);
-				strm.next_out = buf_out;
-				err = abstract_decompress(&strm, ABSTR_DECOMPRESS_Z_SYNC_FLUSH);
+            while (success)
+            {
+                strm.avail_out = (uInt)(BLOCK_SIZE_RAWUNCOMPRESSDIRECT);
+                strm.next_out = buf_out;
+                err = abstract_decompress(&strm, ABSTR_DECOMPRESS_Z_SYNC_FLUSH);
 
-				if ((err != ABSTR_DECOMPRESS_Z_OK) && (err != ABSTR_DECOMPRESS_Z_STREAM_END))
-				{
-					printf("ERROR\n");
-					break;
-				}
+                if ((err != ABSTR_DECOMPRESS_Z_OK) && (err != ABSTR_DECOMPRESS_Z_STREAM_END))
+                {
+                    printf("ERROR\n");
+                    break;
+                }
 
-				uInt doneOut = (uInt)((BLOCK_SIZE_RAWUNCOMPRESSDIRECT)-strm.avail_out);
-				if (doneOut > 0)
-				{
-
-
-				}
-				if (doneOut == 0)
-					break;
-				if (strm.avail_in == 0)
-					break;
-			}
-			if (err == ABSTR_DECOMPRESS_Z_STREAM_END)
-				break;
-		}
-
-		while (success)
-		{
-			strm.avail_out = (uInt)(BLOCK_SIZE_RAWUNCOMPRESSDIRECT);
-			strm.next_out = buf_out;
-			err = abstract_decompress(&strm, ABSTR_DECOMPRESS_Z_FINISH);
-			uInt done = (uInt)((BLOCK_SIZE_RAWUNCOMPRESSDIRECT)-strm.avail_out);
-			if (done > 0)
-			{
+                uInt doneOut = (uInt)((BLOCK_SIZE_RAWUNCOMPRESSDIRECT)-strm.avail_out);
+                if (doneOut > 0)
+                {
 
 
-			}
-			if (done == 0)
-				break;
-		}
-		if (err != ABSTR_DECOMPRESS_Z_STREAM_END)
-			printf("Error:\n");
-		abstract_decompress_end(&strm);
-	}
-	fclose(fin);
-	DfsFree(fileBuff);
-	DfsFree(buf);
-	return success;
+                }
+                if (doneOut == 0)
+                    break;
+                if (strm.avail_in == 0)
+                    break;
+            }
+            if (err == ABSTR_DECOMPRESS_Z_STREAM_END)
+                break;
+        }
+
+        while (success)
+        {
+            strm.avail_out = (uInt)(BLOCK_SIZE_RAWUNCOMPRESSDIRECT);
+            strm.next_out = buf_out;
+            err = abstract_decompress(&strm, ABSTR_DECOMPRESS_Z_FINISH);
+            uInt done = (uInt)((BLOCK_SIZE_RAWUNCOMPRESSDIRECT)-strm.avail_out);
+            if (done > 0)
+            {
+
+
+            }
+            if (done == 0)
+                break;
+        }
+        if (err != ABSTR_DECOMPRESS_Z_STREAM_END)
+            printf("Error:\n");
+        abstract_decompress_end(&strm);
+    }
+    fclose(fin);
+    DfsFree(fileBuff);
+    DfsFree(buf);
+    return success;
 }
 
 
@@ -238,9 +238,9 @@ int retTryCustomMain;
     DfsCrc32(0,(void*)" ",1); // init CRC32
 
     setlocale(LC_CTYPE,"UTF-8");
-	retTryCustomMain = TryCustomMain(argc, argv, &mustContinue);
-	if (mustContinue == FALSE)
-		return retTryCustomMain;
+    retTryCustomMain = TryCustomMain(argc, argv, &mustContinue);
+    if (mustContinue == FALSE)
+        return retTryCustomMain;
 
     /*
     if (argc>=2)
@@ -323,61 +323,61 @@ int retTryCustomMain;
     iCommandLinePos += dfUnicodeStrlen(pCommandLine+iCommandLinePos);
 
 #ifdef RAWCOMPRESSDIRECT
-	if (argc>3)
-		if (strcmp(argv[1], "/compressraw") == 0)
-		{
-			BOOL success;
-			const char* srcFile = argv[2];
-			const char* dstFile = argv[3];
-			unsigned int ratio = 0;
-			int strip_prefix = 0;
-			int isStandardzLibWithNegMaxWBits = 0;
-			if (argc > 4)
-				ratio = (unsigned int)atol(argv[4]);
-			if (argc > 5)
-				isStandardzLibWithNegMaxWBits = (int)atoi(argv[5]);
-			if (argc > 6)
-				if ((strcmp(argv[6], "stripprefix") == 0) || (strcmp(argv[6], "strip") == 0))
-					strip_prefix = 1;
-			success = DoRawCompress(srcFile, dstFile, ratio, isStandardzLibWithNegMaxWBits, strip_prefix);
-			if (success)
-				printf("compress success\n");
-			else
-				printf("compress fail\n");
-			return success ? 0 : 1;
-		}
+    if (argc>3)
+        if (strcmp(argv[1], "/compressraw") == 0)
+        {
+            BOOL success;
+            const char* srcFile = argv[2];
+            const char* dstFile = argv[3];
+            unsigned int ratio = 0;
+            int strip_prefix = 0;
+            int isStandardzLibWithNegMaxWBits = 0;
+            if (argc > 4)
+                ratio = (unsigned int)atol(argv[4]);
+            if (argc > 5)
+                isStandardzLibWithNegMaxWBits = (int)atoi(argv[5]);
+            if (argc > 6)
+                if ((strcmp(argv[6], "stripprefix") == 0) || (strcmp(argv[6], "strip") == 0))
+                    strip_prefix = 1;
+            success = DoRawCompress(srcFile, dstFile, ratio, isStandardzLibWithNegMaxWBits, strip_prefix);
+            if (success)
+                printf("compress success\n");
+            else
+                printf("compress fail\n");
+            return success ? 0 : 1;
+        }
 #endif
 
 #ifdef RAWUNCOMPRESSDIRECT
-	if (argc>3)
-		if (strcmp(argv[1], "/uncompressraw") == 0)
-		{
-			BOOL success;
-			const char* srcFile = argv[2];
-			const char* dstFile = argv[3];
-			success = DoRawUncompress(srcFile, dstFile);
-			if (success)
-				printf("uncompress success\n");
-			else
-				printf("uncompress fail\n");
-			return success ? 0 : 1;
-		}
+    if (argc>3)
+        if (strcmp(argv[1], "/uncompressraw") == 0)
+        {
+            BOOL success;
+            const char* srcFile = argv[2];
+            const char* dstFile = argv[3];
+            success = DoRawUncompress(srcFile, dstFile);
+            if (success)
+                printf("uncompress success\n");
+            else
+                printf("uncompress fail\n");
+            return success ? 0 : 1;
+        }
 
-	if (argc>2)
-		if (strcmp(argv[1], "/uncompressrawtest") == 0)
-		{
-			BOOL success;
-			const char* srcFile = argv[2];
-			int nbLoop = 1;
-			if (argc>3)
-				nbLoop = atoi(argv[3]);
-			success = DoRawUncompressMemTest(srcFile, nbLoop);
-			if (success)
-				printf("uncompress test success\n");
-			else
-				printf("uncompress test fail\n");
-			return success ? 0 : 1;
-		}
+    if (argc>2)
+        if (strcmp(argv[1], "/uncompressrawtest") == 0)
+        {
+            BOOL success;
+            const char* srcFile = argv[2];
+            int nbLoop = 1;
+            if (argc>3)
+                nbLoop = atoi(argv[3]);
+            success = DoRawUncompressMemTest(srcFile, nbLoop);
+            if (success)
+                printf("uncompress test success\n");
+            else
+                printf("uncompress test fail\n");
+            return success ? 0 : 1;
+        }
 #endif
 
     if (argc>2)

@@ -118,9 +118,9 @@ char  szCrcWanted[256];
   if ((lstrcmp(MakeCrcStringFromCrc(szCrcWanted,dwCrcWanted+0x21032004),szCrc)  == 0)||
       (lstrcmp(MakeCrcStringFromCrc(szCrcWanted,dwCrcWanted+0x28032004),szCrc)  == 0))
   {
-	    if (lpbProf!=NULL)
-			*lpbProf=TRUE;
-		return TRUE;
+        if (lpbProf!=NULL)
+            *lpbProf=TRUE;
+        return TRUE;
   }
 
   // SmartVersion 2.0a
@@ -131,9 +131,9 @@ char  szCrcWanted[256];
   if ((lstrcmp(MakeCrcStringFromCrc(szCrcWanted,dwCrcWanted+0x29052005),szCrc)  == 0)||
       (lstrcmp(MakeCrcStringFromCrc(szCrcWanted,dwCrcWanted+0x01122004),szCrc)  == 0))
   {
-	    if (lpbProf!=NULL)
-			*lpbProf=TRUE;
-		return TRUE;
+        if (lpbProf!=NULL)
+            *lpbProf=TRUE;
+        return TRUE;
   }
 
   return FALSE;

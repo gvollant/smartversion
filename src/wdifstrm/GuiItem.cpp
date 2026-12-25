@@ -442,7 +442,7 @@ GUIITEM::GUIITEM()
     pfStripIdentical=FALSE;
     fMd5 = TRUE;
     fSha1 = FALSE;
-	fSha256 = FALSE;
+    fSha256 = FALSE;
 
     sizeTB.cx = sizeTB.cy = 0;
     dwLangUISelect=LANGUI_SELECT_AUTO;

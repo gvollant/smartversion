@@ -133,30 +133,30 @@ extern "C" {
 #define ABSTRACT_CPR_PARAM_ZSTANDARD_BIS_22 592
 
 
-	struct abstract_compress_stream_s;
+    struct abstract_compress_stream_s;
 
-	typedef int(INTERNALDFSCALLBACK * t_abstract_compress) (struct abstract_compress_stream_s* strm, int flush);
-	typedef int(INTERNALDFSCALLBACK * t_abstract_compress_end) (struct abstract_compress_stream_s* strm);
+    typedef int(INTERNALDFSCALLBACK * t_abstract_compress) (struct abstract_compress_stream_s* strm, int flush);
+    typedef int(INTERNALDFSCALLBACK * t_abstract_compress_end) (struct abstract_compress_stream_s* strm);
 
-	typedef struct abstract_compress_stream_s {
-		Bytef    *next_in;  /* next input byte */
-		uInt     avail_in;  /* number of bytes available at next_in */
-		dfuLong64 total_in;  /* total nb of input bytes read so far */
+    typedef struct abstract_compress_stream_s {
+        Bytef    *next_in;  /* next input byte */
+        uInt     avail_in;  /* number of bytes available at next_in */
+        dfuLong64 total_in;  /* total nb of input bytes read so far */
 
-		Bytef    *next_out; /* next output byte should be put there */
-		uInt     avail_out; /* remaining free space at next_out */
-		dfuLong64 total_out; /* total nb of bytes output so far */
+        Bytef    *next_out; /* next output byte should be put there */
+        uInt     avail_out; /* remaining free space at next_out */
+        dfuLong64 total_out; /* total nb of bytes output so far */
 
-		t_abstract_compress fnc_compress;
-		t_abstract_compress_end fnc_compress_end;
+        t_abstract_compress fnc_compress;
+        t_abstract_compress_end fnc_compress_end;
 
-		void* p_native_stream;
+        void* p_native_stream;
 
-		int contain_prefix;
-		int is_prefix_write;
-		uInt size_prefix;
-		unsigned char prefix_value;
-	} abstract_compress_stream;
+        int contain_prefix;
+        int is_prefix_write;
+        uInt size_prefix;
+        unsigned char prefix_value;
+    } abstract_compress_stream;
 
 
 
@@ -177,51 +177,51 @@ extern "C" {
 #define ABSTR_CPR_POS_FORMAT_EXTENSION   1
 #define ABSTR_CPR_POS_FORMAT_MIME        2
 
-	void clear_abstract_compress_stream(
-		abstract_compress_stream* strm);
+    void clear_abstract_compress_stream(
+        abstract_compress_stream* strm);
 
-	int abstract_compress_end(abstract_compress_stream* strm);
-	int abstract_compress(abstract_compress_stream* strm, int flush);
+    int abstract_compress_end(abstract_compress_stream* strm);
+    int abstract_compress(abstract_compress_stream* strm, int flush);
 
 
-	/*
-	#define abstract_compress(p_strm,flush) \
-	(((p_strm)->fnc_compress)((p_strm),(flush)))
+    /*
+    #define abstract_compress(p_strm,flush) \
+    (((p_strm)->fnc_compress)((p_strm),(flush)))
 
-	#define abstract_compress_end(p_strm) \
-	(((p_strm)->fnc_compress_end)((p_strm)))
-	*/
-	/*
-	int abstract_init_prefix(abstract_decompress_stream* strm);
-	// inflateInit2(&pReadMultiBuffer->ReadStream[stream_number].zstream, -MAX_WBITS);
-	*/
+    #define abstract_compress_end(p_strm) \
+    (((p_strm)->fnc_compress_end)((p_strm)))
+    */
+    /*
+    int abstract_init_prefix(abstract_decompress_stream* strm);
+    // inflateInit2(&pReadMultiBuffer->ReadStream[stream_number].zstream, -MAX_WBITS);
+    */
 
-	/* deflateInit2(&stream,level,Z_DEFLATED, -MAX_WBITS, DEF_MEM_LEVEL, 0);*/
-	int abstract_init_compress_raw_store(abstract_compress_stream* strm);
+    /* deflateInit2(&stream,level,Z_DEFLATED, -MAX_WBITS, DEF_MEM_LEVEL, 0);*/
+    int abstract_init_compress_raw_store(abstract_compress_stream* strm);
 
-	int abstract_init_compress_inflate_withNegMaxWBits(abstract_compress_stream* strm, int level);
+    int abstract_init_compress_inflate_withNegMaxWBits(abstract_compress_stream* strm, int level);
 
-	/* deflateInit(&zstream,level);*/
-	int abstract_init_compress_inflate_withoutNegMaxWBits(abstract_compress_stream* strm, int level);
-	int abstract_init_compress_inflate_withNegMaxWBits_prefix(abstract_compress_stream* strm, int level);
+    /* deflateInit(&zstream,level);*/
+    int abstract_init_compress_inflate_withoutNegMaxWBits(abstract_compress_stream* strm, int level);
+    int abstract_init_compress_inflate_withNegMaxWBits_prefix(abstract_compress_stream* strm, int level);
 #ifdef COMPRESS_BZIP2
-	int abstract_init_compress_bzip2(abstract_compress_stream* strm, int level);
-	int abstract_init_compress_bzip2_with_prefix(abstract_compress_stream* strm, int level, int prefix);
+    int abstract_init_compress_bzip2(abstract_compress_stream* strm, int level);
+    int abstract_init_compress_bzip2_with_prefix(abstract_compress_stream* strm, int level, int prefix);
 #endif
 
 #ifdef COMPRESS_XZUTILS
-	int abstract_init_compress_xzUtils(abstract_compress_stream* strm, int level, int extreme);
-	int abstract_init_compress_xzUtils_with_prefix(abstract_compress_stream* strm, int level, int extreme, int prefix, int mt);
+    int abstract_init_compress_xzUtils(abstract_compress_stream* strm, int level, int extreme);
+    int abstract_init_compress_xzUtils_with_prefix(abstract_compress_stream* strm, int level, int extreme, int prefix, int mt);
 #endif
 
-	int XflateStore_compress(abstract_compress_stream* strm, int flush);
+    int XflateStore_compress(abstract_compress_stream* strm, int flush);
 
-	int abstract_init_compress_autoselect(abstract_compress_stream* strm, unsigned int ratio, int isStandardzLibWithNegMaxWBits);
+    int abstract_init_compress_autoselect(abstract_compress_stream* strm, unsigned int ratio, int isStandardzLibWithNegMaxWBits);
 
-	const char* abstract_init_compress_autoselect_info(unsigned int ratio,unsigned pos);
+    const char* abstract_init_compress_autoselect_info(unsigned int ratio,unsigned pos);
 
-	/* to prevent abstractCompress from write prefix, call abstract_compress_consume_prefix after init */
-	unsigned char abstract_compress_consume_prefix(abstract_compress_stream* p_strm);
+    /* to prevent abstractCompress from write prefix, call abstract_compress_consume_prefix after init */
+    unsigned char abstract_compress_consume_prefix(abstract_compress_stream* p_strm);
 
 #ifdef __cplusplus
 }

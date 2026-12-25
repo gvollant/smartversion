@@ -78,7 +78,7 @@ int InitOutPatchStream(OUT_MULTI_BUFFER *pOutPatchStream,dfuLong32 CompressRatio
 
 
   if (CompressRatio>=21)
-	  pOutPatchStream->fCompressPrefix=TRUE;
+      pOutPatchStream->fCompressPrefix=TRUE;
 
   if (pOutPatchStream->outBuffer == NULL)
   {
@@ -109,17 +109,17 @@ int InitOutPatchStream(OUT_MULTI_BUFFER *pOutPatchStream,dfuLong32 CompressRatio
                             (int) (CompressRatio >=
                                    6) ? 9 : ABSTR_COMPRESS_Z_DEFAULT_COMPRESSION);
     }
-	else if (!pOutPatchStream->fCompressPrefix)
+    else if (!pOutPatchStream->fCompressPrefix)
     {
         if (pOutPatchStream->WriteStream[i].streamBuf != NULL)
           err = abstract_init_compress_inflate_withNegMaxWBits(&pOutPatchStream->WriteStream[i].zstream,
                              (int) (CompressRatio >= 6) ? 9 : ABSTR_COMPRESS_Z_DEFAULT_COMPRESSION);
     }
-	else
-	{
-		int CompressRatioThis = (int)CompressRatio;
-		if ((CompressRatioThis>=51) && (CompressRatioThis<=59) && (i == SEQINFO_STREAM))
-			CompressRatioThis=9;
+    else
+    {
+        int CompressRatioThis = (int)CompressRatio;
+        if ((CompressRatioThis>=51) && (CompressRatioThis<=59) && (i == SEQINFO_STREAM))
+            CompressRatioThis=9;
     if ((CompressRatioThis & 0x40000000) != 0)
     {
       if (i == SEQINFO_STREAM)
@@ -130,7 +130,7 @@ int InitOutPatchStream(OUT_MULTI_BUFFER *pOutPatchStream,dfuLong32 CompressRatio
         if (pOutPatchStream->WriteStream[i].streamBuf != NULL)
           err = abstract_init_compress_autoselect(&pOutPatchStream->WriteStream[i].zstream,
                              CompressRatioThis,1);
-	}
+    }
 
     if ((err != ABSTR_COMPRESS_Z_OK) || (pOutPatchStream->WriteStream[i].streamBuf == NULL))
     {
@@ -183,7 +183,7 @@ void ReleaseOutPatchStream(OUT_MULTI_BUFFER *pOutPatchStream)
     abstract_compress_end(&pOutPatchStream->WriteStream[i].zstream);
     DfsFree(pOutPatchStream->WriteStream[i].streamBuf);
   }
-	  DfsFree(pOutPatchStream->outBuffer);
+      DfsFree(pOutPatchStream->outBuffer);
 }
 
 
@@ -357,7 +357,7 @@ int FlushWriteStreamData(OUT_MULTI_BUFFER *pOutPatchStream, OUT_DATA_STREAM* pOu
   }
   else
   {
-	  dfuLong32 abstract_decompressor = (pOutPatchStream->fCompressPrefix) ? SMALLHEADER_ASTRACT_DECOMPRESSOR : 0;
+      dfuLong32 abstract_decompressor = (pOutPatchStream->fCompressPrefix) ? SMALLHEADER_ASTRACT_DECOMPRESSOR : 0;
       iPosInHead = 1;
       flushing = (flush == ABSTR_COMPRESS_Z_FINISH) ? SMALLHEADER_ENDSTREAM_MASK : 0;
 

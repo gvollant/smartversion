@@ -67,10 +67,10 @@ void DispOutUnicodeString_CPP(dfwcharpc str)
         dfwb.u.wc = *(str+i);
         *(pUseBuf+i) = dfwb.u.b[0] | (((wchar_t)dfwb.u.b[1])<<8);
     }
-	#ifndef ANDROID
+    #ifndef ANDROID
     std::setlocale(LC_ALL,"French");
     std::wprintf(pUseBuf);
-	#endif
+    #endif
 
     if (pUseBuf != szStdConvertBuffer)
         DfsFree(pUseBuf);

@@ -50,9 +50,9 @@ extern "C" {
 int SVFAPI BuildPatchFromTwoFile(const char*DfsToBuild,const char*FirstFilename,const char*SecondFileName);
 int SVFAPI BuildPatchFromTwoFileEx(const char*DfsToBuild, const char*FirstFilename, const char*SecondFileName, char*errText, dfuLong32 dwErrTextSize);
 int SVFAPI BuildPatchFromTwoFileEx2(const char*DfsToBuild, const char*FirstFilename, const char*SecondFileName, char*errText, dfuLong32 dwErrTextSize,
-	signed long CompressRatio,signed long HashBits,signed long BlockSize);
+    signed long CompressRatio,signed long HashBits,signed long BlockSize);
 int SVFAPI BuildPatchFromTwoFileEx3(const char*DfsToBuild, const char*FirstFilename, const char*SecondFileName, char*errText, dfuLong32 dwErrTextSize,
-	signed long CompressRatio, signed long HashBits, signed long BlockSize, signed long supp_flags);
+    signed long CompressRatio, signed long HashBits, signed long BlockSize, signed long supp_flags);
 
 #if defined (COMPRESSIONPARAM_DEFINED)
 int SVFAPI BuildPatchFromTwoFileExCprParam(const char*DfsToBuild, const char*FirstFilename, const char*SecondFileName, char*errText, dfuLong32 dwErrTextSize,
@@ -61,7 +61,7 @@ int SVFAPI BuildPatchFromTwoFileExCprParam(const char*DfsToBuild, const char*Fir
 
 int SVFAPI AppendPatch(const char* szDfsWork, const char* szDfsToAppend, char* errText, dfuLong32 dwErrTextSize);
 int SVFAPI RecompressPatch(const char* DfsOrg,const char*DfsToBuild, char*errText, dfuLong32 dwErrTextSize,
-	signed long CompressRatio, signed long HashBits, signed long BlockSize, signed long supp_flags);
+    signed long CompressRatio, signed long HashBits, signed long BlockSize, signed long supp_flags);
 #ifdef __cplusplus
 }
 #endif

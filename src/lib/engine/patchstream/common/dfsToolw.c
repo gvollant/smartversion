@@ -152,12 +152,12 @@ void SVFAPI SyncDifDeleteMutex(SYNC_DIF_MUTEX_OBJECT pMut)
 #ifdef DIFSTRM_USING_WINRT_API
 int SVFAPI dfUnicodeStrcmpi(dfwcharpc str1,dfwcharpc str2)
 {
-	return _wcsicmp((const wchar_t *)str1,(const wchar_t *)str2);
+    return _wcsicmp((const wchar_t *)str1,(const wchar_t *)str2);
 }
 
 int SVFAPI dfUnicodeStrcmp(dfwcharpc str1,dfwcharpc str2)
 {
-	return wcscmp((const wchar_t *)str1,(const wchar_t *)str2);
+    return wcscmp((const wchar_t *)str1,(const wchar_t *)str2);
 }
 
 
@@ -252,7 +252,7 @@ WIN32KIND GetWin32VerKind()
 
 
 #ifdef DIFSTRM_USING_WINRT_API
-	return KIND_WINNT;
+    return KIND_WINNT;
 #else
   WORD wVer;
   if ((GetVersion() & 0x80000000) == 0)
@@ -282,15 +282,15 @@ void InitConsole()
 
 #ifdef DIFSTRM_USING_WINRT_API
 
-	unsigned long dfPhysicalMemoryKBvalue=0;
+    unsigned long dfPhysicalMemoryKBvalue=0;
 
 
 dfuLong32 SVFAPI GetPhysicalMemoryKb()
 {
-	if (dfPhysicalMemoryKBvalue!=0)
-		return (dfuLong32)dfPhysicalMemoryKBvalue;
-	else
-		return 256*1024;
+    if (dfPhysicalMemoryKBvalue!=0)
+        return (dfuLong32)dfPhysicalMemoryKBvalue;
+    else
+        return 256*1024;
 }
 
 
@@ -351,13 +351,13 @@ BOOL ConvertNum64ToUnformattedStrAnsi(dfuLong64 dfNum,char* szAnsi, dfuLong32 df
     dfuLong32 i=0;
 
 #ifdef DIFSTRM_USING_WINRT_API
-	if ((dfNum>>32) == 0)
+    if ((dfNum>>32) == 0)
       sprintf(szNum,"%lu",(DWORD)dfNum);
     else
-	{
-		sprintf(szNum,"%I64u",(unsigned __int64)dfNum);
-	}
-	dfLenRaw = (dfuLong32)strlen(szNum);
+    {
+        sprintf(szNum,"%I64u",(unsigned __int64)dfNum);
+    }
+    dfLenRaw = (dfuLong32)strlen(szNum);
 #else
     if ((dfNum>>32) == 0)
       wsprintfA(szNum,"%lu",(DWORD)dfNum);

@@ -90,7 +90,7 @@ typedef struct
 
     dfuLong32 dfStepAlloc;
     dfuLong32 dfWritePossible;
-	dfuLong32 countUsage;
+    dfuLong32 countUsage;
 
     CURRENT_READ_PTR_RAMDIF current_read_ptr_ramdif;
     DFSPATCHANALYSEINFO_MEMORY dfsPatchAnalyseInfo;

@@ -71,7 +71,7 @@ class ml_Hyperlink
     void SetAddress(const TCHAR* pch);
 
   private:
-	void SetText(LPCTSTR lpText);
+    void SetText(LPCTSTR lpText);
 
   protected:
     static BOOL mRegistered;

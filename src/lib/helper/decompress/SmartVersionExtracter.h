@@ -87,8 +87,8 @@ dfuLong32 dwMinProgress, dfuLong32 dwMaxProgress)
 #define SMVSCALLBACKRETURN int
 
 typedef SMVSCALLBACKRETURN(SMVSCALLBACK * smvExtractCallBack) (smv_uint_32 dwPos,
-	const void* dfpAdditionnalInfo,
-	const void* dfUserPtr);
+    const void* dfpAdditionnalInfo,
+    const void* dfUserPtr);
 
 
 int select_extracting_base(smv_file*, int base_version_number, const char* base_version_location);

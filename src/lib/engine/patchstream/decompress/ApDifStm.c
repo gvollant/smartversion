@@ -71,7 +71,7 @@ int InitReadMultiBuffer(READ_MULTI_BUFFER* pReadMultiBuffer)
       clear_abstract_decompress_stream(&pReadMultiBuffer->ReadStream[i].zstream);
       pReadMultiBuffer->ReadStream[i].inflateInitDone = FALSE;
       pReadMultiBuffer->ReadStream[i].inflateInitNegMaxWBits = FALSE;
-	  pReadMultiBuffer->ReadStream[i].abstractDecompressor = FALSE;
+      pReadMultiBuffer->ReadStream[i].abstractDecompressor = FALSE;
   }
 
   pReadMultiBuffer->inBuffer = (dfbytep) DfsMalloc((size_t) (pReadMultiBuffer->inBufferSize));
@@ -130,12 +130,12 @@ void RealignStream(RD_UNIT_STREAM *rstr)
   {
     dfbytep dfDest = rstr->streamBuf;
     dfbytep dfSource = rstr->streamBuf + rstr->posReadBuf;
-	  /*
+      /*
     dfuLong32 i;
     for (i = 0; i < rstr->posWriteBuf - rstr->posReadBuf; i++)
       *(dfDest++) = *(dfSource++);
 
-	   */
+       */
     DfsMemmove(dfDest,dfSource,rstr->posWriteBuf - rstr->posReadBuf);
 
     rstr->posWriteBuf -= rstr->posReadBuf;
@@ -195,7 +195,7 @@ int TryReadInBuffer(READ_MULTI_BUFFER* pReadMultiBuffer,IN_DATA_STREAM * pIn_dat
   {
     dfbytep dfDest = pReadMultiBuffer->inBuffer + pReadMultiBuffer->inBufferPos;
     dfbytep dfSource = (dfbytep)pIn_data_stream->next_in;
-	  /*
+      /*
     dfuLong32 i;
     for (i = 0; i < dfDoCopy; i++)
       *(dfDest++) = *(dfSource++);
@@ -256,8 +256,8 @@ ReadUntilDataFilledFromStream(READ_MULTI_BUFFER* pReadMultiBuffer, IN_DATA_STREA
           fEndOfStream = (headerFirstByte & SMALLHEADER_ENDSTREAM_MASK) != 0;
           stream_number = (headerFirstByte & SMALLHEADER_NUMBERSTREAM_MASK);
           pReadMultiBuffer->ReadStream[stream_number].inflateInitNegMaxWBits = TRUE;
-		  pReadMultiBuffer->ReadStream[stream_number].abstractDecompressor =
-			  ((headerFirstByte & SMALLHEADER_ASTRACT_DECOMPRESSOR_MASK) != 0) ? TRUE : FALSE;
+          pReadMultiBuffer->ReadStream[stream_number].abstractDecompressor =
+              ((headerFirstByte & SMALLHEADER_ASTRACT_DECOMPRESSOR_MASK) != 0) ? TRUE : FALSE;
       }
     }
 
@@ -289,8 +289,8 @@ ReadUntilDataFilledFromStream(READ_MULTI_BUFFER* pReadMultiBuffer, IN_DATA_STREA
         {
             if (pReadMultiBuffer->ReadStream[stream_number].streamBuf != NULL)
                 errInit = abstract_init_prefix(&pReadMultiBuffer->ReadStream[stream_number].zstream);
-		}
-		else
+        }
+        else
         if (pReadMultiBuffer->ReadStream[stream_number].inflateInitNegMaxWBits)
         {
             if (pReadMultiBuffer->ReadStream[stream_number].streamBuf != NULL)
@@ -476,7 +476,7 @@ GetDataFromStream(READ_MULTI_BUFFER* pReadMultiBuffer, IN_DATA_STREAM * pIn_data
     {
       dfbytep dfDest = (dfbytep)buf;
       dfbytep dfSource = rstr->streamBuf + rstr->posReadBuf;
-		/*
+        /*
       dfuLong32 i;
       for (i = 0; i < dfCopy; i++)
         *(dfDest++) = *(dfSource++);

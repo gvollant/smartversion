@@ -183,23 +183,23 @@ BOOL SVFAPI RemoveTag(DFTAGLIST TagList, dfuLong32 TagNumber)
 
 dfuLong32 SVFAPI GetCountOfTags(DFTAGLIST TagList)
 {
-	DFSTAGLISTINTERNAL *DfsTagListInternal = (DFSTAGLISTINTERNAL *)TagList;
-	if (TagList == NULL)
-		return 0;
-	return GetNbElemSA(DfsTagListInternal->sa);
+    DFSTAGLISTINTERNAL *DfsTagListInternal = (DFSTAGLISTINTERNAL *)TagList;
+    if (TagList == NULL)
+        return 0;
+    return GetNbElemSA(DfsTagListInternal->sa);
 }
 
 dfuLong32 SVFAPI GetTagNumberAtPos(DFTAGLIST TagList, dfuLong32 pos)
 {
-	DFSTAGLISTINTERNAL *DfsTagListInternal = (DFSTAGLISTINTERNAL *)TagList;
-	const DFSTAG_ITEM_SORT_INDEX * pFound;
-	if (TagList == NULL)
-		return 0;
-	if (pos >= GetNbElemSA(DfsTagListInternal->sa))
-		return 0;
-	pFound = (const DFSTAG_ITEM_SORT_INDEX *)GetElemPtrSA(DfsTagListInternal->sa, pos);
+    DFSTAGLISTINTERNAL *DfsTagListInternal = (DFSTAGLISTINTERNAL *)TagList;
+    const DFSTAG_ITEM_SORT_INDEX * pFound;
+    if (TagList == NULL)
+        return 0;
+    if (pos >= GetNbElemSA(DfsTagListInternal->sa))
+        return 0;
+    pFound = (const DFSTAG_ITEM_SORT_INDEX *)GetElemPtrSA(DfsTagListInternal->sa, pos);
 
-	return (pFound != NULL) ? pFound->dfTagNumber : 0;
+    return (pFound != NULL) ? pFound->dfTagNumber : 0;
 }
 
 BOOL

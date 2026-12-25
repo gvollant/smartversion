@@ -127,7 +127,7 @@ void *DfsRealloc(void *ptr, size_t size)
 #else
 BOOL CheckEmptyAlloc()
 {
-	return TRUE;
+    return TRUE;
 }
 
 void *DfsRealloc(void *ptr, size_t size)

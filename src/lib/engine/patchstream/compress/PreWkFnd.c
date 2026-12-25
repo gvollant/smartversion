@@ -3485,7 +3485,7 @@ return FALSE;
                   CACHE_HASH_INFO* pLatest ;
                   dfNbCacheHashValue--;
                   pLatest = ((CACHE_HASH_INFO*)(((dfbytep)pBufCacheHashFatLikeSearch)+(dfNbCacheHashValue*dfCacheHashItemSize)));
-				  DfsMemmove(pCurEvolution, pLatest, dfCacheHashItemSize);
+                  DfsMemmove(pCurEvolution, pLatest, dfCacheHashItemSize);
               }
 #endif
           }
@@ -3503,7 +3503,7 @@ return FALSE;
                   CACHE_HASH_INFO* pLatest ;
                   dfNbCacheHashValue--;
                   pLatest = ((CACHE_HASH_INFO*)(((dfbytep)pBufCacheHashFatLikeSearch)+(dfNbCacheHashValue*dfCacheHashItemSize)));
-				  DfsMemmove(pCurEvolution, pLatest, dfCacheHashItemSize);
+                  DfsMemmove(pCurEvolution, pLatest, dfCacheHashItemSize);
               }
 #endif
           }

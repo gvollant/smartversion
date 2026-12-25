@@ -2325,121 +2325,121 @@ void testdateapi()
 
 dfuLong64 myGetRand(dfuLong64 limitHigh)
 {
-	dfuLong64 val;
-	double rand1 = (rand()*(double)1.0) / RAND_MAX;
-	double rand2 = (rand()*(double)1.0) / (RAND_MAX*100.);
+    dfuLong64 val;
+    double rand1 = (rand()*(double)1.0) / RAND_MAX;
+    double rand2 = (rand()*(double)1.0) / (RAND_MAX*100.);
 
-	val=(dfuLong64)(limitHigh * (rand1 + rand2));
-	while (val >= limitHigh)
-		val -= limitHigh;
-	return val;
+    val=(dfuLong64)(limitHigh * (rand1 + rand2));
+    while (val >= limitHigh)
+        val -= limitHigh;
+    return val;
 }
 
 void TestFMIO(dfwcharpc FileName)
 {
-	ORIGDATA org;
-	H_ERROR_INFO* pei = NULL;
+    ORIGDATA org;
+    H_ERROR_INFO* pei = NULL;
 
-	HFILECONTENTREADBUF hFileContentReadBuf = NULL;
-	dfuLong32 adler32_ = 0;
+    HFILECONTENTREADBUF hFileContentReadBuf = NULL;
+    dfuLong32 adler32_ = 0;
 
-	dfuLong64 size = GetFileSizeByName(FileName,NULL, pei);
-	if (GetFileFullContentBuffer(FileName, FILEFULLCONTENTBUFFER_READ, 0,
-		&hFileContentReadBuf,
-		&org, pei))
-	{
-		dfuLong64 pos=0;
-		dfuLong32 sizeRead = 1;
-		for (int iLoop = 0; iLoop < 1000; iLoop++)
-		{
-			if ((myGetRand(10)>4) && ((pos + sizeRead < size)))
-			{
-				pos += sizeRead;
-			}
-			else
-			{
-				pos = myGetRand(size - 1);
-			}
+    dfuLong64 size = GetFileSizeByName(FileName,NULL, pei);
+    if (GetFileFullContentBuffer(FileName, FILEFULLCONTENTBUFFER_READ, 0,
+        &hFileContentReadBuf,
+        &org, pei))
+    {
+        dfuLong64 pos=0;
+        dfuLong32 sizeRead = 1;
+        for (int iLoop = 0; iLoop < 1000; iLoop++)
+        {
+            if ((myGetRand(10)>4) && ((pos + sizeRead < size)))
+            {
+                pos += sizeRead;
+            }
+            else
+            {
+                pos = myGetRand(size - 1);
+            }
 
-			sizeRead = 1 + (dfuLong32)myGetRand(16384 * 8);
-			if ((pos + sizeRead) > size)
-				sizeRead = (dfuLong32)(size - pos);
+            sizeRead = 1 + (dfuLong32)myGetRand(16384 * 8);
+            if ((pos + sizeRead) > size)
+                sizeRead = (dfuLong32)(size - pos);
 
-			const unsigned char* ptr = ((const unsigned char*)GetOrigDataPtrpDataBySizeView(&org, pos, sizeRead));
-			const unsigned char* ptr2 = ((const unsigned char*)GetOrigDataPtrpDataBySizeView(&org, pos, sizeRead));
-			if (ptr != ptr2)
-			{
-				printf("**** adl stupid\n ");
-			}
-			ptr += pos;
-			adler32_ = adler32(adler32_, ptr, sizeRead);
-		}
-		CloseFileFullContentBuffer(hFileContentReadBuf);
-	}
-	printf("File %S size %I64u adler32_work=%08x\n", FileName, size, adler32_);
-	return;
+            const unsigned char* ptr = ((const unsigned char*)GetOrigDataPtrpDataBySizeView(&org, pos, sizeRead));
+            const unsigned char* ptr2 = ((const unsigned char*)GetOrigDataPtrpDataBySizeView(&org, pos, sizeRead));
+            if (ptr != ptr2)
+            {
+                printf("**** adl stupid\n ");
+            }
+            ptr += pos;
+            adler32_ = adler32(adler32_, ptr, sizeRead);
+        }
+        CloseFileFullContentBuffer(hFileContentReadBuf);
+    }
+    printf("File %S size %I64u adler32_work=%08x\n", FileName, size, adler32_);
+    return;
 }
 
 void TestFMIOWrite(dfwcharpc FileName, dfwcharpc FileNameCop)
 {
-	ORIGDATA org;
-	H_ERROR_INFO* pei = NULL;
+    ORIGDATA org;
+    H_ERROR_INFO* pei = NULL;
 
-	HFILECONTENTREADBUF hFileContentReadBuf = NULL;
-	dfuLong32 adler32_ = 0;
+    HFILECONTENTREADBUF hFileContentReadBuf = NULL;
+    dfuLong32 adler32_ = 0;
 
 
-	MyCopyFile(FileName, FileNameCop, FALSE, TRUE, NULL);
-	dfuLong64 sizeCop = GetFileSizeByName(FileNameCop, NULL, pei);
-	dfuLong64 size = sizeCop - (sizeCop / 10);
-	if (GetFileFullContentBuffer(FileNameCop, FILEFULLCONTENTBUFFER_READWRITE | FILEFULLCONTENTBUFFER_RESIZE, size,
-		&hFileContentReadBuf,
-		&org, pei))
-	{
-		dfuLong64 pos = 0;
-		dfuLong32 sizeRead = 1;
-		for (int iLoop = 0; iLoop < 1000; iLoop++)
-		{
-			if ((myGetRand(10)>4) && ((pos + sizeRead < size)))
-			{
-				pos += sizeRead;
-			}
-			else
-			{
-				pos = myGetRand(size - 1);
-			}
+    MyCopyFile(FileName, FileNameCop, FALSE, TRUE, NULL);
+    dfuLong64 sizeCop = GetFileSizeByName(FileNameCop, NULL, pei);
+    dfuLong64 size = sizeCop - (sizeCop / 10);
+    if (GetFileFullContentBuffer(FileNameCop, FILEFULLCONTENTBUFFER_READWRITE | FILEFULLCONTENTBUFFER_RESIZE, size,
+        &hFileContentReadBuf,
+        &org, pei))
+    {
+        dfuLong64 pos = 0;
+        dfuLong32 sizeRead = 1;
+        for (int iLoop = 0; iLoop < 1000; iLoop++)
+        {
+            if ((myGetRand(10)>4) && ((pos + sizeRead < size)))
+            {
+                pos += sizeRead;
+            }
+            else
+            {
+                pos = myGetRand(size - 1);
+            }
 
-			sizeRead = 1 + (dfuLong32)myGetRand(16384 * 8);
-			if ((pos + sizeRead) > size)
-				sizeRead = (dfuLong32)(size - pos);
+            sizeRead = 1 + (dfuLong32)myGetRand(16384 * 8);
+            if ((pos + sizeRead) > size)
+                sizeRead = (dfuLong32)(size - pos);
 
-			unsigned char* ptr = ((unsigned char*)GetOrigDataPtrpDataBySizeView(&org, pos, sizeRead));
-			ptr += pos;
-			adler32_ = adler32(adler32_, ptr, sizeRead);
+            unsigned char* ptr = ((unsigned char*)GetOrigDataPtrpDataBySizeView(&org, pos, sizeRead));
+            ptr += pos;
+            adler32_ = adler32(adler32_, ptr, sizeRead);
 
-			if ((iLoop % 3)==0)
-			{
-				dfuLong32 addBefore = (dfuLong32)myGetRand(sizeRead);
-				dfuLong32 sizeWrite = (dfuLong32)myGetRand(sizeRead - addBefore);
-				dfuLong32 i;
-				for (i = addBefore; i < sizeWrite; i++)
-				{
-					*(ptr + i)  ^= 0xf;
-				}
-				SetDataPtrDirtyByPosSize(&org, pos + addBefore, sizeWrite);
-			}
-		}
+            if ((iLoop % 3)==0)
+            {
+                dfuLong32 addBefore = (dfuLong32)myGetRand(sizeRead);
+                dfuLong32 sizeWrite = (dfuLong32)myGetRand(sizeRead - addBefore);
+                dfuLong32 i;
+                for (i = addBefore; i < sizeWrite; i++)
+                {
+                    *(ptr + i)  ^= 0xf;
+                }
+                SetDataPtrDirtyByPosSize(&org, pos + addBefore, sizeWrite);
+            }
+        }
 
-		CloseFileFullContentBuffer(hFileContentReadBuf);
-	}
-	printf("Write: File %S size %I64u=%I64u, adler32_work=%08x\n", FileName, sizeCop, size, adler32_);
-	return;
+        CloseFileFullContentBuffer(hFileContentReadBuf);
+    }
+    printf("Write: File %S size %I64u=%I64u, adler32_work=%08x\n", FileName, sizeCop, size, adler32_);
+    return;
 }
 
 void doTestFMIO()
 {
-	//TestFMIO(L"y:\\avir\\AN_AMERICAN_TAIL.ISO");
-	//TestFMIOWrite(L"y:\\avir\\.\\Cassys_csc_rerun.ulp", L"y:\\avir\\garbage.bin");
+    //TestFMIO(L"y:\\avir\\AN_AMERICAN_TAIL.ISO");
+    //TestFMIOWrite(L"y:\\avir\\.\\Cassys_csc_rerun.ulp", L"y:\\avir\\garbage.bin");
 }
 
 void main210()
@@ -3143,47 +3143,47 @@ int TestFMIO210mo()
 
 int testapplymem(const char* pat, const char* file, const char* expectedResult)
 {
-	char *prefix = "*y:\\avir\\testpat";
+    char *prefix = "*y:\\avir\\testpat";
 
-	char dstOrg[0x200];
-	dfwchar dfwSrcOrg[MAX_PATH_LENGTH];
-	dfwchar dfwDstOrg[MAX_PATH_LENGTH];
-	strcpy(dstOrg, prefix);
-	strcat(dstOrg, "\\");
-	strcat(dstOrg, file);
+    char dstOrg[0x200];
+    dfwchar dfwSrcOrg[MAX_PATH_LENGTH];
+    dfwchar dfwDstOrg[MAX_PATH_LENGTH];
+    strcpy(dstOrg, prefix);
+    strcat(dstOrg, "\\");
+    strcat(dstOrg, file);
 
 
-	ConvertAnsiToUnicode(file, dfwSrcOrg, MAX_PATH_LENGTH);
-	ConvertAnsiToUnicode(dstOrg, dfwDstOrg, MAX_PATH_LENGTH);
-	//ManualCopyFile()
-	BOOL res = ManualCopyFile(dfwSrcOrg, dfwDstOrg, FALSE, FALSE, NULL);
-	ERROR_MOMENT err_moment = 0;
-	int errinfo = 0;
-	dfuLong32 dfExtractingMethod = 2;
-	char szMsg[0x200] = "";
-	int res2 = ApplyMonofilePatchEx2(prefix, 0, pat, prefix,
-		&err_moment, &errinfo, szMsg, sizeof(szMsg) - 1,
-		dfExtractingMethod, NULL, NULL, 0, 100);
-	printf("res apply : %d - %s - %s\n", res, GetErrorMomentText(err_moment), szMsg);
-	if (res2 == 1)
-	{
+    ConvertAnsiToUnicode(file, dfwSrcOrg, MAX_PATH_LENGTH);
+    ConvertAnsiToUnicode(dstOrg, dfwDstOrg, MAX_PATH_LENGTH);
+    //ManualCopyFile()
+    BOOL res = ManualCopyFile(dfwSrcOrg, dfwDstOrg, FALSE, FALSE, NULL);
+    ERROR_MOMENT err_moment = 0;
+    int errinfo = 0;
+    dfuLong32 dfExtractingMethod = 2;
+    char szMsg[0x200] = "";
+    int res2 = ApplyMonofilePatchEx2(prefix, 0, pat, prefix,
+        &err_moment, &errinfo, szMsg, sizeof(szMsg) - 1,
+        dfExtractingMethod, NULL, NULL, 0, 100);
+    printf("res apply : %d - %s - %s\n", res, GetErrorMomentText(err_moment), szMsg);
+    if (res2 == 1)
+    {
 
-		char dstRes[0x200];
-		dfwchar dfwRes[MAX_PATH_LENGTH];
-		dfwchar dfwResCopy[MAX_PATH_LENGTH];
-		strcpy(dstRes, prefix);
-		strcat(dstRes, "\\");
-		strcat(dstRes, expectedResult);
+        char dstRes[0x200];
+        dfwchar dfwRes[MAX_PATH_LENGTH];
+        dfwchar dfwResCopy[MAX_PATH_LENGTH];
+        strcpy(dstRes, prefix);
+        strcat(dstRes, "\\");
+        strcat(dstRes, expectedResult);
 
-		ConvertAnsiToUnicode(dstRes, dfwRes, MAX_PATH_LENGTH);
-		ConvertAnsiToUnicode("theresult.bin", dfwResCopy, MAX_PATH_LENGTH);
-		MyDeleteFile(dfwResCopy, NULL);
-		if (ManualCopyFile(dfwRes, dfwResCopy, FALSE, FALSE, NULL) == 0)
-			printf("cannot copy dest %s\n",dstRes);
-		else
-			printf("done copy result\n");
-	}
-	return res2;
+        ConvertAnsiToUnicode(dstRes, dfwRes, MAX_PATH_LENGTH);
+        ConvertAnsiToUnicode("theresult.bin", dfwResCopy, MAX_PATH_LENGTH);
+        MyDeleteFile(dfwResCopy, NULL);
+        if (ManualCopyFile(dfwRes, dfwResCopy, FALSE, FALSE, NULL) == 0)
+            printf("cannot copy dest %s\n",dstRes);
+        else
+            printf("done copy result\n");
+    }
+    return res2;
 }
 
 
@@ -3194,11 +3194,11 @@ void demoavir()
 #define offset_pending(a) ((a) / NB_BITS_PACK_PENDING)
 #define mask_pending(a) (1 << ((a) - (((a) / NB_BITS_PACK_PENDING) * NB_BITS_PACK_PENDING)) )
 
-	for (int i = 0; i < 80; i++)
-	{
-		//printf("%03d = %03x  offset = %d mask = %lx\n", i, i, offset_pending(i), (unsigned long)mask_pending(i));
-	}
-	//printf("\n");
+    for (int i = 0; i < 80; i++)
+    {
+        //printf("%03d = %03x  offset = %d mask = %lx\n", i, i, offset_pending(i), (unsigned long)mask_pending(i));
+    }
+    //printf("\n");
 }
 
 #if defined(SMARTVERSION_MAIN)
@@ -3218,13 +3218,13 @@ int retTryCustomMain;
 
     DfsCrc32(0,(BYTE*)" ",1); // init CRC32
 
-	doTestFMIO();
+    doTestFMIO();
 
 
 
-	retTryCustomMain = TryCustomMain(argc, argv, &mustContinue);
-	if (mustContinue == FALSE)
-		return retTryCustomMain;
+    retTryCustomMain = TryCustomMain(argc, argv, &mustContinue);
+    if (mustContinue == FALSE)
+        return retTryCustomMain;
 
 #if defined(DUMPER_HANDER) && !defined(NO_DUMPER_HANDLER)
     if (argc>1)
@@ -3250,7 +3250,7 @@ int retTryCustomMain;
     if (argc>3)
         if (lstrcmpi(argv[1],"/testapplymem")==0)
         {
-		return testapplymem(argv[2], argv[3],argv[4]);
+        return testapplymem(argv[2], argv[3],argv[4]);
 
         }
 #ifdef RAWCOMPRESSDIRECT
@@ -3334,21 +3334,21 @@ int retTryCustomMain;
             BOOL fCrc32PresentBase,fMd5PresentBase,fSha1PresentBase, fSha256PresentBase;
             unsigned char bMd5Base[16];
             unsigned char bSha1Base[20];
-			unsigned char bSha256Base[32];
+            unsigned char bSha256Base[32];
             char TargetFileName[0x200];
             dfuLong64 SizeTarget;
             dfuLong32 crc32Target;
             BOOL fCrc32PresentTarget,fMd5PresentTarget,fSha1PresentTarget, fSha256PresentTarget;
             unsigned char bMd5Target[16];
             unsigned char bSha1Target[20];
-			unsigned char bSha256Target[32];
+            unsigned char bSha256Target[32];
             dfuLong64 dfDeplInPlaceSize,dfDeplOutPlaceSize;
             BOOL fInsertSizeFound;
 
             ERROR_MOMENT err_moment=ERROR_MOMENT_NO_ERROR;
             int errinfo=0;
             char errBuf[0x100]="";
-			fSha256PresentBase = fSha256PresentTarget = FALSE;
+            fSha256PresentBase = fSha256PresentTarget = FALSE;
             int ret = GetSvfMonoPatchInfoEx2(argv[2],
                         &kdfsf,
                         BaseFileName,0x200,&SizeBase,&crc32Base,&fCrc32PresentBase,
