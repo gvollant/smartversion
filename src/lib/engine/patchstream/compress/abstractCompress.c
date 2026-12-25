@@ -569,6 +569,16 @@ static int zstd_mt_zlib_mini_wrap_clone_deflateEnd (z_streamp strm)
   return Z_OK;
 }
 
+static void setMaxCompression(ZSTD_compressionParameters* params)
+{
+  params->windowLog = ZSTD_WINDOWLOG_MAX;
+  params->chainLog = ZSTD_CHAINLOG_MAX;
+  params->hashLog = ZSTD_HASHLOG_MAX;
+  params->searchLog = ZSTD_SEARCHLOG_MAX;
+  params->minMatch = ZSTD_MINMATCH_MIN;
+  params->targetLength = ZSTD_TARGETLENGTH_MAX;
+  params->strategy = ZSTD_STRATEGY_MAX;
+}
 
 static int zstd_mt_zlib_mini_wrap_clone_deflateInit (z_streamp strm, int level, int longwindow, int mt)
 {
@@ -583,13 +593,18 @@ static int zstd_mt_zlib_mini_wrap_clone_deflateInit (z_streamp strm, int level, 
         */
   if (zwc == NULL)
     return Z_MEM_ERROR;
-
-  ZSTD_CCtx_setParameter(zwc, ZSTD_c_compressionLevel, level);
-  if (longwindow==2)
-    ZSTD_CCtx_setParameter(zwc, ZSTD_c_windowLog, (int)ZSTD_WINDOWLOG_MAX_32);
-  else if (longwindow!=0)
-    ZSTD_CCtx_setParameter(zwc, ZSTD_c_windowLog, (int)ZSTD_WINDOWLOG_LIMIT_DEFAULT);
-
+  if (level == 23) {
+    ZSTD_compressionParameters params;
+    ZSTD_CCtx_setParameter(zwc, ZSTD_c_compressionLevel, 22);
+    setMaxCompression(&params);
+    ZSTD_CCtx_setCParams(zwc, params);
+  } else {
+    ZSTD_CCtx_setParameter(zwc, ZSTD_c_compressionLevel, level);
+    if (longwindow == 2)
+      ZSTD_CCtx_setParameter(zwc, ZSTD_c_windowLog, (int)ZSTD_WINDOWLOG_MAX_32);
+    else if (longwindow != 0)
+      ZSTD_CCtx_setParameter(zwc, ZSTD_c_windowLog, (int)ZSTD_WINDOWLOG_LIMIT_DEFAULT);
+ }
 #ifdef COMPRESS_XZUTILS
   if (mt!=0)
     ZSTD_CCtx_setParameter(zwc, ZSTD_c_nbWorkers, lzma_cputhreads());
@@ -739,7 +754,14 @@ static int zstd_zlib_mini_wrap_clone_deflateInit (z_streamp strm, int level)
   if (zwc == NULL)
     return Z_MEM_ERROR;
 
-  errorCode=ZSTD_initCStream(zwc, level);
+  errorCode = ZSTD_initCStream(zwc, (level == 23) ? 22 : level);
+
+  if ((level == 23) && (!ZSTD_isError(errorCode))) {
+      ZSTD_compressionParameters params;
+      setMaxCompression(&params);
+      ZSTD_CCtx_setCParams(zwc, params);
+  }
+  
   if (ZSTD_isError(errorCode))
   {
     ZSTD_freeCStream(zwc);
@@ -1714,25 +1736,25 @@ int abstract_init_compress_autoselect(abstract_compress_stream* strm, unsigned i
         if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_22))
             return abstract_init_compress_zstd_with_prefix(strm, (int)(ratio - ABSTRACT_CPR_PARAM_ZSTANDARD_1) + 1, 0);
 
-        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_PREFIXED_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_PREFIXED_22))
+        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_PREFIXED_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_PREFIXED_23))
             return abstract_init_compress_zstd_with_prefix(strm, (int)(ratio - ABSTRACT_CPR_PARAM_ZSTANDARD_PREFIXED_1) + 1, 1);
 #ifdef COMPRESS_ZSTD_MT
-        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_MT_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_MT_22))
+        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_MT_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_MT_23))
             return abstract_init_compress_zstd_mt_with_prefix(strm, (int)(ratio - ABSTRACT_CPR_PARAM_ZSTANDARD_MT_1) + 1, 0, 1, 0);
 
-        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_MT_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_MT_22))
+        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_MT_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_MT_23))
             return abstract_init_compress_zstd_mt_with_prefix(strm, (int)(ratio - ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_MT_1) + 1, 2, 1, 0);
 
-        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_22))
+        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_23))
             return abstract_init_compress_zstd_mt_with_prefix(strm, (int)(ratio - ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_1) + 1, 2, 0, 0);
 
-        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_BIS_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_BIS_22))
+        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_BIS_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_BIS_23))
             return abstract_init_compress_zstd_mt_with_prefix(strm, (int)(ratio - ABSTRACT_CPR_PARAM_ZSTANDARD_BIS_1) + 1, 0, 0, 0);
 
-        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_LONG_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_LONG_22))
+        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_LONG_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_LONG_23))
             return abstract_init_compress_zstd_mt_with_prefix(strm, (int)(ratio - ABSTRACT_CPR_PARAM_ZSTANDARD_LONG_1) + 1, 1, 0, 0);
 
-        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_LONG_MT_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_LONG_MT_22))
+        if ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_LONG_MT_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_LONG_MT_23))
             return abstract_init_compress_zstd_mt_with_prefix(strm, (int)(ratio - ABSTRACT_CPR_PARAM_ZSTANDARD_LONG_MT_1) + 1, 1, 1, 0);
 #endif
 #endif
@@ -1785,7 +1807,7 @@ const char* abstract_init_compress_autoselect_info(unsigned int ratio,unsigned p
 
 #ifdef COMPRESS_ZSTD
         if (((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_22)) ||
-            ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_PREFIXED_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_PREFIXED_22))  ||
+            ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_PREFIXED_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_PREFIXED_23))  ||
             ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_MT_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_MT_22)) ||
             ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_MT_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_MT_22)) ||
             ((ratio >= ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_1) && (ratio <= ABSTRACT_CPR_PARAM_ZSTANDARD_VERYLONG_22)) ||

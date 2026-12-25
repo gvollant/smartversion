@@ -198,7 +198,7 @@ void SVFAPI help()
          "      if # is between 171 (faster) and 192 (smaller) : uses zstd engine\n" \
          "      if # is between 531 (faster) and 552 (smaller) : uses zstd engine with long\n"
          "                          distance (smaller, need more memory)\n" \
-         "      if # is between 501 (faster) and 522 (smaller) : uses zstd engine with very long\n"
+         "      if # is between 501 (faster) and 523 (smaller) : uses zstd engine with very long\n"
          "                          distance (need smartversion 3.8.2 to decompress)\n" \
          "      if # is between 171 (faster) and 192 (smaller) : uses zstd engine\n" \
 /* lzham support is alive but deprecated, no documented now */
