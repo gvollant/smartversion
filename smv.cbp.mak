@@ -95,10 +95,9 @@ OBJDIR_DEBUG32 = obj/Debug32
 DEP_DEBUG32 = 
 OUT_DEBUG32 = bin/Debug32/smv
 
-OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
-	$(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/zdict.o \
+OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/zdict.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/fastcover.o \
-	$(OBJDIR_DEBUG)/src/cli/DfsCdLin.o \
+	$(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/cover.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/decompress/zstd_decompress_block.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/decompress/zstd_decompress.o \
@@ -106,12 +105,11 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/decompress/huf_decompress_amd64.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/decompress/huf_decompress.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstdmt_compress.o \
-	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolPosix.o \
-	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_preSplit.o \
+	$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_opt.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/compress_store.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/abstractDecompress.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o \
-	$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_preSplit.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/DfsIoMemMutex.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/DfsIOHlpW.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/DfsIOHlpPosix.o \
@@ -119,14 +117,13 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/CRC_and_CRC64.o \
 	$(OBJDIR_DEBUG)/src/cli/RawCompress.o \
 	$(OBJDIR_DEBUG)/src/cli/DifstrmMainPosix.o \
-	$(OBJDIR_DEBUG)/external/zstd/lib/common/xxhash.o \
-	$(OBJDIR_DEBUG)/external/zstd/lib/common/threading.o \
+	$(OBJDIR_DEBUG)/src/cli/DfsCdLin.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/common/pool.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/common/fse_decompress.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/common/error_private.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/common/entropy_common.o \
-	$(OBJDIR_DEBUG)/external/zstd/lib/common/zstd_common.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/common/debug.o \
+	$(OBJDIR_DEBUG)/external/zstd/lib/common/threading.o \
 	$(OBJDIR_DEBUG)/external/zlib/zutil.o \
 	$(OBJDIR_DEBUG)/external/zlib/zlibcompress.o \
 	$(OBJDIR_DEBUG)/external/zlib/trees.o \
@@ -135,19 +132,24 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/external/zlib/inffast.o \
 	$(OBJDIR_DEBUG)/external/zlib/deflate.o \
 	$(OBJDIR_DEBUG)/external/zlib/crc32.o \
-	$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_opt.o \
+	$(OBJDIR_DEBUG)/external/zlib/adler32.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/x86.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/sparc.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_encoder.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_decoder.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_ldm.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_lazy.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_fast.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_double_fast.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_compress_superblock.o \
-	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_compress_sequences.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_compress_literals.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_compress.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/compress/huf_compress.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/compress/hist.o \
 	$(OBJDIR_DEBUG)/external/zstd/lib/compress/fse_compress.o \
+	$(OBJDIR_DEBUG)/external/zstd/lib/common/zstd_common.o \
+	$(OBJDIR_DEBUG)/external/zstd/lib/common/xxhash.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/svfile/compress/DfsWrSet.o \
 	$(OBJDIR_DEBUG)/src/lib/hash/md5_dgst.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/svfile/rebuild/ReMixDfs.o \
@@ -161,17 +163,16 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/svfile/compress/AddingTool.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/FileRefCounter.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/FileNameIndexer.o \
+	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_DEBUG)/src/misc/minizip/zip.o \
 	$(OBJDIR_DEBUG)/src/misc/minizip/unzip.o \
 	$(OBJDIR_DEBUG)/src/misc/minizip/ioapi.o \
 	$(OBJDIR_DEBUG)/src/misc/lzma_sdk_crc_and_crc64_init.o \
 	$(OBJDIR_DEBUG)/src/lib/helper/rebuild/ReMixHelper.o \
-	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_DEBUG)/src/lib/helper/decompress/ExtractHelper.o \
 	$(OBJDIR_DEBUG)/src/lib/helper/compress/BuildHelper.o \
 	$(OBJDIR_DEBUG)/src/lib/hash/sha256_from_openssl.o \
 	$(OBJDIR_DEBUG)/src/lib/hash/sha1dgst.o \
-	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/decompress/apldifst.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/decompress/ApDifStm.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/compress/makdifst.o \
@@ -184,19 +185,26 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/ltoolsc.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/difstool.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolw.o \
-	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMtStr.o \
+	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
+	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolPosix.o \
+	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMFile.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsTagMg.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsTagBlockFloatTool.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsSet.o \
-	$(OBJDIR_DEBUG)/external/zlib/adler32.o \
+	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMtStr.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMTool.o \
-	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMFile.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_coder.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsIntfWr.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsIntf.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/ArrayTl.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild/RamDifWk.o \
 	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild/RamDifWS.o \
+	$(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
+	$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_vector.o \
+	$(OBJDIR_DEBUG)/external/lzma_sdk/C/Alloc.o \
+	$(OBJDIR_DEBUG)/external/lzma_sdk/C/7zStream.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/7zFile.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/7zDec.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/7zCrcOpt.o \
@@ -207,14 +215,13 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/7zAlloc.o \
 	$(OBJDIR_DEBUG)/external/lzham/lzhamlib/lzham_lib.o \
 	$(OBJDIR_DEBUG)/external/lzham/lzhamlib/lzham_decomplib.o \
-	$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_vector.o \
-	$(OBJDIR_DEBUG)/external/lzma_sdk/C/7zStream.o \
+	$(OBJDIR_DEBUG)/external/lzma_sdk/C/Bcj2.o \
 	$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_timer.o \
 	$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_symbol_codec.o \
 	$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_prefix_coding.o \
 	$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_platform.o \
 	$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_mem.o \
-	$(OBJDIR_DEBUG)/external/lzma_sdk/C/LzmaDec.o \
+	$(OBJDIR_DEBUG)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_cgroup.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/XzIn.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/XzDec.o \
@@ -224,9 +231,8 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/Sha256Opt.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/Ppmd7Enc.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/Ppmd7Dec.o \
-	$(OBJDIR_DEBUG)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/LzmaEnc.o \
-	$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
+	$(OBJDIR_DEBUG)/external/lzma_sdk/C/LzmaDec.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/Lzma86Dec.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/Lzma2Dec.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/LzFindOpt.o \
@@ -237,9 +243,6 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/BraIA64.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/Bra86.o \
 	$(OBJDIR_DEBUG)/external/lzma_sdk/C/Bra.o \
-	$(OBJDIR_DEBUG)/external/lzma_sdk/C/Bcj2.o \
-	$(OBJDIR_DEBUG)/external/lzma_sdk/C/Alloc.o \
-	$(OBJDIR_DEBUG)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src/lzvn_encode_base.o \
 	$(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src/lzvn_decode_base.o \
 	$(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src/lzfse_fse.o \
@@ -247,6 +250,7 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src/lzfse_encode.o \
 	$(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src/lzfse_decode_base.o \
 	$(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src/lzfse_decode.o \
+	$(OBJDIR_DEBUG)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_DEBUG)/external/fastlzlib/lz4/lz4hc.o \
 	$(OBJDIR_DEBUG)/external/fastlzlib/lz4/lz4frame.o \
 	$(OBJDIR_DEBUG)/external/fastlzlib/lz4/lz4.o \
@@ -258,6 +262,7 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/external/bzip/crctable.o \
 	$(OBJDIR_DEBUG)/external/bzip/compress.o \
 	$(OBJDIR_DEBUG)/external/bzip/bzlib.o \
+	$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
 	$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_lzdecomp.o \
 	$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_huffman_codes.o \
 	$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_checksum.o \
@@ -268,11 +273,6 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/external/lzham/lzhamcomp/lzham_lzcomp_internal.o \
 	$(OBJDIR_DEBUG)/external/lzham/lzhamcomp/lzham_lzcomp.o \
 	$(OBJDIR_DEBUG)/external/lzham/lzhamcomp/lzham_lzbase.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/microlzma_decoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_encoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_decoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_common.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_encoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_decoder_mt.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_decoder.o \
@@ -280,21 +280,20 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_buffer_decoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/outqueue.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/microlzma_encoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/microlzma_decoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/lzip_decoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/index_hash.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/index_encoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/index_decoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/index.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/hardware_physmem.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/hardware_cputhreads.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_flags_encoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_encoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/x86.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/sparc.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_encoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_decoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_coder.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_encoder.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_decoder.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/powerpc.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/ia64.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/armthumb.o \
@@ -304,12 +303,12 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_encoder_presets.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_normal.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_encoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_decoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma2_encoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma2_decoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/fastpos_table.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/lz/lz_encoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/lz/lz_decoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/delta/delta_encoder.o \
@@ -318,47 +317,47 @@ OBJ_DEBUG = $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/vli_size.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/vli_encoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/vli_decoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_mbstr_wrap.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/alone_encoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/alone_decoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/check/sha256.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_encoder.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_decoder.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_common.o \
+	$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_open_stdxxx.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/check/crc64_fast.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/check/crc32_fast.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/check/check.o \
 	$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_progname.o \
 	$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_physmem.o \
-	$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_open_stdxxx.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_mbstr_wrap.o \
 	$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_mbstr_width.o \
 	$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_mbstr_nonprint.o \
 	$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_mbstr_fw.o \
 	$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_exit.o \
 	$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_cpucores.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_encoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_decoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_buffer_encoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_buffer_decoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/file_info.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_preset.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_encoder_memusage.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_encoder.o \
-	$(OBJDIR_DEBUG)/external/bzip/blocksort.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_buffer_encoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/common.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_util.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_header_encoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_header_decoder.o \
+	$(OBJDIR_DEBUG)/external/bzip/blocksort.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_encoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_decoder.o \
 	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_buffer_encoder.o \
-	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_buffer_decoder.o
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_buffer_decoder.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/alone_encoder.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/alone_decoder.o \
+	$(OBJDIR_DEBUG)/external/xz/src/liblzma/check/sha256.o
 
-OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
-	$(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/zdict.o \
+OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/zdict.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/fastcover.o \
-	$(OBJDIR_RELEASE)/src/cli/DfsCdLin.o \
+	$(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/cover.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/decompress/zstd_decompress_block.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/decompress/zstd_decompress.o \
@@ -366,12 +365,11 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/decompress/huf_decompress_amd64.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/decompress/huf_decompress.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstdmt_compress.o \
-	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o \
-	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_preSplit.o \
+	$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_opt.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/compress_store.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/abstractDecompress.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o \
-	$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_preSplit.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/DfsIOHlpW.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/DfsIOHlpPosix.o \
@@ -379,14 +377,13 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/CRC_and_CRC64.o \
 	$(OBJDIR_RELEASE)/src/cli/RawCompress.o \
 	$(OBJDIR_RELEASE)/src/cli/DifstrmMainPosix.o \
-	$(OBJDIR_RELEASE)/external/zstd/lib/common/xxhash.o \
-	$(OBJDIR_RELEASE)/external/zstd/lib/common/threading.o \
+	$(OBJDIR_RELEASE)/src/cli/DfsCdLin.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/common/pool.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/common/fse_decompress.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/common/error_private.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/common/entropy_common.o \
-	$(OBJDIR_RELEASE)/external/zstd/lib/common/zstd_common.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/common/debug.o \
+	$(OBJDIR_RELEASE)/external/zstd/lib/common/threading.o \
 	$(OBJDIR_RELEASE)/external/zlib/zutil.o \
 	$(OBJDIR_RELEASE)/external/zlib/zlibcompress.o \
 	$(OBJDIR_RELEASE)/external/zlib/trees.o \
@@ -395,19 +392,24 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/external/zlib/inffast.o \
 	$(OBJDIR_RELEASE)/external/zlib/deflate.o \
 	$(OBJDIR_RELEASE)/external/zlib/crc32.o \
-	$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_opt.o \
+	$(OBJDIR_RELEASE)/external/zlib/adler32.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/x86.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/sparc.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_ldm.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_lazy.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_fast.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_double_fast.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o \
-	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_compress_literals.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_compress.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/compress/huf_compress.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/compress/hist.o \
 	$(OBJDIR_RELEASE)/external/zstd/lib/compress/fse_compress.o \
+	$(OBJDIR_RELEASE)/external/zstd/lib/common/zstd_common.o \
+	$(OBJDIR_RELEASE)/external/zstd/lib/common/xxhash.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o \
 	$(OBJDIR_RELEASE)/src/lib/hash/md5_dgst.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/svfile/rebuild/ReMixDfs.o \
@@ -421,17 +423,16 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/svfile/compress/AddingTool.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/FileRefCounter.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o \
+	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_RELEASE)/src/misc/minizip/zip.o \
 	$(OBJDIR_RELEASE)/src/misc/minizip/unzip.o \
 	$(OBJDIR_RELEASE)/src/misc/minizip/ioapi.o \
 	$(OBJDIR_RELEASE)/src/misc/lzma_sdk_crc_and_crc64_init.o \
 	$(OBJDIR_RELEASE)/src/lib/helper/rebuild/ReMixHelper.o \
-	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_RELEASE)/src/lib/helper/decompress/ExtractHelper.o \
 	$(OBJDIR_RELEASE)/src/lib/helper/compress/BuildHelper.o \
 	$(OBJDIR_RELEASE)/src/lib/hash/sha256_from_openssl.o \
 	$(OBJDIR_RELEASE)/src/lib/hash/sha1dgst.o \
-	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/decompress/apldifst.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/decompress/ApDifStm.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/compress/makdifst.o \
@@ -444,19 +445,26 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/ltoolsc.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/difstool.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolw.o \
-	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o \
+	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
+	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o \
+	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMFile.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsTagMg.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatTool.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsSet.o \
-	$(OBJDIR_RELEASE)/external/zlib/adler32.o \
+	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMTool.o \
-	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMFile.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_coder.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsIntf.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/ArrayTl.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWk.o \
 	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o \
+	$(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
+	$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o \
+	$(OBJDIR_RELEASE)/external/lzma_sdk/C/Alloc.o \
+	$(OBJDIR_RELEASE)/external/lzma_sdk/C/7zStream.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/7zFile.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/7zDec.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/7zCrcOpt.o \
@@ -467,14 +475,13 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/7zAlloc.o \
 	$(OBJDIR_RELEASE)/external/lzham/lzhamlib/lzham_lib.o \
 	$(OBJDIR_RELEASE)/external/lzham/lzhamlib/lzham_decomplib.o \
-	$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o \
-	$(OBJDIR_RELEASE)/external/lzma_sdk/C/7zStream.o \
+	$(OBJDIR_RELEASE)/external/lzma_sdk/C/Bcj2.o \
 	$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_timer.o \
 	$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_symbol_codec.o \
 	$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_prefix_coding.o \
 	$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_platform.o \
 	$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_mem.o \
-	$(OBJDIR_RELEASE)/external/lzma_sdk/C/LzmaDec.o \
+	$(OBJDIR_RELEASE)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_cgroup.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/XzIn.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/XzDec.o \
@@ -484,9 +491,8 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/Sha256Opt.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/Ppmd7Enc.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/Ppmd7Dec.o \
-	$(OBJDIR_RELEASE)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/LzmaEnc.o \
-	$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
+	$(OBJDIR_RELEASE)/external/lzma_sdk/C/LzmaDec.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/Lzma86Dec.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/Lzma2Dec.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/LzFindOpt.o \
@@ -497,9 +503,6 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/BraIA64.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/Bra86.o \
 	$(OBJDIR_RELEASE)/external/lzma_sdk/C/Bra.o \
-	$(OBJDIR_RELEASE)/external/lzma_sdk/C/Bcj2.o \
-	$(OBJDIR_RELEASE)/external/lzma_sdk/C/Alloc.o \
-	$(OBJDIR_RELEASE)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o \
 	$(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src/lzvn_decode_base.o \
 	$(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src/lzfse_fse.o \
@@ -507,6 +510,7 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src/lzfse_encode.o \
 	$(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode_base.o \
 	$(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o \
+	$(OBJDIR_RELEASE)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_RELEASE)/external/fastlzlib/lz4/lz4hc.o \
 	$(OBJDIR_RELEASE)/external/fastlzlib/lz4/lz4frame.o \
 	$(OBJDIR_RELEASE)/external/fastlzlib/lz4/lz4.o \
@@ -518,6 +522,7 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/external/bzip/crctable.o \
 	$(OBJDIR_RELEASE)/external/bzip/compress.o \
 	$(OBJDIR_RELEASE)/external/bzip/bzlib.o \
+	$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
 	$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o \
 	$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_huffman_codes.o \
 	$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_checksum.o \
@@ -528,11 +533,6 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/external/lzham/lzhamcomp/lzham_lzcomp_internal.o \
 	$(OBJDIR_RELEASE)/external/lzham/lzhamcomp/lzham_lzcomp.o \
 	$(OBJDIR_RELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_encoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_decoder_mt.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_decoder.o \
@@ -540,21 +540,20 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_buffer_decoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/outqueue.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/lzip_decoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/index_hash.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/index_encoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/index_decoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/index.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/hardware_physmem.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/hardware_cputhreads.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/x86.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/sparc.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_coder.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_encoder.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_decoder.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/powerpc.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/ia64.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/armthumb.o \
@@ -564,12 +563,12 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_presets.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_normal.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma2_encoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma2_decoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/lz/lz_encoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/lz/lz_decoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/delta/delta_encoder.o \
@@ -578,47 +577,47 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/vli_size.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/vli_encoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/vli_decoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/alone_encoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/alone_decoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/check/sha256.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o \
+	$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/check/crc64_fast.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/check/crc32_fast.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/check/check.o \
 	$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_progname.o \
 	$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_physmem.o \
-	$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o \
 	$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_mbstr_width.o \
 	$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_mbstr_nonprint.o \
 	$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_mbstr_fw.o \
 	$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_exit.o \
 	$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_cpucores.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_encoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_decoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_buffer_decoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/file_info.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_preset.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_encoder_memusage.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_encoder.o \
-	$(OBJDIR_RELEASE)/external/bzip/blocksort.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/common.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_util.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_header_encoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_header_decoder.o \
+	$(OBJDIR_RELEASE)/external/bzip/blocksort.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_encoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_decoder.o \
 	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_buffer_encoder.o \
-	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/alone_encoder.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/alone_decoder.o \
+	$(OBJDIR_RELEASE)/external/xz/src/liblzma/check/sha256.o
 
-OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
-	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/zdict.o \
+OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/zdict.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/fastcover.o \
-	$(OBJDIR_LINUX64RELEASE)/src/cli/DfsCdLin.o \
+	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/cover.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/decompress/zstd_decompress_block.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/decompress/zstd_decompress.o \
@@ -626,12 +625,11 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/decompress/huf_decompress_amd64.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/decompress/huf_decompress.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstdmt_compress.o \
-	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o \
-	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_preSplit.o \
+	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_opt.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/compress_store.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/abstractDecompress.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o \
-	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_preSplit.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/DfsIOHlpW.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/DfsIOHlpPosix.o \
@@ -639,14 +637,13 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/CRC_and_CRC64.o \
 	$(OBJDIR_LINUX64RELEASE)/src/cli/RawCompress.o \
 	$(OBJDIR_LINUX64RELEASE)/src/cli/DifstrmMainPosix.o \
-	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/xxhash.o \
-	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/threading.o \
+	$(OBJDIR_LINUX64RELEASE)/src/cli/DfsCdLin.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/pool.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/fse_decompress.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/error_private.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/entropy_common.o \
-	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/zstd_common.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/debug.o \
+	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/threading.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zlib/zutil.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zlib/zlibcompress.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zlib/trees.o \
@@ -655,19 +652,24 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/external/zlib/inffast.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zlib/deflate.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zlib/crc32.o \
-	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_opt.o \
+	$(OBJDIR_LINUX64RELEASE)/external/zlib/adler32.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/x86.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/sparc.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_ldm.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_lazy.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_fast.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_double_fast.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o \
-	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_compress_literals.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_compress.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/huf_compress.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/hist.o \
 	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/fse_compress.o \
+	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/zstd_common.o \
+	$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/xxhash.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/hash/md5_dgst.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/rebuild/ReMixDfs.o \
@@ -681,17 +683,16 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/compress/AddingTool.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/FileRefCounter.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o \
+	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_LINUX64RELEASE)/src/misc/minizip/zip.o \
 	$(OBJDIR_LINUX64RELEASE)/src/misc/minizip/unzip.o \
 	$(OBJDIR_LINUX64RELEASE)/src/misc/minizip/ioapi.o \
 	$(OBJDIR_LINUX64RELEASE)/src/misc/lzma_sdk_crc_and_crc64_init.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/helper/rebuild/ReMixHelper.o \
-	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/helper/decompress/ExtractHelper.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/helper/compress/BuildHelper.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/hash/sha256_from_openssl.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/hash/sha1dgst.o \
-	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/decompress/apldifst.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/decompress/ApDifStm.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/compress/makdifst.o \
@@ -704,19 +705,26 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/ltoolsc.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/difstool.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolw.o \
-	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o \
+	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
+	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o \
+	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMFile.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsTagMg.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatTool.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsSet.o \
-	$(OBJDIR_LINUX64RELEASE)/external/zlib/adler32.o \
+	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMTool.o \
-	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMFile.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_coder.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsIntf.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/ArrayTl.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWk.o \
 	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o \
+	$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
+	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o \
+	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Alloc.o \
+	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/7zStream.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/7zFile.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/7zDec.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/7zCrcOpt.o \
@@ -727,14 +735,13 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/7zAlloc.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamlib/lzham_lib.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamlib/lzham_decomplib.o \
-	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o \
-	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/7zStream.o \
+	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Bcj2.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_timer.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_symbol_codec.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_prefix_coding.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_platform.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_mem.o \
-	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/LzmaDec.o \
+	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_cgroup.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/XzIn.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/XzDec.o \
@@ -744,9 +751,8 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Sha256Opt.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Ppmd7Enc.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Ppmd7Dec.o \
-	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/LzmaEnc.o \
-	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
+	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/LzmaDec.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Lzma86Dec.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Lzma2Dec.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/LzFindOpt.o \
@@ -757,9 +763,6 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/BraIA64.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Bra86.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Bra.o \
-	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Bcj2.o \
-	$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Alloc.o \
-	$(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o \
 	$(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src/lzvn_decode_base.o \
 	$(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src/lzfse_fse.o \
@@ -767,6 +770,7 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src/lzfse_encode.o \
 	$(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode_base.o \
 	$(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o \
+	$(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4/lz4hc.o \
 	$(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4/lz4frame.o \
 	$(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4/lz4.o \
@@ -778,6 +782,7 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/external/bzip/crctable.o \
 	$(OBJDIR_LINUX64RELEASE)/external/bzip/compress.o \
 	$(OBJDIR_LINUX64RELEASE)/external/bzip/bzlib.o \
+	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_huffman_codes.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_checksum.o \
@@ -788,11 +793,6 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamcomp/lzham_lzcomp_internal.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamcomp/lzham_lzcomp.o \
 	$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_encoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_decoder_mt.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_decoder.o \
@@ -800,21 +800,20 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_buffer_decoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/outqueue.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/lzip_decoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/index_hash.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/index_encoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/index_decoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/index.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/hardware_physmem.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/hardware_cputhreads.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/x86.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/sparc.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_coder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_encoder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_decoder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/powerpc.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/ia64.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/armthumb.o \
@@ -824,12 +823,12 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_presets.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_normal.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma2_encoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma2_decoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lz/lz_encoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lz/lz_decoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/delta/delta_encoder.o \
@@ -838,47 +837,47 @@ OBJ_LINUX64RELEASE = $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/vli_size.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/vli_encoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/vli_decoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/alone_encoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/alone_decoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check/sha256.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check/crc64_fast.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check/crc32_fast.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check/check.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_progname.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_physmem.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_mbstr_width.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_mbstr_nonprint.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_mbstr_fw.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_exit.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_cpucores.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_encoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_decoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_buffer_decoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/file_info.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_preset.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_encoder_memusage.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_encoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/bzip/blocksort.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/common.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_util.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_header_encoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_header_decoder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/bzip/blocksort.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_encoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_decoder.o \
 	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_buffer_encoder.o \
-	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/alone_encoder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/alone_decoder.o \
+	$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check/sha256.o
 
-OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
-	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/zdict.o \
+OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/zdict.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/fastcover.o \
-	$(OBJDIR_LINUX32RELEASE)/src/cli/DfsCdLin.o \
+	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/cover.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/decompress/zstd_decompress_block.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/decompress/zstd_decompress.o \
@@ -886,12 +885,11 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/decompress/huf_decompress_amd64.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/decompress/huf_decompress.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstdmt_compress.o \
-	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o \
-	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_preSplit.o \
+	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_opt.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/compress_store.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/abstractDecompress.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o \
-	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_preSplit.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/DfsIOHlpW.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/DfsIOHlpPosix.o \
@@ -899,14 +897,13 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/CRC_and_CRC64.o \
 	$(OBJDIR_LINUX32RELEASE)/src/cli/RawCompress.o \
 	$(OBJDIR_LINUX32RELEASE)/src/cli/DifstrmMainPosix.o \
-	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/xxhash.o \
-	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/threading.o \
+	$(OBJDIR_LINUX32RELEASE)/src/cli/DfsCdLin.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/pool.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/fse_decompress.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/error_private.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/entropy_common.o \
-	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/zstd_common.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/debug.o \
+	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/threading.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zlib/zutil.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zlib/zlibcompress.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zlib/trees.o \
@@ -915,19 +912,24 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/external/zlib/inffast.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zlib/deflate.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zlib/crc32.o \
-	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_opt.o \
+	$(OBJDIR_LINUX32RELEASE)/external/zlib/adler32.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/x86.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/sparc.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_ldm.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_lazy.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_fast.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_double_fast.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o \
-	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_compress_literals.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_compress.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/huf_compress.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/hist.o \
 	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/fse_compress.o \
+	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/zstd_common.o \
+	$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/xxhash.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/hash/md5_dgst.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/rebuild/ReMixDfs.o \
@@ -941,17 +943,16 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/compress/AddingTool.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/FileRefCounter.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o \
+	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_LINUX32RELEASE)/src/misc/minizip/zip.o \
 	$(OBJDIR_LINUX32RELEASE)/src/misc/minizip/unzip.o \
 	$(OBJDIR_LINUX32RELEASE)/src/misc/minizip/ioapi.o \
 	$(OBJDIR_LINUX32RELEASE)/src/misc/lzma_sdk_crc_and_crc64_init.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/helper/rebuild/ReMixHelper.o \
-	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/helper/decompress/ExtractHelper.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/helper/compress/BuildHelper.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/hash/sha256_from_openssl.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/hash/sha1dgst.o \
-	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/decompress/apldifst.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/decompress/ApDifStm.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/compress/makdifst.o \
@@ -964,19 +965,26 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/ltoolsc.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/difstool.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolw.o \
-	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o \
+	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
+	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o \
+	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMFile.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsTagMg.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatTool.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsSet.o \
-	$(OBJDIR_LINUX32RELEASE)/external/zlib/adler32.o \
+	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMTool.o \
-	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMFile.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_coder.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsIntf.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/ArrayTl.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWk.o \
 	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o \
+	$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
+	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o \
+	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Alloc.o \
+	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/7zStream.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/7zFile.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/7zDec.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/7zCrcOpt.o \
@@ -987,14 +995,13 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/7zAlloc.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamlib/lzham_lib.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamlib/lzham_decomplib.o \
-	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o \
-	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/7zStream.o \
+	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Bcj2.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_timer.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_symbol_codec.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_prefix_coding.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_platform.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_mem.o \
-	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/LzmaDec.o \
+	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_cgroup.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/XzIn.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/XzDec.o \
@@ -1004,9 +1011,8 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Sha256Opt.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Ppmd7Enc.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Ppmd7Dec.o \
-	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/LzmaEnc.o \
-	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
+	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/LzmaDec.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Lzma86Dec.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Lzma2Dec.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/LzFindOpt.o \
@@ -1017,9 +1023,6 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/BraIA64.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Bra86.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Bra.o \
-	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Bcj2.o \
-	$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Alloc.o \
-	$(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o \
 	$(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src/lzvn_decode_base.o \
 	$(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src/lzfse_fse.o \
@@ -1027,6 +1030,7 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src/lzfse_encode.o \
 	$(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode_base.o \
 	$(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o \
+	$(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4/lz4hc.o \
 	$(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4/lz4frame.o \
 	$(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4/lz4.o \
@@ -1038,6 +1042,7 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/external/bzip/crctable.o \
 	$(OBJDIR_LINUX32RELEASE)/external/bzip/compress.o \
 	$(OBJDIR_LINUX32RELEASE)/external/bzip/bzlib.o \
+	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_huffman_codes.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_checksum.o \
@@ -1048,11 +1053,6 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamcomp/lzham_lzcomp_internal.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamcomp/lzham_lzcomp.o \
 	$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_encoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_decoder_mt.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_decoder.o \
@@ -1060,21 +1060,20 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_buffer_decoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/outqueue.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/lzip_decoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/index_hash.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/index_encoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/index_decoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/index.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/hardware_physmem.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/hardware_cputhreads.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/x86.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/sparc.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_coder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_encoder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_decoder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/powerpc.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/ia64.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/armthumb.o \
@@ -1084,12 +1083,12 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_presets.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_normal.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma2_encoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma2_decoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lz/lz_encoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lz/lz_decoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/delta/delta_encoder.o \
@@ -1098,47 +1097,47 @@ OBJ_LINUX32RELEASE = $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divs
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/vli_size.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/vli_encoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/vli_decoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/alone_encoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/alone_decoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check/sha256.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check/crc64_fast.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check/crc32_fast.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check/check.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_progname.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_physmem.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_mbstr_width.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_mbstr_nonprint.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_mbstr_fw.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_exit.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_cpucores.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_encoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_decoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_buffer_decoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/file_info.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_preset.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_encoder_memusage.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_encoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/bzip/blocksort.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/common.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_util.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_header_encoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_header_decoder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/bzip/blocksort.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_encoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_decoder.o \
 	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_buffer_encoder.o \
-	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/alone_encoder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/alone_decoder.o \
+	$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check/sha256.o
 
-OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/zdict.o \
+OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/zdict.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/fastcover.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/src/cli/DfsCdLin.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/cover.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/decompress/zstd_decompress_block.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/decompress/zstd_decompress.o \
@@ -1146,12 +1145,11 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/decompress/huf_decompress_amd64.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/decompress/huf_decompress.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstdmt_compress.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_preSplit.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_opt.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/compress_store.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/abstractDecompress.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_preSplit.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/DfsIOHlpW.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/DfsIOHlpPosix.o \
@@ -1159,14 +1157,13 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/CRC_and_CRC64.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/cli/RawCompress.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/cli/DifstrmMainPosix.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/xxhash.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/threading.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/src/cli/DfsCdLin.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/pool.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/fse_decompress.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/error_private.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/entropy_common.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/zstd_common.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/debug.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/threading.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zlib/zutil.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zlib/zlibcompress.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zlib/trees.o \
@@ -1175,19 +1172,24 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zlib/inffast.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zlib/deflate.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zlib/crc32.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_opt.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/zlib/adler32.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/x86.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/sparc.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_encoder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_decoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_ldm.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_lazy.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_fast.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_double_fast.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_compress_literals.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_compress.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/huf_compress.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/hist.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/fse_compress.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/zstd_common.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/xxhash.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/hash/md5_dgst.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/rebuild/ReMixDfs.o \
@@ -1201,17 +1203,16 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/compress/AddingTool.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/FileRefCounter.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/misc/minizip/zip.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/misc/minizip/unzip.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/misc/minizip/ioapi.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/misc/lzma_sdk_crc_and_crc64_init.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/rebuild/ReMixHelper.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/decompress/ExtractHelper.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/compress/BuildHelper.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/hash/sha256_from_openssl.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/hash/sha1dgst.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/decompress/apldifst.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/decompress/ApDifStm.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/compress/makdifst.o \
@@ -1224,19 +1225,26 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/ltoolsc.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/difstool.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolw.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMtStr.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMFile.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsTagMg.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatTool.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsSet.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/zlib/adler32.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMtStr.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMTool.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMFile.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_coder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsIntf.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/ArrayTl.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifWk.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_vector.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Alloc.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/7zStream.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/7zFile.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/7zDec.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/7zCrcOpt.o \
@@ -1247,14 +1255,13 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/7zAlloc.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamlib/lzham_lib.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamlib/lzham_decomplib.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_vector.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/7zStream.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Bcj2.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_timer.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_symbol_codec.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_prefix_coding.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_platform.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_mem.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/LzmaDec.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_cgroup.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/XzIn.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/XzDec.o \
@@ -1264,9 +1271,8 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Sha256Opt.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Ppmd7Enc.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Ppmd7Dec.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/LzmaEnc.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/LzmaDec.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Lzma86Dec.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Lzma2Dec.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/LzFindOpt.o \
@@ -1277,9 +1283,6 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/BraIA64.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Bra86.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Bra.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Bcj2.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Alloc.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src/lzvn_decode_base.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_fse.o \
@@ -1287,6 +1290,7 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_encode.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_decode_base.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4/lz4hc.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4/lz4frame.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4/lz4.o \
@@ -1298,6 +1302,7 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/external/bzip/crctable.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/bzip/compress.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/bzip/bzlib.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_huffman_codes.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_checksum.o \
@@ -1308,11 +1313,6 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamcomp/lzham_lzcomp_internal.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamcomp/lzham_lzcomp.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_common.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_decoder_mt.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_decoder.o \
@@ -1320,21 +1320,20 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_buffer_decoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/outqueue.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/lzip_decoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/index_hash.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/index_encoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/index_decoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/index.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/hardware_physmem.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/hardware_cputhreads.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/x86.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/sparc.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_encoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_decoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_coder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_encoder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_decoder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/powerpc.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/ia64.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/armthumb.o \
@@ -1344,12 +1343,12 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_presets.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_normal.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma2_encoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma2_decoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lz/lz_decoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/delta/delta_encoder.o \
@@ -1358,47 +1357,47 @@ OBJ_LINUX64STATICRELEASE = $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/vli_size.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/vli_encoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/vli_decoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/alone_encoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/alone_decoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check/sha256.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_common.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_open_stdxxx.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check/crc64_fast.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check/crc32_fast.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check/check.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_progname.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_physmem.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_open_stdxxx.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_mbstr_width.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_mbstr_nonprint.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_mbstr_fw.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_exit.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_cpucores.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_encoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_decoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_buffer_decoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/file_info.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_preset.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_encoder_memusage.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_encoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/bzip/blocksort.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/common.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_util.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_header_encoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_header_decoder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/bzip/blocksort.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_encoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_decoder.o \
 	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_buffer_encoder.o \
-	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/alone_encoder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/alone_decoder.o \
+	$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check/sha256.o
 
-OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/zdict.o \
+OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/zdict.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/fastcover.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/src/cli/DfsCdLin.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/cover.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/decompress/zstd_decompress_block.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/decompress/zstd_decompress.o \
@@ -1406,12 +1405,11 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/decompress/huf_decompress_amd64.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/decompress/huf_decompress.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstdmt_compress.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_preSplit.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_opt.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/compress_store.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/abstractDecompress.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_preSplit.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/DfsIOHlpW.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/DfsIOHlpPosix.o \
@@ -1419,14 +1417,13 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/CRC_and_CRC64.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/cli/RawCompress.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/cli/DifstrmMainPosix.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/xxhash.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/threading.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/src/cli/DfsCdLin.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/pool.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/fse_decompress.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/error_private.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/entropy_common.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/zstd_common.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/debug.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/threading.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zlib/zutil.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zlib/zlibcompress.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zlib/trees.o \
@@ -1435,19 +1432,24 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zlib/inffast.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zlib/deflate.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zlib/crc32.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_opt.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/zlib/adler32.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/x86.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/sparc.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_encoder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_decoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_ldm.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_lazy.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_fast.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_double_fast.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_compress_literals.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_compress.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/huf_compress.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/hist.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/fse_compress.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/zstd_common.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/xxhash.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/hash/md5_dgst.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/rebuild/ReMixDfs.o \
@@ -1461,17 +1463,16 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/compress/AddingTool.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/FileRefCounter.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/misc/minizip/zip.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/misc/minizip/unzip.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/misc/minizip/ioapi.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/misc/lzma_sdk_crc_and_crc64_init.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/rebuild/ReMixHelper.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/decompress/ExtractHelper.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/compress/BuildHelper.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/hash/sha256_from_openssl.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/hash/sha1dgst.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/decompress/apldifst.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/decompress/ApDifStm.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/compress/makdifst.o \
@@ -1484,19 +1485,26 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/ltoolsc.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/difstool.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolw.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMtStr.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMFile.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsTagMg.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatTool.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsSet.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/zlib/adler32.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMtStr.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMTool.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMFile.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_coder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsIntf.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/ArrayTl.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifWk.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_vector.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Alloc.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/7zStream.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/7zFile.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/7zDec.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/7zCrcOpt.o \
@@ -1507,14 +1515,13 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/7zAlloc.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamlib/lzham_lib.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamlib/lzham_decomplib.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_vector.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/7zStream.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Bcj2.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_timer.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_symbol_codec.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_prefix_coding.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_platform.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_mem.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/LzmaDec.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_cgroup.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/XzIn.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/XzDec.o \
@@ -1524,9 +1531,8 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Sha256Opt.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Ppmd7Enc.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Ppmd7Dec.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/LzmaEnc.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/LzmaDec.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Lzma86Dec.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Lzma2Dec.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/LzFindOpt.o \
@@ -1537,9 +1543,6 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/BraIA64.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Bra86.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Bra.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Bcj2.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Alloc.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src/lzvn_decode_base.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_fse.o \
@@ -1547,6 +1550,7 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_encode.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_decode_base.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4/lz4hc.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4/lz4frame.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4/lz4.o \
@@ -1558,6 +1562,7 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/external/bzip/crctable.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/bzip/compress.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/bzip/bzlib.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_huffman_codes.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_checksum.o \
@@ -1568,11 +1573,6 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamcomp/lzham_lzcomp_internal.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamcomp/lzham_lzcomp.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_common.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_decoder_mt.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_decoder.o \
@@ -1580,21 +1580,20 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_buffer_decoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/outqueue.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/lzip_decoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/index_hash.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/index_encoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/index_decoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/index.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/hardware_physmem.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/hardware_cputhreads.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/x86.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/sparc.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_encoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_decoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_coder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_encoder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_decoder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/powerpc.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/ia64.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/armthumb.o \
@@ -1604,12 +1603,12 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_presets.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_normal.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma2_encoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma2_decoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lz/lz_decoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/delta/delta_encoder.o \
@@ -1618,47 +1617,47 @@ OBJ_LINUX32STATICRELEASE = $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dict
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/vli_size.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/vli_encoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/vli_decoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/alone_encoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/alone_decoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check/sha256.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_common.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_open_stdxxx.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check/crc64_fast.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check/crc32_fast.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check/check.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_progname.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_physmem.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_open_stdxxx.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_mbstr_width.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_mbstr_nonprint.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_mbstr_fw.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_exit.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_cpucores.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_encoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_decoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_buffer_decoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/file_info.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_preset.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_encoder_memusage.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_encoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/bzip/blocksort.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/common.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_util.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_header_encoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_header_decoder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/bzip/blocksort.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_encoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_decoder.o \
 	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_buffer_encoder.o \
-	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/alone_encoder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/alone_decoder.o \
+	$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check/sha256.o
 
-OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
-	$(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/zdict.o \
+OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/zdict.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/fastcover.o \
-	$(OBJDIR_DEBUG32)/src/cli/DfsCdLin.o \
+	$(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/cover.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/decompress/zstd_decompress_block.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/decompress/zstd_decompress.o \
@@ -1666,12 +1665,11 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/decompress/huf_decompress_amd64.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/decompress/huf_decompress.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstdmt_compress.o \
-	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolPosix.o \
-	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_preSplit.o \
+	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_opt.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/compress_store.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/abstractDecompress.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o \
-	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_preSplit.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/DfsIoMemMutex.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/DfsIOHlpW.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/DfsIOHlpPosix.o \
@@ -1679,14 +1677,13 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/CRC_and_CRC64.o \
 	$(OBJDIR_DEBUG32)/src/cli/RawCompress.o \
 	$(OBJDIR_DEBUG32)/src/cli/DifstrmMainPosix.o \
-	$(OBJDIR_DEBUG32)/external/zstd/lib/common/xxhash.o \
-	$(OBJDIR_DEBUG32)/external/zstd/lib/common/threading.o \
+	$(OBJDIR_DEBUG32)/src/cli/DfsCdLin.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/common/pool.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/common/fse_decompress.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/common/error_private.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/common/entropy_common.o \
-	$(OBJDIR_DEBUG32)/external/zstd/lib/common/zstd_common.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/common/debug.o \
+	$(OBJDIR_DEBUG32)/external/zstd/lib/common/threading.o \
 	$(OBJDIR_DEBUG32)/external/zlib/zutil.o \
 	$(OBJDIR_DEBUG32)/external/zlib/zlibcompress.o \
 	$(OBJDIR_DEBUG32)/external/zlib/trees.o \
@@ -1695,19 +1692,24 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/external/zlib/inffast.o \
 	$(OBJDIR_DEBUG32)/external/zlib/deflate.o \
 	$(OBJDIR_DEBUG32)/external/zlib/crc32.o \
-	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_opt.o \
+	$(OBJDIR_DEBUG32)/external/zlib/adler32.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/x86.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/sparc.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_encoder.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_decoder.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_ldm.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_lazy.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_fast.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_double_fast.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_compress_superblock.o \
-	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_compress_sequences.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_compress_literals.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_compress.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/huf_compress.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/hist.o \
 	$(OBJDIR_DEBUG32)/external/zstd/lib/compress/fse_compress.o \
+	$(OBJDIR_DEBUG32)/external/zstd/lib/common/zstd_common.o \
+	$(OBJDIR_DEBUG32)/external/zstd/lib/common/xxhash.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/compress/DfsWrSet.o \
 	$(OBJDIR_DEBUG32)/src/lib/hash/md5_dgst.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/rebuild/ReMixDfs.o \
@@ -1721,17 +1723,16 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/compress/AddingTool.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/FileRefCounter.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/FileNameIndexer.o \
+	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_DEBUG32)/src/misc/minizip/zip.o \
 	$(OBJDIR_DEBUG32)/src/misc/minizip/unzip.o \
 	$(OBJDIR_DEBUG32)/src/misc/minizip/ioapi.o \
 	$(OBJDIR_DEBUG32)/src/misc/lzma_sdk_crc_and_crc64_init.o \
 	$(OBJDIR_DEBUG32)/src/lib/helper/rebuild/ReMixHelper.o \
-	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DirSet.o \
 	$(OBJDIR_DEBUG32)/src/lib/helper/decompress/ExtractHelper.o \
 	$(OBJDIR_DEBUG32)/src/lib/helper/compress/BuildHelper.o \
 	$(OBJDIR_DEBUG32)/src/lib/hash/sha256_from_openssl.o \
 	$(OBJDIR_DEBUG32)/src/lib/hash/sha1dgst.o \
-	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/decompress/apldifst.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/decompress/ApDifStm.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/compress/makdifst.o \
@@ -1744,19 +1745,26 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/ltoolsc.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/difstool.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolw.o \
-	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMtStr.o \
+	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolWinRT.o \
+	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolPosix.o \
+	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsTool.o \
+	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMFile.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsTagMg.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsTagBlockFloatTool.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsSet.o \
-	$(OBJDIR_DEBUG32)/external/zlib/adler32.o \
+	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMtStr.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMTool.o \
-	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMFile.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_coder.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsIntfWr.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsIntf.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/ArrayTl.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild/RamDifWk.o \
 	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild/RamDifWS.o \
+	$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild/RamDifTl.o \
+	$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_vector.o \
+	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Alloc.o \
+	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/7zStream.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/7zFile.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/7zDec.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/7zCrcOpt.o \
@@ -1767,14 +1775,13 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/7zAlloc.o \
 	$(OBJDIR_DEBUG32)/external/lzham/lzhamlib/lzham_lib.o \
 	$(OBJDIR_DEBUG32)/external/lzham/lzhamlib/lzham_decomplib.o \
-	$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_vector.o \
-	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/7zStream.o \
+	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Bcj2.o \
 	$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_timer.o \
 	$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_symbol_codec.o \
 	$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_prefix_coding.o \
 	$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_platform.o \
 	$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_mem.o \
-	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/LzmaDec.o \
+	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_cgroup.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/XzIn.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/XzDec.o \
@@ -1784,9 +1791,8 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Sha256Opt.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Ppmd7Enc.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Ppmd7Dec.o \
-	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Ppmd7.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/LzmaEnc.o \
-	$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
+	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/LzmaDec.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Lzma86Dec.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Lzma2Dec.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/LzFindOpt.o \
@@ -1797,9 +1803,6 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/BraIA64.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Bra86.o \
 	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Bra.o \
-	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Bcj2.o \
-	$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Alloc.o \
-	$(OBJDIR_DEBUG32)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src/lzvn_encode_base.o \
 	$(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src/lzvn_decode_base.o \
 	$(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src/lzfse_fse.o \
@@ -1807,6 +1810,7 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src/lzfse_encode.o \
 	$(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src/lzfse_decode_base.o \
 	$(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src/lzfse_decode.o \
+	$(OBJDIR_DEBUG32)/external/fastlzlib/lz4/xxhash.o \
 	$(OBJDIR_DEBUG32)/external/fastlzlib/lz4/lz4hc.o \
 	$(OBJDIR_DEBUG32)/external/fastlzlib/lz4/lz4frame.o \
 	$(OBJDIR_DEBUG32)/external/fastlzlib/lz4/lz4.o \
@@ -1818,6 +1822,7 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/external/bzip/crctable.o \
 	$(OBJDIR_DEBUG32)/external/bzip/compress.o \
 	$(OBJDIR_DEBUG32)/external/bzip/bzlib.o \
+	$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o \
 	$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_lzdecomp.o \
 	$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_huffman_codes.o \
 	$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_checksum.o \
@@ -1828,11 +1833,6 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/external/lzham/lzhamcomp/lzham_lzcomp_internal.o \
 	$(OBJDIR_DEBUG32)/external/lzham/lzhamcomp/lzham_lzcomp.o \
 	$(OBJDIR_DEBUG32)/external/lzham/lzhamcomp/lzham_lzbase.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/microlzma_decoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_encoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_decoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_common.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_encoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_decoder_mt.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_decoder.o \
@@ -1840,21 +1840,20 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_buffer_decoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/outqueue.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/microlzma_encoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/microlzma_decoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/lzip_decoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/index_hash.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_encoder_mt.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/index_encoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/index_decoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/index.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/hardware_physmem.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/hardware_cputhreads.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_flags_encoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_encoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/x86.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/sparc.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_encoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_decoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_coder.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_encoder.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_decoder.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/powerpc.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/ia64.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/armthumb.o \
@@ -1864,12 +1863,12 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_encoder_presets.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_normal.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_flags_decoder.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_encoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_decoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma2_encoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma2_decoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/fastpos_table.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lz/lz_encoder_mf.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lz/lz_encoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lz/lz_decoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/delta/delta_encoder.o \
@@ -1878,42 +1877,43 @@ OBJ_DEBUG32 = $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/vli_size.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/vli_encoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/vli_decoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_mbstr_wrap.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/alone_encoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/alone_decoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/check/sha256.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/string_conversion.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_encoder.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_decoder.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_common.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_open_stdxxx.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/check/crc64_fast.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/check/crc32_fast.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/check/check.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_progname.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_physmem.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_open_stdxxx.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_mbstr_wrap.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_mbstr_width.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_mbstr_nonprint.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_mbstr_fw.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_exit.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_cpucores.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_encoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_decoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_common.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_buffer_encoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_buffer_decoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/file_info.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_preset.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_encoder_memusage.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_encoder.o \
-	$(OBJDIR_DEBUG32)/external/bzip/blocksort.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_decoder_memusage.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_buffer_encoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/common.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_util.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_header_encoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_header_decoder.o \
+	$(OBJDIR_DEBUG32)/external/bzip/blocksort.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_encoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_decoder.o \
 	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_buffer_encoder.o \
-	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_buffer_decoder.o
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_buffer_decoder.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/auto_decoder.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/alone_encoder.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/alone_decoder.o \
+	$(OBJDIR_DEBUG32)/external/xz/src/liblzma/check/sha256.o
 
 all: debug release linux64release linux32release linux64staticrelease linux32staticrelease linux64releaseclang linux64releasestaticclang debug32
 
@@ -1922,12 +1922,13 @@ clean: clean_debug clean_release clean_linux64release clean_linux32release clean
 before_debug: 
 	test -d bin/Debug || mkdir -p bin/Debug
 	test -d $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder || mkdir -p $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder
-	test -d $(OBJDIR_DEBUG)/src/cli || mkdir -p $(OBJDIR_DEBUG)/src/cli
 	test -d $(OBJDIR_DEBUG)/external/zstd/lib/decompress || mkdir -p $(OBJDIR_DEBUG)/external/zstd/lib/decompress
 	test -d $(OBJDIR_DEBUG)/external/zstd/lib/compress || mkdir -p $(OBJDIR_DEBUG)/external/zstd/lib/compress
 	test -d $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common || mkdir -p $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common
+	test -d $(OBJDIR_DEBUG)/src/cli || mkdir -p $(OBJDIR_DEBUG)/src/cli
 	test -d $(OBJDIR_DEBUG)/external/zstd/lib/common || mkdir -p $(OBJDIR_DEBUG)/external/zstd/lib/common
 	test -d $(OBJDIR_DEBUG)/external/zlib || mkdir -p $(OBJDIR_DEBUG)/external/zlib
+	test -d $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple
 	test -d $(OBJDIR_DEBUG)/src/lib/engine/svfile/compress || mkdir -p $(OBJDIR_DEBUG)/src/lib/engine/svfile/compress
 	test -d $(OBJDIR_DEBUG)/src/lib/hash || mkdir -p $(OBJDIR_DEBUG)/src/lib/hash
 	test -d $(OBJDIR_DEBUG)/src/lib/engine/svfile/rebuild || mkdir -p $(OBJDIR_DEBUG)/src/lib/engine/svfile/rebuild
@@ -1938,24 +1939,23 @@ before_debug:
 	test -d $(OBJDIR_DEBUG)/src/lib/helper/rebuild || mkdir -p $(OBJDIR_DEBUG)/src/lib/helper/rebuild
 	test -d $(OBJDIR_DEBUG)/src/lib/helper/decompress || mkdir -p $(OBJDIR_DEBUG)/src/lib/helper/decompress
 	test -d $(OBJDIR_DEBUG)/src/lib/helper/compress || mkdir -p $(OBJDIR_DEBUG)/src/lib/helper/compress
-	test -d $(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild
 	test -d $(OBJDIR_DEBUG)/src/lib/engine/patchstream/decompress || mkdir -p $(OBJDIR_DEBUG)/src/lib/engine/patchstream/decompress
 	test -d $(OBJDIR_DEBUG)/src/lib/engine/patchstream/compress || mkdir -p $(OBJDIR_DEBUG)/src/lib/engine/patchstream/compress
+	test -d $(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild
+	test -d $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_DEBUG)/external/lzma_sdk/C || mkdir -p $(OBJDIR_DEBUG)/external/lzma_sdk/C
 	test -d $(OBJDIR_DEBUG)/external/lzham/lzhamlib || mkdir -p $(OBJDIR_DEBUG)/external/lzham/lzhamlib
-	test -d $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_DEBUG)/external/xz/src/common || mkdir -p $(OBJDIR_DEBUG)/external/xz/src/common
-	test -d $(OBJDIR_DEBUG)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_DEBUG)/external/fastlzlib/lz4
 	test -d $(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src || mkdir -p $(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src
+	test -d $(OBJDIR_DEBUG)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_DEBUG)/external/fastlzlib/lz4
 	test -d $(OBJDIR_DEBUG)/external/fastlzlib || mkdir -p $(OBJDIR_DEBUG)/external/fastlzlib
 	test -d $(OBJDIR_DEBUG)/external/fastlzlib/fastlz || mkdir -p $(OBJDIR_DEBUG)/external/fastlzlib/fastlz
 	test -d $(OBJDIR_DEBUG)/external/bzip || mkdir -p $(OBJDIR_DEBUG)/external/bzip
 	test -d $(OBJDIR_DEBUG)/external/lzham/lzhamcomp || mkdir -p $(OBJDIR_DEBUG)/external/lzham/lzhamcomp
 	test -d $(OBJDIR_DEBUG)/external/xz/src/liblzma/common || mkdir -p $(OBJDIR_DEBUG)/external/xz/src/liblzma/common
-	test -d $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma
-	test -d $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple
-	test -d $(OBJDIR_DEBUG)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_DEBUG)/external/xz/src/liblzma/rangecoder
 	test -d $(OBJDIR_DEBUG)/external/xz/src/liblzma/lz || mkdir -p $(OBJDIR_DEBUG)/external/xz/src/liblzma/lz
+	test -d $(OBJDIR_DEBUG)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_DEBUG)/external/xz/src/liblzma/rangecoder
+	test -d $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma
 	test -d $(OBJDIR_DEBUG)/external/xz/src/liblzma/delta || mkdir -p $(OBJDIR_DEBUG)/external/xz/src/liblzma/delta
 	test -d $(OBJDIR_DEBUG)/external/xz/src/liblzma/check || mkdir -p $(OBJDIR_DEBUG)/external/xz/src/liblzma/check
 
@@ -1966,17 +1966,14 @@ debug: before_debug out_debug after_debug
 out_debug: before_debug $(OBJ_DEBUG) $(DEP_DEBUG)
 	$(LD) $(LIBDIR_DEBUG) -o $(OUT_DEBUG) $(OBJ_DEBUG)  $(LDFLAGS_DEBUG) $(LIB_DEBUG)
 
-$(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o
-
 $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/zdict.o: external/zstd/lib/dictBuilder/zdict.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/dictBuilder/zdict.c -o $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/zdict.o
 
 $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/fastcover.o: external/zstd/lib/dictBuilder/fastcover.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/dictBuilder/fastcover.c -o $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/fastcover.o
 
-$(OBJDIR_DEBUG)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/cli/DfsCdLin.c -o $(OBJDIR_DEBUG)/src/cli/DfsCdLin.o
+$(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/divsufsort.o
 
 $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/cover.o: external/zstd/lib/dictBuilder/cover.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/dictBuilder/cover.c -o $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder/cover.o
@@ -1999,11 +1996,11 @@ $(OBJDIR_DEBUG)/external/zstd/lib/decompress/huf_decompress.o: external/zstd/lib
 $(OBJDIR_DEBUG)/external/zstd/lib/compress/zstdmt_compress.o: external/zstd/lib/compress/zstdmt_compress.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/compress/zstdmt_compress.c -o $(OBJDIR_DEBUG)/external/zstd/lib/compress/zstdmt_compress.o
 
-$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolPosix.o
+$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_preSplit.o
 
-$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsTool.o
+$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_opt.o
 
 $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/compress_store.o: src/lib/engine/patchstream/common/compress_store.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/common/compress_store.c -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/compress_store.o
@@ -2013,9 +2010,6 @@ $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/abstractDecompress.o: src/lib/
 
 $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o: src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp
 	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o
-
-$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_preSplit.o
 
 $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/DfsIoMemMutex.o: src/lib/engine/patchstream/common/DfsIoMemMutex.cpp
 	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/common/DfsIoMemMutex.cpp -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/DfsIoMemMutex.o
@@ -2038,11 +2032,8 @@ $(OBJDIR_DEBUG)/src/cli/RawCompress.o: src/cli/RawCompress.c
 $(OBJDIR_DEBUG)/src/cli/DifstrmMainPosix.o: src/cli/DifstrmMainPosix.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/cli/DifstrmMainPosix.c -o $(OBJDIR_DEBUG)/src/cli/DifstrmMainPosix.o
 
-$(OBJDIR_DEBUG)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_DEBUG)/external/zstd/lib/common/xxhash.o
-
-$(OBJDIR_DEBUG)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/common/threading.c -o $(OBJDIR_DEBUG)/external/zstd/lib/common/threading.o
+$(OBJDIR_DEBUG)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/cli/DfsCdLin.c -o $(OBJDIR_DEBUG)/src/cli/DfsCdLin.o
 
 $(OBJDIR_DEBUG)/external/zstd/lib/common/pool.o: external/zstd/lib/common/pool.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/common/pool.c -o $(OBJDIR_DEBUG)/external/zstd/lib/common/pool.o
@@ -2056,11 +2047,11 @@ $(OBJDIR_DEBUG)/external/zstd/lib/common/error_private.o: external/zstd/lib/comm
 $(OBJDIR_DEBUG)/external/zstd/lib/common/entropy_common.o: external/zstd/lib/common/entropy_common.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/common/entropy_common.c -o $(OBJDIR_DEBUG)/external/zstd/lib/common/entropy_common.o
 
-$(OBJDIR_DEBUG)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_DEBUG)/external/zstd/lib/common/zstd_common.o
-
 $(OBJDIR_DEBUG)/external/zstd/lib/common/debug.o: external/zstd/lib/common/debug.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/common/debug.c -o $(OBJDIR_DEBUG)/external/zstd/lib/common/debug.o
+
+$(OBJDIR_DEBUG)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/common/threading.c -o $(OBJDIR_DEBUG)/external/zstd/lib/common/threading.o
 
 $(OBJDIR_DEBUG)/external/zlib/zutil.o: external/zlib/zutil.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zlib/zutil.c -o $(OBJDIR_DEBUG)/external/zlib/zutil.o
@@ -2086,8 +2077,20 @@ $(OBJDIR_DEBUG)/external/zlib/deflate.o: external/zlib/deflate.c
 $(OBJDIR_DEBUG)/external/zlib/crc32.o: external/zlib/crc32.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zlib/crc32.c -o $(OBJDIR_DEBUG)/external/zlib/crc32.o
 
-$(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_opt.o
+$(OBJDIR_DEBUG)/external/zlib/adler32.o: external/zlib/adler32.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zlib/adler32.c -o $(OBJDIR_DEBUG)/external/zlib/adler32.o
+
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/x86.o
+
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/sparc.o
+
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_encoder.o
+
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_decoder.o
 
 $(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_ldm.o: external/zstd/lib/compress/zstd_ldm.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/compress/zstd_ldm.c -o $(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_ldm.o
@@ -2103,9 +2106,6 @@ $(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_double_fast.o: external/zstd/lib
 
 $(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_compress_superblock.o: external/zstd/lib/compress/zstd_compress_superblock.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/compress/zstd_compress_superblock.c -o $(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_compress_superblock.o
-
-$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
-	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolWinRT.o
 
 $(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_compress_sequences.o: external/zstd/lib/compress/zstd_compress_sequences.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/compress/zstd_compress_sequences.c -o $(OBJDIR_DEBUG)/external/zstd/lib/compress/zstd_compress_sequences.o
@@ -2124,6 +2124,12 @@ $(OBJDIR_DEBUG)/external/zstd/lib/compress/hist.o: external/zstd/lib/compress/hi
 
 $(OBJDIR_DEBUG)/external/zstd/lib/compress/fse_compress.o: external/zstd/lib/compress/fse_compress.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/compress/fse_compress.c -o $(OBJDIR_DEBUG)/external/zstd/lib/compress/fse_compress.o
+
+$(OBJDIR_DEBUG)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_DEBUG)/external/zstd/lib/common/zstd_common.o
+
+$(OBJDIR_DEBUG)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_DEBUG)/external/zstd/lib/common/xxhash.o
 
 $(OBJDIR_DEBUG)/src/lib/engine/svfile/compress/DfsWrSet.o: src/lib/engine/svfile/compress/DfsWrSet.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/svfile/compress/DfsWrSet.c -o $(OBJDIR_DEBUG)/src/lib/engine/svfile/compress/DfsWrSet.o
@@ -2164,6 +2170,9 @@ $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/FileRefCounter.o: src/lib/engine/sv
 $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/FileNameIndexer.o: src/lib/engine/svfile/common/FileNameIndexer.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/svfile/common/FileNameIndexer.c -o $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/FileNameIndexer.o
 
+$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DirSet.o
+
 $(OBJDIR_DEBUG)/src/misc/minizip/zip.o: src/misc/minizip/zip.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/misc/minizip/zip.c -o $(OBJDIR_DEBUG)/src/misc/minizip/zip.o
 
@@ -2179,9 +2188,6 @@ $(OBJDIR_DEBUG)/src/misc/lzma_sdk_crc_and_crc64_init.o: src/misc/lzma_sdk_crc_an
 $(OBJDIR_DEBUG)/src/lib/helper/rebuild/ReMixHelper.o: src/lib/helper/rebuild/ReMixHelper.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/helper/rebuild/ReMixHelper.c -o $(OBJDIR_DEBUG)/src/lib/helper/rebuild/ReMixHelper.o
 
-$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DirSet.o
-
 $(OBJDIR_DEBUG)/src/lib/helper/decompress/ExtractHelper.o: src/lib/helper/decompress/ExtractHelper.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/helper/decompress/ExtractHelper.c -o $(OBJDIR_DEBUG)/src/lib/helper/decompress/ExtractHelper.o
 
@@ -2193,9 +2199,6 @@ $(OBJDIR_DEBUG)/src/lib/hash/sha256_from_openssl.o: src/lib/hash/sha256_from_ope
 
 $(OBJDIR_DEBUG)/src/lib/hash/sha1dgst.o: src/lib/hash/sha1dgst.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/hash/sha1dgst.c -o $(OBJDIR_DEBUG)/src/lib/hash/sha1dgst.o
-
-$(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild/RamDifTl.o
 
 $(OBJDIR_DEBUG)/src/lib/engine/patchstream/decompress/apldifst.o: src/lib/engine/patchstream/decompress/apldifst.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/decompress/apldifst.c -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/decompress/apldifst.o
@@ -2233,8 +2236,17 @@ $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/difstool.o: src/lib/engine/pat
 $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolw.o: src/lib/engine/patchstream/common/dfsToolw.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/common/dfsToolw.c -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolw.o
 
-$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMtStr.o
+$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
+	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolWinRT.o
+
+$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsToolPosix.o
+
+$(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common/dfsTool.o
+
+$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMFile.o
 
 $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsTagMg.o: src/lib/engine/svfile/common/DfsTagMg.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/svfile/common/DfsTagMg.c -o $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsTagMg.o
@@ -2248,14 +2260,14 @@ $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.o: src/lib/engi
 $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsSet.o: src/lib/engine/svfile/common/DfsSet.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/svfile/common/DfsSet.c -o $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsSet.o
 
-$(OBJDIR_DEBUG)/external/zlib/adler32.o: external/zlib/adler32.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/zlib/adler32.c -o $(OBJDIR_DEBUG)/external/zlib/adler32.o
+$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMtStr.o
 
 $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMTool.o: src/lib/engine/svfile/common/DfsMTool.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/svfile/common/DfsMTool.c -o $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMTool.o
 
-$(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsMFile.o
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_coder.o
 
 $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsIntfWr.o: src/lib/engine/svfile/common/DfsIntfWr.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/svfile/common/DfsIntfWr.c -o $(OBJDIR_DEBUG)/src/lib/engine/svfile/common/DfsIntfWr.o
@@ -2271,6 +2283,18 @@ $(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild/RamDifWk.o: src/lib/engine/pa
 
 $(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild/RamDifWS.o: src/lib/engine/patchstream/rebuild/RamDifWS.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/rebuild/RamDifWS.c -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild/RamDifWS.o
+
+$(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild/RamDifTl.o
+
+$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
+	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_vector.o
+
+$(OBJDIR_DEBUG)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/Alloc.o
+
+$(OBJDIR_DEBUG)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/7zStream.o
 
 $(OBJDIR_DEBUG)/external/lzma_sdk/C/7zFile.o: external/lzma_sdk/C/7zFile.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/7zFile.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/7zFile.o
@@ -2302,11 +2326,8 @@ $(OBJDIR_DEBUG)/external/lzham/lzhamlib/lzham_lib.o: external/lzham/lzhamlib/lzh
 $(OBJDIR_DEBUG)/external/lzham/lzhamlib/lzham_decomplib.o: external/lzham/lzhamlib/lzham_decomplib.cpp
 	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzham/lzhamlib/lzham_decomplib.cpp -o $(OBJDIR_DEBUG)/external/lzham/lzhamlib/lzham_decomplib.o
 
-$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
-	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_vector.o
-
-$(OBJDIR_DEBUG)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/7zStream.o
+$(OBJDIR_DEBUG)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/Bcj2.o
 
 $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_timer.o: external/lzham/lzhamdecomp/lzham_timer.cpp
 	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzham/lzhamdecomp/lzham_timer.cpp -o $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_timer.o
@@ -2323,8 +2344,8 @@ $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_platform.o: external/lzham/lzha
 $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_mem.o: external/lzham/lzhamdecomp/lzham_mem.cpp
 	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzham/lzhamdecomp/lzham_mem.cpp -o $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_mem.o
 
-$(OBJDIR_DEBUG)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/LzmaDec.o
+$(OBJDIR_DEBUG)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/Ppmd7.o
 
 $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_cgroup.o: external/xz/src/common/tuklib_cgroup.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/common/tuklib_cgroup.c -o $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_cgroup.o
@@ -2353,14 +2374,11 @@ $(OBJDIR_DEBUG)/external/lzma_sdk/C/Ppmd7Enc.o: external/lzma_sdk/C/Ppmd7Enc.c
 $(OBJDIR_DEBUG)/external/lzma_sdk/C/Ppmd7Dec.o: external/lzma_sdk/C/Ppmd7Dec.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/Ppmd7Dec.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/Ppmd7Dec.o
 
-$(OBJDIR_DEBUG)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/Ppmd7.o
-
 $(OBJDIR_DEBUG)/external/lzma_sdk/C/LzmaEnc.o: external/lzma_sdk/C/LzmaEnc.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/LzmaEnc.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/LzmaEnc.o
 
-$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
-	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+$(OBJDIR_DEBUG)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/LzmaDec.o
 
 $(OBJDIR_DEBUG)/external/lzma_sdk/C/Lzma86Dec.o: external/lzma_sdk/C/Lzma86Dec.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/Lzma86Dec.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/Lzma86Dec.o
@@ -2392,15 +2410,6 @@ $(OBJDIR_DEBUG)/external/lzma_sdk/C/Bra86.o: external/lzma_sdk/C/Bra86.c
 $(OBJDIR_DEBUG)/external/lzma_sdk/C/Bra.o: external/lzma_sdk/C/Bra.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/Bra.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/Bra.o
 
-$(OBJDIR_DEBUG)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/Bcj2.o
-
-$(OBJDIR_DEBUG)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_DEBUG)/external/lzma_sdk/C/Alloc.o
-
-$(OBJDIR_DEBUG)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_DEBUG)/external/fastlzlib/lz4/xxhash.o
-
 $(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src/lzvn_encode_base.o: external/fastlzlib/lzfse/src/lzvn_encode_base.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/fastlzlib/lzfse/src/lzvn_encode_base.c -o $(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src/lzvn_encode_base.o
 
@@ -2421,6 +2430,9 @@ $(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src/lzfse_decode_base.o: external/fastl
 
 $(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src/lzfse_decode.o: external/fastlzlib/lzfse/src/lzfse_decode.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/fastlzlib/lzfse/src/lzfse_decode.c -o $(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src/lzfse_decode.o
+
+$(OBJDIR_DEBUG)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_DEBUG)/external/fastlzlib/lz4/xxhash.o
 
 $(OBJDIR_DEBUG)/external/fastlzlib/lz4/lz4hc.o: external/fastlzlib/lz4/lz4hc.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/fastlzlib/lz4/lz4hc.c -o $(OBJDIR_DEBUG)/external/fastlzlib/lz4/lz4hc.o
@@ -2455,6 +2467,9 @@ $(OBJDIR_DEBUG)/external/bzip/compress.o: external/bzip/compress.c
 $(OBJDIR_DEBUG)/external/bzip/bzlib.o: external/bzip/bzlib.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/bzip/bzlib.c -o $(OBJDIR_DEBUG)/external/bzip/bzlib.o
 
+$(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
+	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+
 $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_lzdecomp.o: external/lzham/lzhamdecomp/lzham_lzdecomp.cpp
 	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzham/lzhamdecomp/lzham_lzdecomp.cpp -o $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp/lzham_lzdecomp.o
 
@@ -2485,21 +2500,6 @@ $(OBJDIR_DEBUG)/external/lzham/lzhamcomp/lzham_lzcomp.o: external/lzham/lzhamcom
 $(OBJDIR_DEBUG)/external/lzham/lzhamcomp/lzham_lzbase.o: external/lzham/lzhamcomp/lzham_lzbase.cpp
 	$(CXX) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/lzham/lzhamcomp/lzham_lzbase.cpp -o $(OBJDIR_DEBUG)/external/lzham/lzhamcomp/lzham_lzbase.o
 
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/microlzma_decoder.o
-
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_encoder.o
-
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_decoder.o
-
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_common.o
-
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_encoder_mt.o
-
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_encoder.o: external/xz/src/liblzma/common/stream_encoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/stream_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_encoder.o
 
@@ -2521,14 +2521,17 @@ $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/outqueue.o: external/xz/src/liblz
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/microlzma_encoder.o: external/xz/src/liblzma/common/microlzma_encoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/microlzma_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/microlzma_encoder.o
 
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/string_conversion.o
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/microlzma_decoder.o
 
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/lzip_decoder.o: external/xz/src/liblzma/common/lzip_decoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/lzip_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/lzip_decoder.o
 
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/index_hash.o: external/xz/src/liblzma/common/index_hash.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/index_hash.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/index_hash.o
+
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_encoder_mt.o
 
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/index_encoder.o: external/xz/src/liblzma/common/index_encoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/index_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/index_encoder.o
@@ -2548,23 +2551,17 @@ $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/hardware_cputhreads.o: external/x
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_flags_encoder.o: external/xz/src/liblzma/common/filter_flags_encoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/filter_flags_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_flags_encoder.o
 
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_encoder.o
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_flags_decoder.o
 
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/x86.o
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_encoder.o
 
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/sparc.o
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_decoder.o
 
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_encoder.o
-
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_decoder.o
-
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/simple_coder.o
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/lz/lz_encoder_mf.o
 
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/powerpc.o: external/xz/src/liblzma/simple/powerpc.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/simple/powerpc.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple/powerpc.o
@@ -2593,8 +2590,8 @@ $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_normal.o: exte
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o: external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o
 
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_flags_decoder.o
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_encoder.o
 
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_decoder.o: external/xz/src/liblzma/lzma/lzma_decoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/lzma/lzma_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma_decoder.o
@@ -2608,8 +2605,8 @@ $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/lzma2_decoder.o: external/xz/src/li
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/fastpos_table.o: external/xz/src/liblzma/lzma/fastpos_table.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/lzma/fastpos_table.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma/fastpos_table.o
 
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/lz/lz_encoder_mf.o
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/lz/lz_encoder.o: external/xz/src/liblzma/lz/lz_encoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/lz/lz_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/lz/lz_encoder.o
@@ -2635,17 +2632,20 @@ $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/vli_encoder.o: external/xz/src/li
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/vli_decoder.o: external/xz/src/liblzma/common/vli_decoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/vli_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/vli_decoder.o
 
-$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_mbstr_wrap.o
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/string_conversion.o
 
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/alone_encoder.o
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_encoder.o
 
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/alone_decoder.o
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_decoder.o
 
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/check/sha256.o
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/stream_flags_common.o
+
+$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_open_stdxxx.o
 
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/check/crc64_fast.o: external/xz/src/liblzma/check/crc64_fast.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/check/crc64_fast.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/check/crc64_fast.o
@@ -2662,11 +2662,8 @@ $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_progname.o: external/xz/src/common
 $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_physmem.o: external/xz/src/common/tuklib_physmem.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/common/tuklib_physmem.c -o $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_physmem.o
 
-$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_open_stdxxx.o
-
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/auto_decoder.o
+$(OBJDIR_DEBUG)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_mbstr_wrap.o
 
 $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_mbstr_width.o: external/xz/src/common/tuklib_mbstr_width.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/common/tuklib_mbstr_width.c -o $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_mbstr_width.o
@@ -2682,18 +2679,6 @@ $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_exit.o: external/xz/src/common/tuk
 
 $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_cpucores.o: external/xz/src/common/tuklib_cpucores.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/common/tuklib_cpucores.c -o $(OBJDIR_DEBUG)/external/xz/src/common/tuklib_cpucores.o
-
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_decoder_memusage.o
-
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_encoder.o
-
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_decoder.o
-
-$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_buffer_encoder.o: external/xz/src/liblzma/common/filter_buffer_encoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/filter_buffer_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/filter_buffer_encoder.o
@@ -2713,8 +2698,8 @@ $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_encoder_memusage.o: external
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_encoder.o: external/xz/src/liblzma/common/easy_encoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/easy_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_encoder.o
 
-$(OBJDIR_DEBUG)/external/bzip/blocksort.o: external/bzip/blocksort.c
-	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/bzip/blocksort.c -o $(OBJDIR_DEBUG)/external/bzip/blocksort.o
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_decoder_memusage.o
 
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_buffer_encoder.o: external/xz/src/liblzma/common/easy_buffer_encoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/easy_buffer_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/easy_buffer_encoder.o
@@ -2731,6 +2716,9 @@ $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_header_encoder.o: external/
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_header_decoder.o: external/xz/src/liblzma/common/block_header_decoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/block_header_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_header_decoder.o
 
+$(OBJDIR_DEBUG)/external/bzip/blocksort.o: external/bzip/blocksort.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/bzip/blocksort.c -o $(OBJDIR_DEBUG)/external/bzip/blocksort.o
+
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_encoder.o: external/xz/src/liblzma/common/block_encoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/block_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_encoder.o
 
@@ -2743,16 +2731,29 @@ $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_buffer_encoder.o: external/
 $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_buffer_decoder.o: external/xz/src/liblzma/common/block_buffer_decoder.c
 	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/block_buffer_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/block_buffer_decoder.o
 
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/auto_decoder.o
+
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/alone_encoder.o
+
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/common/alone_decoder.o
+
+$(OBJDIR_DEBUG)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
+	$(CC) $(CFLAGS_DEBUG) $(INC_DEBUG) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_DEBUG)/external/xz/src/liblzma/check/sha256.o
+
 clean_debug: 
 	rm -f $(OBJ_DEBUG) $(OUT_DEBUG)
 	rm -rf bin/Debug
 	rm -rf $(OBJDIR_DEBUG)/external/zstd/lib/dictBuilder
-	rm -rf $(OBJDIR_DEBUG)/src/cli
 	rm -rf $(OBJDIR_DEBUG)/external/zstd/lib/decompress
 	rm -rf $(OBJDIR_DEBUG)/external/zstd/lib/compress
 	rm -rf $(OBJDIR_DEBUG)/src/lib/engine/patchstream/common
+	rm -rf $(OBJDIR_DEBUG)/src/cli
 	rm -rf $(OBJDIR_DEBUG)/external/zstd/lib/common
 	rm -rf $(OBJDIR_DEBUG)/external/zlib
+	rm -rf $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple
 	rm -rf $(OBJDIR_DEBUG)/src/lib/engine/svfile/compress
 	rm -rf $(OBJDIR_DEBUG)/src/lib/hash
 	rm -rf $(OBJDIR_DEBUG)/src/lib/engine/svfile/rebuild
@@ -2763,36 +2764,36 @@ clean_debug:
 	rm -rf $(OBJDIR_DEBUG)/src/lib/helper/rebuild
 	rm -rf $(OBJDIR_DEBUG)/src/lib/helper/decompress
 	rm -rf $(OBJDIR_DEBUG)/src/lib/helper/compress
-	rm -rf $(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild
 	rm -rf $(OBJDIR_DEBUG)/src/lib/engine/patchstream/decompress
 	rm -rf $(OBJDIR_DEBUG)/src/lib/engine/patchstream/compress
+	rm -rf $(OBJDIR_DEBUG)/src/lib/engine/patchstream/rebuild
+	rm -rf $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_DEBUG)/external/lzma_sdk/C
 	rm -rf $(OBJDIR_DEBUG)/external/lzham/lzhamlib
-	rm -rf $(OBJDIR_DEBUG)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_DEBUG)/external/xz/src/common
-	rm -rf $(OBJDIR_DEBUG)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_DEBUG)/external/fastlzlib/lzfse/src
+	rm -rf $(OBJDIR_DEBUG)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_DEBUG)/external/fastlzlib
 	rm -rf $(OBJDIR_DEBUG)/external/fastlzlib/fastlz
 	rm -rf $(OBJDIR_DEBUG)/external/bzip
 	rm -rf $(OBJDIR_DEBUG)/external/lzham/lzhamcomp
 	rm -rf $(OBJDIR_DEBUG)/external/xz/src/liblzma/common
-	rm -rf $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma
-	rm -rf $(OBJDIR_DEBUG)/external/xz/src/liblzma/simple
-	rm -rf $(OBJDIR_DEBUG)/external/xz/src/liblzma/rangecoder
 	rm -rf $(OBJDIR_DEBUG)/external/xz/src/liblzma/lz
+	rm -rf $(OBJDIR_DEBUG)/external/xz/src/liblzma/rangecoder
+	rm -rf $(OBJDIR_DEBUG)/external/xz/src/liblzma/lzma
 	rm -rf $(OBJDIR_DEBUG)/external/xz/src/liblzma/delta
 	rm -rf $(OBJDIR_DEBUG)/external/xz/src/liblzma/check
 
 before_release: 
 	test -d bin/Release || mkdir -p bin/Release
 	test -d $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder || mkdir -p $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder
-	test -d $(OBJDIR_RELEASE)/src/cli || mkdir -p $(OBJDIR_RELEASE)/src/cli
 	test -d $(OBJDIR_RELEASE)/external/zstd/lib/decompress || mkdir -p $(OBJDIR_RELEASE)/external/zstd/lib/decompress
 	test -d $(OBJDIR_RELEASE)/external/zstd/lib/compress || mkdir -p $(OBJDIR_RELEASE)/external/zstd/lib/compress
 	test -d $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common || mkdir -p $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common
+	test -d $(OBJDIR_RELEASE)/src/cli || mkdir -p $(OBJDIR_RELEASE)/src/cli
 	test -d $(OBJDIR_RELEASE)/external/zstd/lib/common || mkdir -p $(OBJDIR_RELEASE)/external/zstd/lib/common
 	test -d $(OBJDIR_RELEASE)/external/zlib || mkdir -p $(OBJDIR_RELEASE)/external/zlib
+	test -d $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple
 	test -d $(OBJDIR_RELEASE)/src/lib/engine/svfile/compress || mkdir -p $(OBJDIR_RELEASE)/src/lib/engine/svfile/compress
 	test -d $(OBJDIR_RELEASE)/src/lib/hash || mkdir -p $(OBJDIR_RELEASE)/src/lib/hash
 	test -d $(OBJDIR_RELEASE)/src/lib/engine/svfile/rebuild || mkdir -p $(OBJDIR_RELEASE)/src/lib/engine/svfile/rebuild
@@ -2803,24 +2804,23 @@ before_release:
 	test -d $(OBJDIR_RELEASE)/src/lib/helper/rebuild || mkdir -p $(OBJDIR_RELEASE)/src/lib/helper/rebuild
 	test -d $(OBJDIR_RELEASE)/src/lib/helper/decompress || mkdir -p $(OBJDIR_RELEASE)/src/lib/helper/decompress
 	test -d $(OBJDIR_RELEASE)/src/lib/helper/compress || mkdir -p $(OBJDIR_RELEASE)/src/lib/helper/compress
-	test -d $(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild
 	test -d $(OBJDIR_RELEASE)/src/lib/engine/patchstream/decompress || mkdir -p $(OBJDIR_RELEASE)/src/lib/engine/patchstream/decompress
 	test -d $(OBJDIR_RELEASE)/src/lib/engine/patchstream/compress || mkdir -p $(OBJDIR_RELEASE)/src/lib/engine/patchstream/compress
+	test -d $(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild
+	test -d $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_RELEASE)/external/lzma_sdk/C || mkdir -p $(OBJDIR_RELEASE)/external/lzma_sdk/C
 	test -d $(OBJDIR_RELEASE)/external/lzham/lzhamlib || mkdir -p $(OBJDIR_RELEASE)/external/lzham/lzhamlib
-	test -d $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_RELEASE)/external/xz/src/common || mkdir -p $(OBJDIR_RELEASE)/external/xz/src/common
-	test -d $(OBJDIR_RELEASE)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_RELEASE)/external/fastlzlib/lz4
 	test -d $(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src || mkdir -p $(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src
+	test -d $(OBJDIR_RELEASE)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_RELEASE)/external/fastlzlib/lz4
 	test -d $(OBJDIR_RELEASE)/external/fastlzlib || mkdir -p $(OBJDIR_RELEASE)/external/fastlzlib
 	test -d $(OBJDIR_RELEASE)/external/fastlzlib/fastlz || mkdir -p $(OBJDIR_RELEASE)/external/fastlzlib/fastlz
 	test -d $(OBJDIR_RELEASE)/external/bzip || mkdir -p $(OBJDIR_RELEASE)/external/bzip
 	test -d $(OBJDIR_RELEASE)/external/lzham/lzhamcomp || mkdir -p $(OBJDIR_RELEASE)/external/lzham/lzhamcomp
 	test -d $(OBJDIR_RELEASE)/external/xz/src/liblzma/common || mkdir -p $(OBJDIR_RELEASE)/external/xz/src/liblzma/common
-	test -d $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma
-	test -d $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple
-	test -d $(OBJDIR_RELEASE)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_RELEASE)/external/xz/src/liblzma/rangecoder
 	test -d $(OBJDIR_RELEASE)/external/xz/src/liblzma/lz || mkdir -p $(OBJDIR_RELEASE)/external/xz/src/liblzma/lz
+	test -d $(OBJDIR_RELEASE)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_RELEASE)/external/xz/src/liblzma/rangecoder
+	test -d $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma
 	test -d $(OBJDIR_RELEASE)/external/xz/src/liblzma/delta || mkdir -p $(OBJDIR_RELEASE)/external/xz/src/liblzma/delta
 	test -d $(OBJDIR_RELEASE)/external/xz/src/liblzma/check || mkdir -p $(OBJDIR_RELEASE)/external/xz/src/liblzma/check
 
@@ -2831,17 +2831,14 @@ release: before_release out_release after_release
 out_release: before_release $(OBJ_RELEASE) $(DEP_RELEASE)
 	$(LD) $(LIBDIR_RELEASE) -o $(OUT_RELEASE) $(OBJ_RELEASE)  $(LDFLAGS_RELEASE) $(LIB_RELEASE)
 
-$(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o
-
 $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/zdict.o: external/zstd/lib/dictBuilder/zdict.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/dictBuilder/zdict.c -o $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/zdict.o
 
 $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/fastcover.o: external/zstd/lib/dictBuilder/fastcover.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/dictBuilder/fastcover.c -o $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/fastcover.o
 
-$(OBJDIR_RELEASE)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/cli/DfsCdLin.c -o $(OBJDIR_RELEASE)/src/cli/DfsCdLin.o
+$(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o
 
 $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/cover.o: external/zstd/lib/dictBuilder/cover.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/dictBuilder/cover.c -o $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder/cover.o
@@ -2864,11 +2861,11 @@ $(OBJDIR_RELEASE)/external/zstd/lib/decompress/huf_decompress.o: external/zstd/l
 $(OBJDIR_RELEASE)/external/zstd/lib/compress/zstdmt_compress.o: external/zstd/lib/compress/zstdmt_compress.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/compress/zstdmt_compress.c -o $(OBJDIR_RELEASE)/external/zstd/lib/compress/zstdmt_compress.o
 
-$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o
+$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_preSplit.o
 
-$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsTool.o
+$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_opt.o
 
 $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/compress_store.o: src/lib/engine/patchstream/common/compress_store.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/common/compress_store.c -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/compress_store.o
@@ -2878,9 +2875,6 @@ $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/abstractDecompress.o: src/li
 
 $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o: src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp
 	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o
-
-$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_preSplit.o
 
 $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o: src/lib/engine/patchstream/common/DfsIoMemMutex.cpp
 	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/common/DfsIoMemMutex.cpp -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o
@@ -2903,11 +2897,8 @@ $(OBJDIR_RELEASE)/src/cli/RawCompress.o: src/cli/RawCompress.c
 $(OBJDIR_RELEASE)/src/cli/DifstrmMainPosix.o: src/cli/DifstrmMainPosix.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/cli/DifstrmMainPosix.c -o $(OBJDIR_RELEASE)/src/cli/DifstrmMainPosix.o
 
-$(OBJDIR_RELEASE)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_RELEASE)/external/zstd/lib/common/xxhash.o
-
-$(OBJDIR_RELEASE)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/common/threading.c -o $(OBJDIR_RELEASE)/external/zstd/lib/common/threading.o
+$(OBJDIR_RELEASE)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/cli/DfsCdLin.c -o $(OBJDIR_RELEASE)/src/cli/DfsCdLin.o
 
 $(OBJDIR_RELEASE)/external/zstd/lib/common/pool.o: external/zstd/lib/common/pool.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/common/pool.c -o $(OBJDIR_RELEASE)/external/zstd/lib/common/pool.o
@@ -2921,11 +2912,11 @@ $(OBJDIR_RELEASE)/external/zstd/lib/common/error_private.o: external/zstd/lib/co
 $(OBJDIR_RELEASE)/external/zstd/lib/common/entropy_common.o: external/zstd/lib/common/entropy_common.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/common/entropy_common.c -o $(OBJDIR_RELEASE)/external/zstd/lib/common/entropy_common.o
 
-$(OBJDIR_RELEASE)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_RELEASE)/external/zstd/lib/common/zstd_common.o
-
 $(OBJDIR_RELEASE)/external/zstd/lib/common/debug.o: external/zstd/lib/common/debug.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/common/debug.c -o $(OBJDIR_RELEASE)/external/zstd/lib/common/debug.o
+
+$(OBJDIR_RELEASE)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/common/threading.c -o $(OBJDIR_RELEASE)/external/zstd/lib/common/threading.o
 
 $(OBJDIR_RELEASE)/external/zlib/zutil.o: external/zlib/zutil.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zlib/zutil.c -o $(OBJDIR_RELEASE)/external/zlib/zutil.o
@@ -2951,8 +2942,20 @@ $(OBJDIR_RELEASE)/external/zlib/deflate.o: external/zlib/deflate.c
 $(OBJDIR_RELEASE)/external/zlib/crc32.o: external/zlib/crc32.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zlib/crc32.c -o $(OBJDIR_RELEASE)/external/zlib/crc32.o
 
-$(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_opt.o
+$(OBJDIR_RELEASE)/external/zlib/adler32.o: external/zlib/adler32.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zlib/adler32.c -o $(OBJDIR_RELEASE)/external/zlib/adler32.o
+
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/x86.o
+
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/sparc.o
+
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o
+
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o
 
 $(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_ldm.o: external/zstd/lib/compress/zstd_ldm.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/compress/zstd_ldm.c -o $(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_ldm.o
@@ -2968,9 +2971,6 @@ $(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_double_fast.o: external/zstd/l
 
 $(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o: external/zstd/lib/compress/zstd_compress_superblock.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/compress/zstd_compress_superblock.c -o $(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o
-
-$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
-	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o
 
 $(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o: external/zstd/lib/compress/zstd_compress_sequences.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/compress/zstd_compress_sequences.c -o $(OBJDIR_RELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o
@@ -2989,6 +2989,12 @@ $(OBJDIR_RELEASE)/external/zstd/lib/compress/hist.o: external/zstd/lib/compress/
 
 $(OBJDIR_RELEASE)/external/zstd/lib/compress/fse_compress.o: external/zstd/lib/compress/fse_compress.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/compress/fse_compress.c -o $(OBJDIR_RELEASE)/external/zstd/lib/compress/fse_compress.o
+
+$(OBJDIR_RELEASE)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_RELEASE)/external/zstd/lib/common/zstd_common.o
+
+$(OBJDIR_RELEASE)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_RELEASE)/external/zstd/lib/common/xxhash.o
 
 $(OBJDIR_RELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o: src/lib/engine/svfile/compress/DfsWrSet.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/svfile/compress/DfsWrSet.c -o $(OBJDIR_RELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o
@@ -3029,6 +3035,9 @@ $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/FileRefCounter.o: src/lib/engine/
 $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o: src/lib/engine/svfile/common/FileNameIndexer.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/svfile/common/FileNameIndexer.c -o $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o
 
+$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DirSet.o
+
 $(OBJDIR_RELEASE)/src/misc/minizip/zip.o: src/misc/minizip/zip.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/misc/minizip/zip.c -o $(OBJDIR_RELEASE)/src/misc/minizip/zip.o
 
@@ -3044,9 +3053,6 @@ $(OBJDIR_RELEASE)/src/misc/lzma_sdk_crc_and_crc64_init.o: src/misc/lzma_sdk_crc_
 $(OBJDIR_RELEASE)/src/lib/helper/rebuild/ReMixHelper.o: src/lib/helper/rebuild/ReMixHelper.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/helper/rebuild/ReMixHelper.c -o $(OBJDIR_RELEASE)/src/lib/helper/rebuild/ReMixHelper.o
 
-$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DirSet.o
-
 $(OBJDIR_RELEASE)/src/lib/helper/decompress/ExtractHelper.o: src/lib/helper/decompress/ExtractHelper.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/helper/decompress/ExtractHelper.c -o $(OBJDIR_RELEASE)/src/lib/helper/decompress/ExtractHelper.o
 
@@ -3058,9 +3064,6 @@ $(OBJDIR_RELEASE)/src/lib/hash/sha256_from_openssl.o: src/lib/hash/sha256_from_o
 
 $(OBJDIR_RELEASE)/src/lib/hash/sha1dgst.o: src/lib/hash/sha1dgst.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/hash/sha1dgst.c -o $(OBJDIR_RELEASE)/src/lib/hash/sha1dgst.o
-
-$(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o
 
 $(OBJDIR_RELEASE)/src/lib/engine/patchstream/decompress/apldifst.o: src/lib/engine/patchstream/decompress/apldifst.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/decompress/apldifst.c -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/decompress/apldifst.o
@@ -3098,8 +3101,17 @@ $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/difstool.o: src/lib/engine/p
 $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolw.o: src/lib/engine/patchstream/common/dfsToolw.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/common/dfsToolw.c -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolw.o
 
-$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o
+$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
+	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o
+
+$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o
+
+$(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common/dfsTool.o
+
+$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMFile.o
 
 $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsTagMg.o: src/lib/engine/svfile/common/DfsTagMg.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/svfile/common/DfsTagMg.c -o $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsTagMg.o
@@ -3113,14 +3125,14 @@ $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.o: src/lib/en
 $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsSet.o: src/lib/engine/svfile/common/DfsSet.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/svfile/common/DfsSet.c -o $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsSet.o
 
-$(OBJDIR_RELEASE)/external/zlib/adler32.o: external/zlib/adler32.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/zlib/adler32.c -o $(OBJDIR_RELEASE)/external/zlib/adler32.o
+$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o
 
 $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMTool.o: src/lib/engine/svfile/common/DfsMTool.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/svfile/common/DfsMTool.c -o $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMTool.o
 
-$(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsMFile.o
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_coder.o
 
 $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o: src/lib/engine/svfile/common/DfsIntfWr.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/svfile/common/DfsIntfWr.c -o $(OBJDIR_RELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o
@@ -3136,6 +3148,18 @@ $(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWk.o: src/lib/engine/
 
 $(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o: src/lib/engine/patchstream/rebuild/RamDifWS.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/rebuild/RamDifWS.c -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o
+
+$(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o
+
+$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
+	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o
+
+$(OBJDIR_RELEASE)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/Alloc.o
+
+$(OBJDIR_RELEASE)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/7zStream.o
 
 $(OBJDIR_RELEASE)/external/lzma_sdk/C/7zFile.o: external/lzma_sdk/C/7zFile.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/7zFile.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/7zFile.o
@@ -3167,11 +3191,8 @@ $(OBJDIR_RELEASE)/external/lzham/lzhamlib/lzham_lib.o: external/lzham/lzhamlib/l
 $(OBJDIR_RELEASE)/external/lzham/lzhamlib/lzham_decomplib.o: external/lzham/lzhamlib/lzham_decomplib.cpp
 	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzham/lzhamlib/lzham_decomplib.cpp -o $(OBJDIR_RELEASE)/external/lzham/lzhamlib/lzham_decomplib.o
 
-$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
-	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o
-
-$(OBJDIR_RELEASE)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/7zStream.o
+$(OBJDIR_RELEASE)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/Bcj2.o
 
 $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_timer.o: external/lzham/lzhamdecomp/lzham_timer.cpp
 	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzham/lzhamdecomp/lzham_timer.cpp -o $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_timer.o
@@ -3188,8 +3209,8 @@ $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_platform.o: external/lzham/lz
 $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_mem.o: external/lzham/lzhamdecomp/lzham_mem.cpp
 	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzham/lzhamdecomp/lzham_mem.cpp -o $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_mem.o
 
-$(OBJDIR_RELEASE)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/LzmaDec.o
+$(OBJDIR_RELEASE)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/Ppmd7.o
 
 $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_cgroup.o: external/xz/src/common/tuklib_cgroup.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/common/tuklib_cgroup.c -o $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_cgroup.o
@@ -3218,14 +3239,11 @@ $(OBJDIR_RELEASE)/external/lzma_sdk/C/Ppmd7Enc.o: external/lzma_sdk/C/Ppmd7Enc.c
 $(OBJDIR_RELEASE)/external/lzma_sdk/C/Ppmd7Dec.o: external/lzma_sdk/C/Ppmd7Dec.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/Ppmd7Dec.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/Ppmd7Dec.o
 
-$(OBJDIR_RELEASE)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/Ppmd7.o
-
 $(OBJDIR_RELEASE)/external/lzma_sdk/C/LzmaEnc.o: external/lzma_sdk/C/LzmaEnc.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/LzmaEnc.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/LzmaEnc.o
 
-$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
-	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+$(OBJDIR_RELEASE)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/LzmaDec.o
 
 $(OBJDIR_RELEASE)/external/lzma_sdk/C/Lzma86Dec.o: external/lzma_sdk/C/Lzma86Dec.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/Lzma86Dec.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/Lzma86Dec.o
@@ -3257,15 +3275,6 @@ $(OBJDIR_RELEASE)/external/lzma_sdk/C/Bra86.o: external/lzma_sdk/C/Bra86.c
 $(OBJDIR_RELEASE)/external/lzma_sdk/C/Bra.o: external/lzma_sdk/C/Bra.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/Bra.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/Bra.o
 
-$(OBJDIR_RELEASE)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/Bcj2.o
-
-$(OBJDIR_RELEASE)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_RELEASE)/external/lzma_sdk/C/Alloc.o
-
-$(OBJDIR_RELEASE)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_RELEASE)/external/fastlzlib/lz4/xxhash.o
-
 $(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o: external/fastlzlib/lzfse/src/lzvn_encode_base.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/fastlzlib/lzfse/src/lzvn_encode_base.c -o $(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o
 
@@ -3286,6 +3295,9 @@ $(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode_base.o: external/fas
 
 $(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o: external/fastlzlib/lzfse/src/lzfse_decode.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/fastlzlib/lzfse/src/lzfse_decode.c -o $(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o
+
+$(OBJDIR_RELEASE)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_RELEASE)/external/fastlzlib/lz4/xxhash.o
 
 $(OBJDIR_RELEASE)/external/fastlzlib/lz4/lz4hc.o: external/fastlzlib/lz4/lz4hc.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/fastlzlib/lz4/lz4hc.c -o $(OBJDIR_RELEASE)/external/fastlzlib/lz4/lz4hc.o
@@ -3320,6 +3332,9 @@ $(OBJDIR_RELEASE)/external/bzip/compress.o: external/bzip/compress.c
 $(OBJDIR_RELEASE)/external/bzip/bzlib.o: external/bzip/bzlib.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/bzip/bzlib.c -o $(OBJDIR_RELEASE)/external/bzip/bzlib.o
 
+$(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
+	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+
 $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o: external/lzham/lzhamdecomp/lzham_lzdecomp.cpp
 	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecomp.cpp -o $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o
 
@@ -3350,21 +3365,6 @@ $(OBJDIR_RELEASE)/external/lzham/lzhamcomp/lzham_lzcomp.o: external/lzham/lzhamc
 $(OBJDIR_RELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o: external/lzham/lzhamcomp/lzham_lzbase.cpp
 	$(CXX) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/lzham/lzhamcomp/lzham_lzbase.cpp -o $(OBJDIR_RELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o
 
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o
-
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o
-
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o
-
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o
-
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o
-
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_encoder.o: external/xz/src/liblzma/common/stream_encoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/stream_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_encoder.o
 
@@ -3386,14 +3386,17 @@ $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/outqueue.o: external/xz/src/lib
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o: external/xz/src/liblzma/common/microlzma_encoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/microlzma_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o
 
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/string_conversion.o
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o
 
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/lzip_decoder.o: external/xz/src/liblzma/common/lzip_decoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/lzip_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/lzip_decoder.o
 
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/index_hash.o: external/xz/src/liblzma/common/index_hash.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/index_hash.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/index_hash.o
+
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o
 
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/index_encoder.o: external/xz/src/liblzma/common/index_encoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/index_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/index_encoder.o
@@ -3413,23 +3416,17 @@ $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/hardware_cputhreads.o: external
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o: external/xz/src/liblzma/common/filter_flags_encoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/filter_flags_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o
 
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o
 
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/x86.o
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_encoder.o
 
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/sparc.o
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_decoder.o
 
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o
-
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o
-
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/simple_coder.o
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o
 
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/powerpc.o: external/xz/src/liblzma/simple/powerpc.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/simple/powerpc.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple/powerpc.o
@@ -3458,8 +3455,8 @@ $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_normal.o: ex
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o: external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o
 
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o
 
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o: external/xz/src/liblzma/lzma/lzma_decoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/lzma/lzma_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o
@@ -3473,8 +3470,8 @@ $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/lzma2_decoder.o: external/xz/src/
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o: external/xz/src/liblzma/lzma/fastpos_table.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/lzma/fastpos_table.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o
 
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/lz/lz_encoder.o: external/xz/src/liblzma/lz/lz_encoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/lz/lz_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/lz/lz_encoder.o
@@ -3500,17 +3497,20 @@ $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/vli_encoder.o: external/xz/src/
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/vli_decoder.o: external/xz/src/liblzma/common/vli_decoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/vli_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/vli_decoder.o
 
-$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/string_conversion.o
 
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/alone_encoder.o
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o
 
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/alone_decoder.o
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o
 
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/check/sha256.o
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o
+
+$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o
 
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/check/crc64_fast.o: external/xz/src/liblzma/check/crc64_fast.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/check/crc64_fast.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/check/crc64_fast.o
@@ -3527,11 +3527,8 @@ $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_progname.o: external/xz/src/comm
 $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_physmem.o: external/xz/src/common/tuklib_physmem.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/common/tuklib_physmem.c -o $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_physmem.o
 
-$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o
-
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/auto_decoder.o
+$(OBJDIR_RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o
 
 $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_mbstr_width.o: external/xz/src/common/tuklib_mbstr_width.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/common/tuklib_mbstr_width.c -o $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_mbstr_width.o
@@ -3547,18 +3544,6 @@ $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_exit.o: external/xz/src/common/t
 
 $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_cpucores.o: external/xz/src/common/tuklib_cpucores.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/common/tuklib_cpucores.c -o $(OBJDIR_RELEASE)/external/xz/src/common/tuklib_cpucores.o
-
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o
-
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_encoder.o
-
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_decoder.o
-
-$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o: external/xz/src/liblzma/common/filter_buffer_encoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/filter_buffer_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o
@@ -3578,8 +3563,8 @@ $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_encoder_memusage.o: extern
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_encoder.o: external/xz/src/liblzma/common/easy_encoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/easy_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_encoder.o
 
-$(OBJDIR_RELEASE)/external/bzip/blocksort.o: external/bzip/blocksort.c
-	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/bzip/blocksort.c -o $(OBJDIR_RELEASE)/external/bzip/blocksort.o
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o
 
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o: external/xz/src/liblzma/common/easy_buffer_encoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/easy_buffer_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o
@@ -3596,6 +3581,9 @@ $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_header_encoder.o: externa
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_header_decoder.o: external/xz/src/liblzma/common/block_header_decoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/block_header_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_header_decoder.o
 
+$(OBJDIR_RELEASE)/external/bzip/blocksort.o: external/bzip/blocksort.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/bzip/blocksort.c -o $(OBJDIR_RELEASE)/external/bzip/blocksort.o
+
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_encoder.o: external/xz/src/liblzma/common/block_encoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/block_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_encoder.o
 
@@ -3608,16 +3596,29 @@ $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_buffer_encoder.o: externa
 $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o: external/xz/src/liblzma/common/block_buffer_decoder.c
 	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/block_buffer_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o
 
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/auto_decoder.o
+
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/alone_encoder.o
+
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/common/alone_decoder.o
+
+$(OBJDIR_RELEASE)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
+	$(CC) $(CFLAGS_RELEASE) $(INC_RELEASE) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_RELEASE)/external/xz/src/liblzma/check/sha256.o
+
 clean_release: 
 	rm -f $(OBJ_RELEASE) $(OUT_RELEASE)
 	rm -rf bin/Release
 	rm -rf $(OBJDIR_RELEASE)/external/zstd/lib/dictBuilder
-	rm -rf $(OBJDIR_RELEASE)/src/cli
 	rm -rf $(OBJDIR_RELEASE)/external/zstd/lib/decompress
 	rm -rf $(OBJDIR_RELEASE)/external/zstd/lib/compress
 	rm -rf $(OBJDIR_RELEASE)/src/lib/engine/patchstream/common
+	rm -rf $(OBJDIR_RELEASE)/src/cli
 	rm -rf $(OBJDIR_RELEASE)/external/zstd/lib/common
 	rm -rf $(OBJDIR_RELEASE)/external/zlib
+	rm -rf $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple
 	rm -rf $(OBJDIR_RELEASE)/src/lib/engine/svfile/compress
 	rm -rf $(OBJDIR_RELEASE)/src/lib/hash
 	rm -rf $(OBJDIR_RELEASE)/src/lib/engine/svfile/rebuild
@@ -3628,36 +3629,36 @@ clean_release:
 	rm -rf $(OBJDIR_RELEASE)/src/lib/helper/rebuild
 	rm -rf $(OBJDIR_RELEASE)/src/lib/helper/decompress
 	rm -rf $(OBJDIR_RELEASE)/src/lib/helper/compress
-	rm -rf $(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild
 	rm -rf $(OBJDIR_RELEASE)/src/lib/engine/patchstream/decompress
 	rm -rf $(OBJDIR_RELEASE)/src/lib/engine/patchstream/compress
+	rm -rf $(OBJDIR_RELEASE)/src/lib/engine/patchstream/rebuild
+	rm -rf $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_RELEASE)/external/lzma_sdk/C
 	rm -rf $(OBJDIR_RELEASE)/external/lzham/lzhamlib
-	rm -rf $(OBJDIR_RELEASE)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_RELEASE)/external/xz/src/common
-	rm -rf $(OBJDIR_RELEASE)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_RELEASE)/external/fastlzlib/lzfse/src
+	rm -rf $(OBJDIR_RELEASE)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_RELEASE)/external/fastlzlib
 	rm -rf $(OBJDIR_RELEASE)/external/fastlzlib/fastlz
 	rm -rf $(OBJDIR_RELEASE)/external/bzip
 	rm -rf $(OBJDIR_RELEASE)/external/lzham/lzhamcomp
 	rm -rf $(OBJDIR_RELEASE)/external/xz/src/liblzma/common
-	rm -rf $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma
-	rm -rf $(OBJDIR_RELEASE)/external/xz/src/liblzma/simple
-	rm -rf $(OBJDIR_RELEASE)/external/xz/src/liblzma/rangecoder
 	rm -rf $(OBJDIR_RELEASE)/external/xz/src/liblzma/lz
+	rm -rf $(OBJDIR_RELEASE)/external/xz/src/liblzma/rangecoder
+	rm -rf $(OBJDIR_RELEASE)/external/xz/src/liblzma/lzma
 	rm -rf $(OBJDIR_RELEASE)/external/xz/src/liblzma/delta
 	rm -rf $(OBJDIR_RELEASE)/external/xz/src/liblzma/check
 
 before_linux64release: 
 	test -d bin/Release64 || mkdir -p bin/Release64
 	test -d $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder
-	test -d $(OBJDIR_LINUX64RELEASE)/src/cli || mkdir -p $(OBJDIR_LINUX64RELEASE)/src/cli
 	test -d $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/decompress || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/decompress
 	test -d $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress
 	test -d $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common || mkdir -p $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common
+	test -d $(OBJDIR_LINUX64RELEASE)/src/cli || mkdir -p $(OBJDIR_LINUX64RELEASE)/src/cli
 	test -d $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common
 	test -d $(OBJDIR_LINUX64RELEASE)/external/zlib || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/zlib
+	test -d $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple
 	test -d $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/compress || mkdir -p $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/compress
 	test -d $(OBJDIR_LINUX64RELEASE)/src/lib/hash || mkdir -p $(OBJDIR_LINUX64RELEASE)/src/lib/hash
 	test -d $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/rebuild || mkdir -p $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/rebuild
@@ -3668,24 +3669,23 @@ before_linux64release:
 	test -d $(OBJDIR_LINUX64RELEASE)/src/lib/helper/rebuild || mkdir -p $(OBJDIR_LINUX64RELEASE)/src/lib/helper/rebuild
 	test -d $(OBJDIR_LINUX64RELEASE)/src/lib/helper/decompress || mkdir -p $(OBJDIR_LINUX64RELEASE)/src/lib/helper/decompress
 	test -d $(OBJDIR_LINUX64RELEASE)/src/lib/helper/compress || mkdir -p $(OBJDIR_LINUX64RELEASE)/src/lib/helper/compress
-	test -d $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild
 	test -d $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/decompress || mkdir -p $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/decompress
 	test -d $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/compress || mkdir -p $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/compress
+	test -d $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild
+	test -d $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C
 	test -d $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamlib || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamlib
-	test -d $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_LINUX64RELEASE)/external/xz/src/common || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/xz/src/common
-	test -d $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4
 	test -d $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src
+	test -d $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4
 	test -d $(OBJDIR_LINUX64RELEASE)/external/fastlzlib || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/fastlzlib
 	test -d $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/fastlz || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/fastlz
 	test -d $(OBJDIR_LINUX64RELEASE)/external/bzip || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/bzip
 	test -d $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamcomp || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamcomp
 	test -d $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common
-	test -d $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma
-	test -d $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple
-	test -d $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/rangecoder
 	test -d $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lz || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lz
+	test -d $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/rangecoder
+	test -d $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma
 	test -d $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/delta || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/delta
 	test -d $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check || mkdir -p $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check
 
@@ -3696,17 +3696,14 @@ linux64release: before_linux64release out_linux64release after_linux64release
 out_linux64release: before_linux64release $(OBJ_LINUX64RELEASE) $(DEP_LINUX64RELEASE)
 	$(LD) $(LIBDIR_LINUX64RELEASE) -o $(OUT_LINUX64RELEASE) $(OBJ_LINUX64RELEASE)  $(LDFLAGS_LINUX64RELEASE) $(LIB_LINUX64RELEASE)
 
-$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o
-
 $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/zdict.o: external/zstd/lib/dictBuilder/zdict.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/dictBuilder/zdict.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/zdict.o
 
 $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/fastcover.o: external/zstd/lib/dictBuilder/fastcover.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/dictBuilder/fastcover.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/fastcover.o
 
-$(OBJDIR_LINUX64RELEASE)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/cli/DfsCdLin.c -o $(OBJDIR_LINUX64RELEASE)/src/cli/DfsCdLin.o
+$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o
 
 $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/cover.o: external/zstd/lib/dictBuilder/cover.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/dictBuilder/cover.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder/cover.o
@@ -3729,11 +3726,11 @@ $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/decompress/huf_decompress.o: external
 $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstdmt_compress.o: external/zstd/lib/compress/zstdmt_compress.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/compress/zstdmt_compress.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstdmt_compress.o
 
-$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o
+$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_preSplit.o
 
-$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsTool.o
+$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_opt.o
 
 $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/compress_store.o: src/lib/engine/patchstream/common/compress_store.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/common/compress_store.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/compress_store.o
@@ -3743,9 +3740,6 @@ $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/abstractDecompress.o:
 
 $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o: src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp
 	$(CXX) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o
-
-$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_preSplit.o
 
 $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o: src/lib/engine/patchstream/common/DfsIoMemMutex.cpp
 	$(CXX) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/common/DfsIoMemMutex.cpp -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o
@@ -3768,11 +3762,8 @@ $(OBJDIR_LINUX64RELEASE)/src/cli/RawCompress.o: src/cli/RawCompress.c
 $(OBJDIR_LINUX64RELEASE)/src/cli/DifstrmMainPosix.o: src/cli/DifstrmMainPosix.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/cli/DifstrmMainPosix.c -o $(OBJDIR_LINUX64RELEASE)/src/cli/DifstrmMainPosix.o
 
-$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/xxhash.o
-
-$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/common/threading.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/threading.o
+$(OBJDIR_LINUX64RELEASE)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/cli/DfsCdLin.c -o $(OBJDIR_LINUX64RELEASE)/src/cli/DfsCdLin.o
 
 $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/pool.o: external/zstd/lib/common/pool.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/common/pool.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/pool.o
@@ -3786,11 +3777,11 @@ $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/error_private.o: external/zstd
 $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/entropy_common.o: external/zstd/lib/common/entropy_common.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/common/entropy_common.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/entropy_common.o
 
-$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/zstd_common.o
-
 $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/debug.o: external/zstd/lib/common/debug.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/common/debug.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/debug.o
+
+$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/common/threading.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/threading.o
 
 $(OBJDIR_LINUX64RELEASE)/external/zlib/zutil.o: external/zlib/zutil.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zlib/zutil.c -o $(OBJDIR_LINUX64RELEASE)/external/zlib/zutil.o
@@ -3816,8 +3807,20 @@ $(OBJDIR_LINUX64RELEASE)/external/zlib/deflate.o: external/zlib/deflate.c
 $(OBJDIR_LINUX64RELEASE)/external/zlib/crc32.o: external/zlib/crc32.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zlib/crc32.c -o $(OBJDIR_LINUX64RELEASE)/external/zlib/crc32.o
 
-$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_opt.o
+$(OBJDIR_LINUX64RELEASE)/external/zlib/adler32.o: external/zlib/adler32.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zlib/adler32.c -o $(OBJDIR_LINUX64RELEASE)/external/zlib/adler32.o
+
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/x86.o
+
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/sparc.o
+
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o
+
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o
 
 $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_ldm.o: external/zstd/lib/compress/zstd_ldm.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/compress/zstd_ldm.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_ldm.o
@@ -3833,9 +3836,6 @@ $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_double_fast.o: external
 
 $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o: external/zstd/lib/compress/zstd_compress_superblock.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/compress/zstd_compress_superblock.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o
-
-$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
-	$(CXX) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o
 
 $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o: external/zstd/lib/compress/zstd_compress_sequences.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/compress/zstd_compress_sequences.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o
@@ -3854,6 +3854,12 @@ $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/hist.o: external/zstd/lib/co
 
 $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/fse_compress.o: external/zstd/lib/compress/fse_compress.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/compress/fse_compress.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress/fse_compress.o
+
+$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/zstd_common.o
+
+$(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common/xxhash.o
 
 $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o: src/lib/engine/svfile/compress/DfsWrSet.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/svfile/compress/DfsWrSet.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o
@@ -3894,6 +3900,9 @@ $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/FileRefCounter.o: src/lib/
 $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o: src/lib/engine/svfile/common/FileNameIndexer.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/svfile/common/FileNameIndexer.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o
 
+$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DirSet.o
+
 $(OBJDIR_LINUX64RELEASE)/src/misc/minizip/zip.o: src/misc/minizip/zip.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/misc/minizip/zip.c -o $(OBJDIR_LINUX64RELEASE)/src/misc/minizip/zip.o
 
@@ -3909,9 +3918,6 @@ $(OBJDIR_LINUX64RELEASE)/src/misc/lzma_sdk_crc_and_crc64_init.o: src/misc/lzma_s
 $(OBJDIR_LINUX64RELEASE)/src/lib/helper/rebuild/ReMixHelper.o: src/lib/helper/rebuild/ReMixHelper.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/helper/rebuild/ReMixHelper.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/helper/rebuild/ReMixHelper.o
 
-$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DirSet.o
-
 $(OBJDIR_LINUX64RELEASE)/src/lib/helper/decompress/ExtractHelper.o: src/lib/helper/decompress/ExtractHelper.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/helper/decompress/ExtractHelper.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/helper/decompress/ExtractHelper.o
 
@@ -3923,9 +3929,6 @@ $(OBJDIR_LINUX64RELEASE)/src/lib/hash/sha256_from_openssl.o: src/lib/hash/sha256
 
 $(OBJDIR_LINUX64RELEASE)/src/lib/hash/sha1dgst.o: src/lib/hash/sha1dgst.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/hash/sha1dgst.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/hash/sha1dgst.o
-
-$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o
 
 $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/decompress/apldifst.o: src/lib/engine/patchstream/decompress/apldifst.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/decompress/apldifst.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/decompress/apldifst.o
@@ -3963,8 +3966,17 @@ $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/difstool.o: src/lib/e
 $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolw.o: src/lib/engine/patchstream/common/dfsToolw.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/common/dfsToolw.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolw.o
 
-$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o
+$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
+	$(CXX) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o
+
+$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o
+
+$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common/dfsTool.o
+
+$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMFile.o
 
 $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsTagMg.o: src/lib/engine/svfile/common/DfsTagMg.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/svfile/common/DfsTagMg.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsTagMg.o
@@ -3978,14 +3990,14 @@ $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.o: src
 $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsSet.o: src/lib/engine/svfile/common/DfsSet.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/svfile/common/DfsSet.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsSet.o
 
-$(OBJDIR_LINUX64RELEASE)/external/zlib/adler32.o: external/zlib/adler32.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/zlib/adler32.c -o $(OBJDIR_LINUX64RELEASE)/external/zlib/adler32.o
+$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o
 
 $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMTool.o: src/lib/engine/svfile/common/DfsMTool.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/svfile/common/DfsMTool.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMTool.o
 
-$(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsMFile.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_coder.o
 
 $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o: src/lib/engine/svfile/common/DfsIntfWr.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/svfile/common/DfsIntfWr.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o
@@ -4001,6 +4013,18 @@ $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWk.o: src/lib/
 
 $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o: src/lib/engine/patchstream/rebuild/RamDifWS.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/rebuild/RamDifWS.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o
+
+$(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o
+
+$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
+	$(CXX) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o
+
+$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Alloc.o
+
+$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/7zStream.o
 
 $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/7zFile.o: external/lzma_sdk/C/7zFile.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/7zFile.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/7zFile.o
@@ -4032,11 +4056,8 @@ $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamlib/lzham_lib.o: external/lzham/lzh
 $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamlib/lzham_decomplib.o: external/lzham/lzhamlib/lzham_decomplib.cpp
 	$(CXX) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzham/lzhamlib/lzham_decomplib.cpp -o $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamlib/lzham_decomplib.o
 
-$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
-	$(CXX) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o
-
-$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/7zStream.o
+$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Bcj2.o
 
 $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_timer.o: external/lzham/lzhamdecomp/lzham_timer.cpp
 	$(CXX) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzham/lzhamdecomp/lzham_timer.cpp -o $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_timer.o
@@ -4053,8 +4074,8 @@ $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_platform.o: external/l
 $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_mem.o: external/lzham/lzhamdecomp/lzham_mem.cpp
 	$(CXX) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzham/lzhamdecomp/lzham_mem.cpp -o $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_mem.o
 
-$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/LzmaDec.o
+$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Ppmd7.o
 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_cgroup.o: external/xz/src/common/tuklib_cgroup.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/common/tuklib_cgroup.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_cgroup.o
@@ -4083,14 +4104,11 @@ $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Ppmd7Enc.o: external/lzma_sdk/C/Ppm
 $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Ppmd7Dec.o: external/lzma_sdk/C/Ppmd7Dec.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/Ppmd7Dec.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Ppmd7Dec.o
 
-$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Ppmd7.o
-
 $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/LzmaEnc.o: external/lzma_sdk/C/LzmaEnc.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/LzmaEnc.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/LzmaEnc.o
 
-$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
-	$(CXX) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/LzmaDec.o
 
 $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Lzma86Dec.o: external/lzma_sdk/C/Lzma86Dec.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/Lzma86Dec.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Lzma86Dec.o
@@ -4122,15 +4140,6 @@ $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Bra86.o: external/lzma_sdk/C/Bra86.
 $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Bra.o: external/lzma_sdk/C/Bra.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/Bra.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Bra.o
 
-$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Bcj2.o
-
-$(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C/Alloc.o
-
-$(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4/xxhash.o
-
 $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o: external/fastlzlib/lzfse/src/lzvn_encode_base.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/fastlzlib/lzfse/src/lzvn_encode_base.c -o $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o
 
@@ -4151,6 +4160,9 @@ $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode_base.o: exter
 
 $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o: external/fastlzlib/lzfse/src/lzfse_decode.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/fastlzlib/lzfse/src/lzfse_decode.c -o $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o
+
+$(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4/xxhash.o
 
 $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4/lz4hc.o: external/fastlzlib/lz4/lz4hc.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/fastlzlib/lz4/lz4hc.c -o $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4/lz4hc.o
@@ -4185,6 +4197,9 @@ $(OBJDIR_LINUX64RELEASE)/external/bzip/compress.o: external/bzip/compress.c
 $(OBJDIR_LINUX64RELEASE)/external/bzip/bzlib.o: external/bzip/bzlib.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/bzip/bzlib.c -o $(OBJDIR_LINUX64RELEASE)/external/bzip/bzlib.o
 
+$(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
+	$(CXX) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+
 $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o: external/lzham/lzhamdecomp/lzham_lzdecomp.cpp
 	$(CXX) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecomp.cpp -o $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o
 
@@ -4215,21 +4230,6 @@ $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamcomp/lzham_lzcomp.o: external/lzham
 $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o: external/lzham/lzhamcomp/lzham_lzbase.cpp
 	$(CXX) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/lzham/lzhamcomp/lzham_lzbase.cpp -o $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o
 
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o
-
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o
-
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o
-
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o
-
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o
-
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_encoder.o: external/xz/src/liblzma/common/stream_encoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/stream_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_encoder.o
 
@@ -4251,14 +4251,17 @@ $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/outqueue.o: external/xz/
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o: external/xz/src/liblzma/common/microlzma_encoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/microlzma_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o
 
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/string_conversion.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o
 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/lzip_decoder.o: external/xz/src/liblzma/common/lzip_decoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/lzip_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/lzip_decoder.o
 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/index_hash.o: external/xz/src/liblzma/common/index_hash.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/index_hash.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/index_hash.o
+
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o
 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/index_encoder.o: external/xz/src/liblzma/common/index_encoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/index_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/index_encoder.o
@@ -4278,23 +4281,17 @@ $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/hardware_cputhreads.o: e
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o: external/xz/src/liblzma/common/filter_flags_encoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/filter_flags_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o
 
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o
 
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/x86.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_encoder.o
 
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/sparc.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_decoder.o
 
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o
-
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o
-
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/simple_coder.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o
 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/powerpc.o: external/xz/src/liblzma/simple/powerpc.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/simple/powerpc.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple/powerpc.o
@@ -4323,8 +4320,8 @@ $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_norma
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o: external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o
 
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o
 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o: external/xz/src/liblzma/lzma/lzma_decoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/lzma/lzma_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o
@@ -4338,8 +4335,8 @@ $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/lzma2_decoder.o: external/
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o: external/xz/src/liblzma/lzma/fastpos_table.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/lzma/fastpos_table.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o
 
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lz/lz_encoder.o: external/xz/src/liblzma/lz/lz_encoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/lz/lz_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lz/lz_encoder.o
@@ -4365,17 +4362,20 @@ $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/vli_encoder.o: external/
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/vli_decoder.o: external/xz/src/liblzma/common/vli_decoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/vli_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/vli_decoder.o
 
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/string_conversion.o
 
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/alone_encoder.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o
 
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/alone_decoder.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o
 
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check/sha256.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o
+
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o
 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check/crc64_fast.o: external/xz/src/liblzma/check/crc64_fast.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/check/crc64_fast.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check/crc64_fast.o
@@ -4392,11 +4392,8 @@ $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_progname.o: external/xz/s
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_physmem.o: external/xz/src/common/tuklib_physmem.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/common/tuklib_physmem.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_physmem.o
 
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o
-
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/auto_decoder.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o
 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_mbstr_width.o: external/xz/src/common/tuklib_mbstr_width.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/common/tuklib_mbstr_width.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_mbstr_width.o
@@ -4412,18 +4409,6 @@ $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_exit.o: external/xz/src/c
 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_cpucores.o: external/xz/src/common/tuklib_cpucores.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/common/tuklib_cpucores.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/common/tuklib_cpucores.o
-
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o
-
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_encoder.o
-
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_decoder.o
-
-$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o: external/xz/src/liblzma/common/filter_buffer_encoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/filter_buffer_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o
@@ -4443,8 +4428,8 @@ $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_encoder_memusage.o:
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_encoder.o: external/xz/src/liblzma/common/easy_encoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/easy_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_encoder.o
 
-$(OBJDIR_LINUX64RELEASE)/external/bzip/blocksort.o: external/bzip/blocksort.c
-	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/bzip/blocksort.c -o $(OBJDIR_LINUX64RELEASE)/external/bzip/blocksort.o
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o
 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o: external/xz/src/liblzma/common/easy_buffer_encoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/easy_buffer_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o
@@ -4461,6 +4446,9 @@ $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_header_encoder.o: 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_header_decoder.o: external/xz/src/liblzma/common/block_header_decoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/block_header_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_header_decoder.o
 
+$(OBJDIR_LINUX64RELEASE)/external/bzip/blocksort.o: external/bzip/blocksort.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/bzip/blocksort.c -o $(OBJDIR_LINUX64RELEASE)/external/bzip/blocksort.o
+
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_encoder.o: external/xz/src/liblzma/common/block_encoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/block_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_encoder.o
 
@@ -4473,16 +4461,29 @@ $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_buffer_encoder.o: 
 $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o: external/xz/src/liblzma/common/block_buffer_decoder.c
 	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/block_buffer_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o
 
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/auto_decoder.o
+
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/alone_encoder.o
+
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common/alone_decoder.o
+
+$(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
+	$(CC) $(CFLAGS_LINUX64RELEASE) $(INC_LINUX64RELEASE) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check/sha256.o
+
 clean_linux64release: 
 	rm -f $(OBJ_LINUX64RELEASE) $(OUT_LINUX64RELEASE)
 	rm -rf bin/Release64
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/dictBuilder
-	rm -rf $(OBJDIR_LINUX64RELEASE)/src/cli
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/decompress
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/compress
 	rm -rf $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/common
+	rm -rf $(OBJDIR_LINUX64RELEASE)/src/cli
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/zstd/lib/common
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/zlib
+	rm -rf $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple
 	rm -rf $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/compress
 	rm -rf $(OBJDIR_LINUX64RELEASE)/src/lib/hash
 	rm -rf $(OBJDIR_LINUX64RELEASE)/src/lib/engine/svfile/rebuild
@@ -4493,36 +4494,36 @@ clean_linux64release:
 	rm -rf $(OBJDIR_LINUX64RELEASE)/src/lib/helper/rebuild
 	rm -rf $(OBJDIR_LINUX64RELEASE)/src/lib/helper/decompress
 	rm -rf $(OBJDIR_LINUX64RELEASE)/src/lib/helper/compress
-	rm -rf $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild
 	rm -rf $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/decompress
 	rm -rf $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/compress
+	rm -rf $(OBJDIR_LINUX64RELEASE)/src/lib/engine/patchstream/rebuild
+	rm -rf $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/lzma_sdk/C
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamlib
-	rm -rf $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/xz/src/common
-	rm -rf $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lzfse/src
+	rm -rf $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/fastlzlib
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/fastlzlib/fastlz
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/bzip
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/lzham/lzhamcomp
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/common
-	rm -rf $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma
-	rm -rf $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/simple
-	rm -rf $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/rangecoder
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lz
+	rm -rf $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/rangecoder
+	rm -rf $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/lzma
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/delta
 	rm -rf $(OBJDIR_LINUX64RELEASE)/external/xz/src/liblzma/check
 
 before_linux32release: 
 	test -d bin/Release32 || mkdir -p bin/Release32
 	test -d $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder
-	test -d $(OBJDIR_LINUX32RELEASE)/src/cli || mkdir -p $(OBJDIR_LINUX32RELEASE)/src/cli
 	test -d $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/decompress || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/decompress
 	test -d $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress
 	test -d $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common || mkdir -p $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common
+	test -d $(OBJDIR_LINUX32RELEASE)/src/cli || mkdir -p $(OBJDIR_LINUX32RELEASE)/src/cli
 	test -d $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common
 	test -d $(OBJDIR_LINUX32RELEASE)/external/zlib || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/zlib
+	test -d $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple
 	test -d $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/compress || mkdir -p $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/compress
 	test -d $(OBJDIR_LINUX32RELEASE)/src/lib/hash || mkdir -p $(OBJDIR_LINUX32RELEASE)/src/lib/hash
 	test -d $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/rebuild || mkdir -p $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/rebuild
@@ -4533,24 +4534,23 @@ before_linux32release:
 	test -d $(OBJDIR_LINUX32RELEASE)/src/lib/helper/rebuild || mkdir -p $(OBJDIR_LINUX32RELEASE)/src/lib/helper/rebuild
 	test -d $(OBJDIR_LINUX32RELEASE)/src/lib/helper/decompress || mkdir -p $(OBJDIR_LINUX32RELEASE)/src/lib/helper/decompress
 	test -d $(OBJDIR_LINUX32RELEASE)/src/lib/helper/compress || mkdir -p $(OBJDIR_LINUX32RELEASE)/src/lib/helper/compress
-	test -d $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild
 	test -d $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/decompress || mkdir -p $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/decompress
 	test -d $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/compress || mkdir -p $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/compress
+	test -d $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild
+	test -d $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C
 	test -d $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamlib || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamlib
-	test -d $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_LINUX32RELEASE)/external/xz/src/common || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/xz/src/common
-	test -d $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4
 	test -d $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src
+	test -d $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4
 	test -d $(OBJDIR_LINUX32RELEASE)/external/fastlzlib || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/fastlzlib
 	test -d $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/fastlz || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/fastlz
 	test -d $(OBJDIR_LINUX32RELEASE)/external/bzip || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/bzip
 	test -d $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamcomp || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamcomp
 	test -d $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common
-	test -d $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma
-	test -d $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple
-	test -d $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/rangecoder
 	test -d $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lz || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lz
+	test -d $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/rangecoder
+	test -d $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma
 	test -d $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/delta || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/delta
 	test -d $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check || mkdir -p $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check
 
@@ -4561,17 +4561,14 @@ linux32release: before_linux32release out_linux32release after_linux32release
 out_linux32release: before_linux32release $(OBJ_LINUX32RELEASE) $(DEP_LINUX32RELEASE)
 	$(LD) $(LIBDIR_LINUX32RELEASE) -o $(OUT_LINUX32RELEASE) $(OBJ_LINUX32RELEASE)  $(LDFLAGS_LINUX32RELEASE) $(LIB_LINUX32RELEASE)
 
-$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o
-
 $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/zdict.o: external/zstd/lib/dictBuilder/zdict.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/dictBuilder/zdict.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/zdict.o
 
 $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/fastcover.o: external/zstd/lib/dictBuilder/fastcover.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/dictBuilder/fastcover.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/fastcover.o
 
-$(OBJDIR_LINUX32RELEASE)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/cli/DfsCdLin.c -o $(OBJDIR_LINUX32RELEASE)/src/cli/DfsCdLin.o
+$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/divsufsort.o
 
 $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/cover.o: external/zstd/lib/dictBuilder/cover.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/dictBuilder/cover.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder/cover.o
@@ -4594,11 +4591,11 @@ $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/decompress/huf_decompress.o: external
 $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstdmt_compress.o: external/zstd/lib/compress/zstdmt_compress.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/compress/zstdmt_compress.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstdmt_compress.o
 
-$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o
+$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_preSplit.o
 
-$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsTool.o
+$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_opt.o
 
 $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/compress_store.o: src/lib/engine/patchstream/common/compress_store.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/common/compress_store.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/compress_store.o
@@ -4608,9 +4605,6 @@ $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/abstractDecompress.o:
 
 $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o: src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp
 	$(CXX) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o
-
-$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_preSplit.o
 
 $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o: src/lib/engine/patchstream/common/DfsIoMemMutex.cpp
 	$(CXX) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/common/DfsIoMemMutex.cpp -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o
@@ -4633,11 +4627,8 @@ $(OBJDIR_LINUX32RELEASE)/src/cli/RawCompress.o: src/cli/RawCompress.c
 $(OBJDIR_LINUX32RELEASE)/src/cli/DifstrmMainPosix.o: src/cli/DifstrmMainPosix.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/cli/DifstrmMainPosix.c -o $(OBJDIR_LINUX32RELEASE)/src/cli/DifstrmMainPosix.o
 
-$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/xxhash.o
-
-$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/common/threading.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/threading.o
+$(OBJDIR_LINUX32RELEASE)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/cli/DfsCdLin.c -o $(OBJDIR_LINUX32RELEASE)/src/cli/DfsCdLin.o
 
 $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/pool.o: external/zstd/lib/common/pool.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/common/pool.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/pool.o
@@ -4651,11 +4642,11 @@ $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/error_private.o: external/zstd
 $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/entropy_common.o: external/zstd/lib/common/entropy_common.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/common/entropy_common.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/entropy_common.o
 
-$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/zstd_common.o
-
 $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/debug.o: external/zstd/lib/common/debug.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/common/debug.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/debug.o
+
+$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/common/threading.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/threading.o
 
 $(OBJDIR_LINUX32RELEASE)/external/zlib/zutil.o: external/zlib/zutil.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zlib/zutil.c -o $(OBJDIR_LINUX32RELEASE)/external/zlib/zutil.o
@@ -4681,8 +4672,20 @@ $(OBJDIR_LINUX32RELEASE)/external/zlib/deflate.o: external/zlib/deflate.c
 $(OBJDIR_LINUX32RELEASE)/external/zlib/crc32.o: external/zlib/crc32.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zlib/crc32.c -o $(OBJDIR_LINUX32RELEASE)/external/zlib/crc32.o
 
-$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_opt.o
+$(OBJDIR_LINUX32RELEASE)/external/zlib/adler32.o: external/zlib/adler32.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zlib/adler32.c -o $(OBJDIR_LINUX32RELEASE)/external/zlib/adler32.o
+
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/x86.o
+
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/sparc.o
+
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o
+
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o
 
 $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_ldm.o: external/zstd/lib/compress/zstd_ldm.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/compress/zstd_ldm.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_ldm.o
@@ -4698,9 +4701,6 @@ $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_double_fast.o: external
 
 $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o: external/zstd/lib/compress/zstd_compress_superblock.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/compress/zstd_compress_superblock.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o
-
-$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
-	$(CXX) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o
 
 $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o: external/zstd/lib/compress/zstd_compress_sequences.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/compress/zstd_compress_sequences.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o
@@ -4719,6 +4719,12 @@ $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/hist.o: external/zstd/lib/co
 
 $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/fse_compress.o: external/zstd/lib/compress/fse_compress.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/compress/fse_compress.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress/fse_compress.o
+
+$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/zstd_common.o
+
+$(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common/xxhash.o
 
 $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o: src/lib/engine/svfile/compress/DfsWrSet.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/svfile/compress/DfsWrSet.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o
@@ -4759,6 +4765,9 @@ $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/FileRefCounter.o: src/lib/
 $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o: src/lib/engine/svfile/common/FileNameIndexer.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/svfile/common/FileNameIndexer.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o
 
+$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DirSet.o
+
 $(OBJDIR_LINUX32RELEASE)/src/misc/minizip/zip.o: src/misc/minizip/zip.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/misc/minizip/zip.c -o $(OBJDIR_LINUX32RELEASE)/src/misc/minizip/zip.o
 
@@ -4774,9 +4783,6 @@ $(OBJDIR_LINUX32RELEASE)/src/misc/lzma_sdk_crc_and_crc64_init.o: src/misc/lzma_s
 $(OBJDIR_LINUX32RELEASE)/src/lib/helper/rebuild/ReMixHelper.o: src/lib/helper/rebuild/ReMixHelper.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/helper/rebuild/ReMixHelper.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/helper/rebuild/ReMixHelper.o
 
-$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DirSet.o
-
 $(OBJDIR_LINUX32RELEASE)/src/lib/helper/decompress/ExtractHelper.o: src/lib/helper/decompress/ExtractHelper.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/helper/decompress/ExtractHelper.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/helper/decompress/ExtractHelper.o
 
@@ -4788,9 +4794,6 @@ $(OBJDIR_LINUX32RELEASE)/src/lib/hash/sha256_from_openssl.o: src/lib/hash/sha256
 
 $(OBJDIR_LINUX32RELEASE)/src/lib/hash/sha1dgst.o: src/lib/hash/sha1dgst.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/hash/sha1dgst.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/hash/sha1dgst.o
-
-$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o
 
 $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/decompress/apldifst.o: src/lib/engine/patchstream/decompress/apldifst.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/decompress/apldifst.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/decompress/apldifst.o
@@ -4828,8 +4831,17 @@ $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/difstool.o: src/lib/e
 $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolw.o: src/lib/engine/patchstream/common/dfsToolw.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/common/dfsToolw.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolw.o
 
-$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o
+$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
+	$(CXX) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o
+
+$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o
+
+$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common/dfsTool.o
+
+$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMFile.o
 
 $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsTagMg.o: src/lib/engine/svfile/common/DfsTagMg.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/svfile/common/DfsTagMg.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsTagMg.o
@@ -4843,14 +4855,14 @@ $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.o: src
 $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsSet.o: src/lib/engine/svfile/common/DfsSet.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/svfile/common/DfsSet.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsSet.o
 
-$(OBJDIR_LINUX32RELEASE)/external/zlib/adler32.o: external/zlib/adler32.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/zlib/adler32.c -o $(OBJDIR_LINUX32RELEASE)/external/zlib/adler32.o
+$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMtStr.o
 
 $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMTool.o: src/lib/engine/svfile/common/DfsMTool.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/svfile/common/DfsMTool.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMTool.o
 
-$(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsMFile.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_coder.o
 
 $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o: src/lib/engine/svfile/common/DfsIntfWr.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/svfile/common/DfsIntfWr.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o
@@ -4866,6 +4878,18 @@ $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWk.o: src/lib/
 
 $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o: src/lib/engine/patchstream/rebuild/RamDifWS.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/rebuild/RamDifWS.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o
+
+$(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o
+
+$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
+	$(CXX) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o
+
+$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Alloc.o
+
+$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/7zStream.o
 
 $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/7zFile.o: external/lzma_sdk/C/7zFile.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/7zFile.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/7zFile.o
@@ -4897,11 +4921,8 @@ $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamlib/lzham_lib.o: external/lzham/lzh
 $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamlib/lzham_decomplib.o: external/lzham/lzhamlib/lzham_decomplib.cpp
 	$(CXX) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzham/lzhamlib/lzham_decomplib.cpp -o $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamlib/lzham_decomplib.o
 
-$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
-	$(CXX) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_vector.o
-
-$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/7zStream.o
+$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Bcj2.o
 
 $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_timer.o: external/lzham/lzhamdecomp/lzham_timer.cpp
 	$(CXX) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzham/lzhamdecomp/lzham_timer.cpp -o $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_timer.o
@@ -4918,8 +4939,8 @@ $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_platform.o: external/l
 $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_mem.o: external/lzham/lzhamdecomp/lzham_mem.cpp
 	$(CXX) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzham/lzhamdecomp/lzham_mem.cpp -o $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_mem.o
 
-$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/LzmaDec.o
+$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Ppmd7.o
 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_cgroup.o: external/xz/src/common/tuklib_cgroup.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/common/tuklib_cgroup.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_cgroup.o
@@ -4948,14 +4969,11 @@ $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Ppmd7Enc.o: external/lzma_sdk/C/Ppm
 $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Ppmd7Dec.o: external/lzma_sdk/C/Ppmd7Dec.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/Ppmd7Dec.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Ppmd7Dec.o
 
-$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Ppmd7.o
-
 $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/LzmaEnc.o: external/lzma_sdk/C/LzmaEnc.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/LzmaEnc.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/LzmaEnc.o
 
-$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
-	$(CXX) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/LzmaDec.o
 
 $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Lzma86Dec.o: external/lzma_sdk/C/Lzma86Dec.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/Lzma86Dec.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Lzma86Dec.o
@@ -4987,15 +5005,6 @@ $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Bra86.o: external/lzma_sdk/C/Bra86.
 $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Bra.o: external/lzma_sdk/C/Bra.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/Bra.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Bra.o
 
-$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Bcj2.o
-
-$(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C/Alloc.o
-
-$(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4/xxhash.o
-
 $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o: external/fastlzlib/lzfse/src/lzvn_encode_base.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/fastlzlib/lzfse/src/lzvn_encode_base.c -o $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o
 
@@ -5016,6 +5025,9 @@ $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode_base.o: exter
 
 $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o: external/fastlzlib/lzfse/src/lzfse_decode.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/fastlzlib/lzfse/src/lzfse_decode.c -o $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o
+
+$(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4/xxhash.o
 
 $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4/lz4hc.o: external/fastlzlib/lz4/lz4hc.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/fastlzlib/lz4/lz4hc.c -o $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4/lz4hc.o
@@ -5050,6 +5062,9 @@ $(OBJDIR_LINUX32RELEASE)/external/bzip/compress.o: external/bzip/compress.c
 $(OBJDIR_LINUX32RELEASE)/external/bzip/bzlib.o: external/bzip/bzlib.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/bzip/bzlib.c -o $(OBJDIR_LINUX32RELEASE)/external/bzip/bzlib.o
 
+$(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
+	$(CXX) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+
 $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o: external/lzham/lzhamdecomp/lzham_lzdecomp.cpp
 	$(CXX) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecomp.cpp -o $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o
 
@@ -5080,21 +5095,6 @@ $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamcomp/lzham_lzcomp.o: external/lzham
 $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o: external/lzham/lzhamcomp/lzham_lzbase.cpp
 	$(CXX) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/lzham/lzhamcomp/lzham_lzbase.cpp -o $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o
 
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o
-
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o
-
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o
-
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o
-
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o
-
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_encoder.o: external/xz/src/liblzma/common/stream_encoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/stream_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_encoder.o
 
@@ -5116,14 +5116,17 @@ $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/outqueue.o: external/xz/
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o: external/xz/src/liblzma/common/microlzma_encoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/microlzma_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o
 
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/string_conversion.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o
 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/lzip_decoder.o: external/xz/src/liblzma/common/lzip_decoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/lzip_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/lzip_decoder.o
 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/index_hash.o: external/xz/src/liblzma/common/index_hash.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/index_hash.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/index_hash.o
+
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o
 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/index_encoder.o: external/xz/src/liblzma/common/index_encoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/index_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/index_encoder.o
@@ -5143,23 +5146,17 @@ $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/hardware_cputhreads.o: e
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o: external/xz/src/liblzma/common/filter_flags_encoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/filter_flags_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o
 
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o
 
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/x86.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_encoder.o
 
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/sparc.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_decoder.o
 
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_encoder.o
-
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_decoder.o
-
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/simple_coder.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o
 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/powerpc.o: external/xz/src/liblzma/simple/powerpc.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/simple/powerpc.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple/powerpc.o
@@ -5188,8 +5185,8 @@ $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_norma
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o: external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o
 
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o
 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o: external/xz/src/liblzma/lzma/lzma_decoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/lzma/lzma_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o
@@ -5203,8 +5200,8 @@ $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/lzma2_decoder.o: external/
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o: external/xz/src/liblzma/lzma/fastpos_table.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/lzma/fastpos_table.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o
 
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lz/lz_encoder.o: external/xz/src/liblzma/lz/lz_encoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/lz/lz_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lz/lz_encoder.o
@@ -5230,17 +5227,20 @@ $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/vli_encoder.o: external/
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/vli_decoder.o: external/xz/src/liblzma/common/vli_decoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/vli_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/vli_decoder.o
 
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/string_conversion.o
 
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/alone_encoder.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o
 
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/alone_decoder.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o
 
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check/sha256.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/stream_flags_common.o
+
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o
 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check/crc64_fast.o: external/xz/src/liblzma/check/crc64_fast.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/check/crc64_fast.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check/crc64_fast.o
@@ -5257,11 +5257,8 @@ $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_progname.o: external/xz/s
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_physmem.o: external/xz/src/common/tuklib_physmem.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/common/tuklib_physmem.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_physmem.o
 
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_open_stdxxx.o
-
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/auto_decoder.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o
 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_mbstr_width.o: external/xz/src/common/tuklib_mbstr_width.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/common/tuklib_mbstr_width.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_mbstr_width.o
@@ -5277,18 +5274,6 @@ $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_exit.o: external/xz/src/c
 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_cpucores.o: external/xz/src/common/tuklib_cpucores.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/common/tuklib_cpucores.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/common/tuklib_cpucores.o
-
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o
-
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_encoder.o
-
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_decoder.o
-
-$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o: external/xz/src/liblzma/common/filter_buffer_encoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/filter_buffer_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o
@@ -5308,8 +5293,8 @@ $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_encoder_memusage.o:
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_encoder.o: external/xz/src/liblzma/common/easy_encoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/easy_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_encoder.o
 
-$(OBJDIR_LINUX32RELEASE)/external/bzip/blocksort.o: external/bzip/blocksort.c
-	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/bzip/blocksort.c -o $(OBJDIR_LINUX32RELEASE)/external/bzip/blocksort.o
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o
 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o: external/xz/src/liblzma/common/easy_buffer_encoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/easy_buffer_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o
@@ -5326,6 +5311,9 @@ $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_header_encoder.o: 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_header_decoder.o: external/xz/src/liblzma/common/block_header_decoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/block_header_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_header_decoder.o
 
+$(OBJDIR_LINUX32RELEASE)/external/bzip/blocksort.o: external/bzip/blocksort.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/bzip/blocksort.c -o $(OBJDIR_LINUX32RELEASE)/external/bzip/blocksort.o
+
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_encoder.o: external/xz/src/liblzma/common/block_encoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/block_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_encoder.o
 
@@ -5338,16 +5326,29 @@ $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_buffer_encoder.o: 
 $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o: external/xz/src/liblzma/common/block_buffer_decoder.c
 	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/block_buffer_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o
 
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/auto_decoder.o
+
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/alone_encoder.o
+
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common/alone_decoder.o
+
+$(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
+	$(CC) $(CFLAGS_LINUX32RELEASE) $(INC_LINUX32RELEASE) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check/sha256.o
+
 clean_linux32release: 
 	rm -f $(OBJ_LINUX32RELEASE) $(OUT_LINUX32RELEASE)
 	rm -rf bin/Release32
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/dictBuilder
-	rm -rf $(OBJDIR_LINUX32RELEASE)/src/cli
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/decompress
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/compress
 	rm -rf $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/common
+	rm -rf $(OBJDIR_LINUX32RELEASE)/src/cli
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/zstd/lib/common
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/zlib
+	rm -rf $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple
 	rm -rf $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/compress
 	rm -rf $(OBJDIR_LINUX32RELEASE)/src/lib/hash
 	rm -rf $(OBJDIR_LINUX32RELEASE)/src/lib/engine/svfile/rebuild
@@ -5358,36 +5359,36 @@ clean_linux32release:
 	rm -rf $(OBJDIR_LINUX32RELEASE)/src/lib/helper/rebuild
 	rm -rf $(OBJDIR_LINUX32RELEASE)/src/lib/helper/decompress
 	rm -rf $(OBJDIR_LINUX32RELEASE)/src/lib/helper/compress
-	rm -rf $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild
 	rm -rf $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/decompress
 	rm -rf $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/compress
+	rm -rf $(OBJDIR_LINUX32RELEASE)/src/lib/engine/patchstream/rebuild
+	rm -rf $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/lzma_sdk/C
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamlib
-	rm -rf $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/xz/src/common
-	rm -rf $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lzfse/src
+	rm -rf $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/fastlzlib
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/fastlzlib/fastlz
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/bzip
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/lzham/lzhamcomp
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/common
-	rm -rf $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma
-	rm -rf $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/simple
-	rm -rf $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/rangecoder
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lz
+	rm -rf $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/rangecoder
+	rm -rf $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/lzma
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/delta
 	rm -rf $(OBJDIR_LINUX32RELEASE)/external/xz/src/liblzma/check
 
 before_linux64staticrelease: 
 	test -d bin/ReleaseStatic64 || mkdir -p bin/ReleaseStatic64
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder
-	test -d $(OBJDIR_LINUX64STATICRELEASE)/src/cli || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/src/cli
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/decompress || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/decompress
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common
+	test -d $(OBJDIR_LINUX64STATICRELEASE)/src/cli || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/src/cli
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/zlib || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/zlib
+	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/compress || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/compress
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/src/lib/hash || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/src/lib/hash
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/rebuild || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/rebuild
@@ -5398,24 +5399,23 @@ before_linux64staticrelease:
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/rebuild || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/rebuild
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/decompress || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/decompress
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/compress || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/compress
-	test -d $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/decompress || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/decompress
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/compress || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/compress
+	test -d $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild
+	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamlib || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamlib
-	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common
-	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src
+	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/fastlz || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/fastlz
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/bzip || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/bzip
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamcomp || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamcomp
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common
-	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma
-	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple
-	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/rangecoder
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lz || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lz
+	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/rangecoder
+	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/delta || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/delta
 	test -d $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check || mkdir -p $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check
 
@@ -5426,17 +5426,14 @@ linux64staticrelease: before_linux64staticrelease out_linux64staticrelease after
 out_linux64staticrelease: before_linux64staticrelease $(OBJ_LINUX64STATICRELEASE) $(DEP_LINUX64STATICRELEASE)
 	$(LD) $(LIBDIR_LINUX64STATICRELEASE) -o $(OUT_LINUX64STATICRELEASE) $(OBJ_LINUX64STATICRELEASE)  $(LDFLAGS_LINUX64STATICRELEASE) $(LIB_LINUX64STATICRELEASE)
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/divsufsort.o
-
 $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/zdict.o: external/zstd/lib/dictBuilder/zdict.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/dictBuilder/zdict.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/zdict.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/fastcover.o: external/zstd/lib/dictBuilder/fastcover.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/dictBuilder/fastcover.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/fastcover.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/cli/DfsCdLin.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/cli/DfsCdLin.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/divsufsort.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/cover.o: external/zstd/lib/dictBuilder/cover.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/dictBuilder/cover.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder/cover.o
@@ -5459,11 +5456,11 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/decompress/huf_decompress.o: ex
 $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstdmt_compress.o: external/zstd/lib/compress/zstdmt_compress.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/compress/zstdmt_compress.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstdmt_compress.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_preSplit.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsTool.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_opt.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/compress_store.o: src/lib/engine/patchstream/common/compress_store.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/common/compress_store.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/compress_store.o
@@ -5473,9 +5470,6 @@ $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/abstractDecompr
 
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o: src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp
 	$(CXX) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_preSplit.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o: src/lib/engine/patchstream/common/DfsIoMemMutex.cpp
 	$(CXX) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/common/DfsIoMemMutex.cpp -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o
@@ -5498,11 +5492,8 @@ $(OBJDIR_LINUX64STATICRELEASE)/src/cli/RawCompress.o: src/cli/RawCompress.c
 $(OBJDIR_LINUX64STATICRELEASE)/src/cli/DifstrmMainPosix.o: src/cli/DifstrmMainPosix.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/cli/DifstrmMainPosix.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/cli/DifstrmMainPosix.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/xxhash.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/common/threading.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/threading.o
+$(OBJDIR_LINUX64STATICRELEASE)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/cli/DfsCdLin.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/cli/DfsCdLin.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/pool.o: external/zstd/lib/common/pool.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/common/pool.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/pool.o
@@ -5516,11 +5507,11 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/error_private.o: externa
 $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/entropy_common.o: external/zstd/lib/common/entropy_common.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/common/entropy_common.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/entropy_common.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/zstd_common.o
-
 $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/debug.o: external/zstd/lib/common/debug.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/common/debug.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/debug.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/common/threading.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/threading.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/zlib/zutil.o: external/zlib/zutil.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zlib/zutil.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zlib/zutil.o
@@ -5546,8 +5537,20 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/zlib/deflate.o: external/zlib/deflate.c
 $(OBJDIR_LINUX64STATICRELEASE)/external/zlib/crc32.o: external/zlib/crc32.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zlib/crc32.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zlib/crc32.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_opt.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/zlib/adler32.o: external/zlib/adler32.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zlib/adler32.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zlib/adler32.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/x86.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/sparc.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_encoder.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_decoder.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_ldm.o: external/zstd/lib/compress/zstd_ldm.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/compress/zstd_ldm.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_ldm.o
@@ -5563,9 +5566,6 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_double_fast.o: ex
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o: external/zstd/lib/compress/zstd_compress_superblock.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/compress/zstd_compress_superblock.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
-	$(CXX) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o: external/zstd/lib/compress/zstd_compress_sequences.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/compress/zstd_compress_sequences.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o
@@ -5584,6 +5584,12 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/hist.o: external/zstd/
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/fse_compress.o: external/zstd/lib/compress/fse_compress.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/compress/fse_compress.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress/fse_compress.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/zstd_common.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common/xxhash.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o: src/lib/engine/svfile/compress/DfsWrSet.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/svfile/compress/DfsWrSet.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o
@@ -5624,6 +5630,9 @@ $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/FileRefCounter.o: sr
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o: src/lib/engine/svfile/common/FileNameIndexer.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/svfile/common/FileNameIndexer.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o
 
+$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DirSet.o
+
 $(OBJDIR_LINUX64STATICRELEASE)/src/misc/minizip/zip.o: src/misc/minizip/zip.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/misc/minizip/zip.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/misc/minizip/zip.o
 
@@ -5639,9 +5648,6 @@ $(OBJDIR_LINUX64STATICRELEASE)/src/misc/lzma_sdk_crc_and_crc64_init.o: src/misc/
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/rebuild/ReMixHelper.o: src/lib/helper/rebuild/ReMixHelper.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/helper/rebuild/ReMixHelper.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/rebuild/ReMixHelper.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DirSet.o
-
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/decompress/ExtractHelper.o: src/lib/helper/decompress/ExtractHelper.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/helper/decompress/ExtractHelper.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/decompress/ExtractHelper.o
 
@@ -5653,9 +5659,6 @@ $(OBJDIR_LINUX64STATICRELEASE)/src/lib/hash/sha256_from_openssl.o: src/lib/hash/
 
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/hash/sha1dgst.o: src/lib/hash/sha1dgst.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/hash/sha1dgst.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/hash/sha1dgst.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/decompress/apldifst.o: src/lib/engine/patchstream/decompress/apldifst.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/decompress/apldifst.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/decompress/apldifst.o
@@ -5693,8 +5696,17 @@ $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/difstool.o: src
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolw.o: src/lib/engine/patchstream/common/dfsToolw.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/common/dfsToolw.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolw.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMtStr.o
+$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
+	$(CXX) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common/dfsTool.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMFile.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsTagMg.o: src/lib/engine/svfile/common/DfsTagMg.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/svfile/common/DfsTagMg.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsTagMg.o
@@ -5708,14 +5720,14 @@ $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsSet.o: src/lib/engine/svfile/common/DfsSet.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/svfile/common/DfsSet.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsSet.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/zlib/adler32.o: external/zlib/adler32.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/zlib/adler32.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/zlib/adler32.o
+$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMtStr.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMTool.o: src/lib/engine/svfile/common/DfsMTool.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/svfile/common/DfsMTool.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMTool.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsMFile.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_coder.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o: src/lib/engine/svfile/common/DfsIntfWr.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/svfile/common/DfsIntfWr.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o
@@ -5731,6 +5743,18 @@ $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifWk.o: sr
 
 $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o: src/lib/engine/patchstream/rebuild/RamDifWS.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/rebuild/RamDifWS.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
+	$(CXX) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_vector.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Alloc.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/7zStream.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/7zFile.o: external/lzma_sdk/C/7zFile.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/7zFile.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/7zFile.o
@@ -5762,11 +5786,8 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamlib/lzham_lib.o: external/lzh
 $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamlib/lzham_decomplib.o: external/lzham/lzhamlib/lzham_decomplib.cpp
 	$(CXX) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzham/lzhamlib/lzham_decomplib.cpp -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamlib/lzham_decomplib.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
-	$(CXX) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_vector.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/7zStream.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Bcj2.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_timer.o: external/lzham/lzhamdecomp/lzham_timer.cpp
 	$(CXX) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_timer.cpp -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_timer.o
@@ -5783,8 +5804,8 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_platform.o: exte
 $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_mem.o: external/lzham/lzhamdecomp/lzham_mem.cpp
 	$(CXX) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_mem.cpp -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_mem.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/LzmaDec.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Ppmd7.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_cgroup.o: external/xz/src/common/tuklib_cgroup.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/common/tuklib_cgroup.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_cgroup.o
@@ -5813,14 +5834,11 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Ppmd7Enc.o: external/lzma_sdk
 $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Ppmd7Dec.o: external/lzma_sdk/C/Ppmd7Dec.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/Ppmd7Dec.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Ppmd7Dec.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Ppmd7.o
-
 $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/LzmaEnc.o: external/lzma_sdk/C/LzmaEnc.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/LzmaEnc.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/LzmaEnc.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
-	$(CXX) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/LzmaDec.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Lzma86Dec.o: external/lzma_sdk/C/Lzma86Dec.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/Lzma86Dec.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Lzma86Dec.o
@@ -5852,15 +5870,6 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Bra86.o: external/lzma_sdk/C/
 $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Bra.o: external/lzma_sdk/C/Bra.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/Bra.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Bra.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Bcj2.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C/Alloc.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4/xxhash.o
-
 $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o: external/fastlzlib/lzfse/src/lzvn_encode_base.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/fastlzlib/lzfse/src/lzvn_encode_base.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o
 
@@ -5881,6 +5890,9 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_decode_base.o:
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o: external/fastlzlib/lzfse/src/lzfse_decode.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/fastlzlib/lzfse/src/lzfse_decode.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4/xxhash.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4/lz4hc.o: external/fastlzlib/lz4/lz4hc.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/fastlzlib/lz4/lz4hc.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4/lz4hc.o
@@ -5915,6 +5927,9 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/bzip/compress.o: external/bzip/compress.
 $(OBJDIR_LINUX64STATICRELEASE)/external/bzip/bzlib.o: external/bzip/bzlib.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/bzip/bzlib.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/bzip/bzlib.o
 
+$(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
+	$(CXX) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+
 $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o: external/lzham/lzhamdecomp/lzham_lzdecomp.cpp
 	$(CXX) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecomp.cpp -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o
 
@@ -5945,21 +5960,6 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamcomp/lzham_lzcomp.o: external
 $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o: external/lzham/lzhamcomp/lzham_lzbase.cpp
 	$(CXX) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/lzham/lzhamcomp/lzham_lzbase.cpp -o $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_common.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o
-
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder.o: external/xz/src/liblzma/common/stream_encoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/stream_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder.o
 
@@ -5981,14 +5981,17 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/outqueue.o: extern
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o: external/xz/src/liblzma/common/microlzma_encoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/microlzma_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/string_conversion.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/lzip_decoder.o: external/xz/src/liblzma/common/lzip_decoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/lzip_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/lzip_decoder.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/index_hash.o: external/xz/src/liblzma/common/index_hash.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/index_hash.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/index_hash.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/index_encoder.o: external/xz/src/liblzma/common/index_encoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/index_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/index_encoder.o
@@ -6008,23 +6011,17 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/hardware_cputhread
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o: external/xz/src/liblzma/common/filter_flags_encoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/filter_flags_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/x86.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_encoder.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/sparc.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_decoder.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_encoder.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_decoder.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/simple_coder.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/powerpc.o: external/xz/src/liblzma/simple/powerpc.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/simple/powerpc.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple/powerpc.o
@@ -6053,8 +6050,8 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o: external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o: external/xz/src/liblzma/lzma/lzma_decoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/lzma/lzma_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o
@@ -6068,8 +6065,8 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/lzma2_decoder.o: ext
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o: external/xz/src/liblzma/lzma/fastpos_table.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/lzma/fastpos_table.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder.o: external/xz/src/liblzma/lz/lz_encoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/lz/lz_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder.o
@@ -6095,17 +6092,20 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/vli_encoder.o: ext
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/vli_decoder.o: external/xz/src/liblzma/common/vli_decoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/vli_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/vli_decoder.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/string_conversion.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/alone_encoder.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/alone_decoder.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check/sha256.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_common.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_open_stdxxx.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check/crc64_fast.o: external/xz/src/liblzma/check/crc64_fast.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/check/crc64_fast.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check/crc64_fast.o
@@ -6122,11 +6122,8 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_progname.o: externa
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_physmem.o: external/xz/src/common/tuklib_physmem.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/common/tuklib_physmem.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_physmem.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_open_stdxxx.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/auto_decoder.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_mbstr_width.o: external/xz/src/common/tuklib_mbstr_width.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/common/tuklib_mbstr_width.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_mbstr_width.o
@@ -6142,18 +6139,6 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_exit.o: external/xz
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_cpucores.o: external/xz/src/common/tuklib_cpucores.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/common/tuklib_cpucores.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common/tuklib_cpucores.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_encoder.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_decoder.o
-
-$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o: external/xz/src/liblzma/common/filter_buffer_encoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/filter_buffer_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o
@@ -6173,8 +6158,8 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_encoder_memus
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_encoder.o: external/xz/src/liblzma/common/easy_encoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/easy_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_encoder.o
 
-$(OBJDIR_LINUX64STATICRELEASE)/external/bzip/blocksort.o: external/bzip/blocksort.c
-	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/bzip/blocksort.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/bzip/blocksort.o
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o
 
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o: external/xz/src/liblzma/common/easy_buffer_encoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/easy_buffer_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o
@@ -6191,6 +6176,9 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_header_encod
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_header_decoder.o: external/xz/src/liblzma/common/block_header_decoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/block_header_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_header_decoder.o
 
+$(OBJDIR_LINUX64STATICRELEASE)/external/bzip/blocksort.o: external/bzip/blocksort.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/bzip/blocksort.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/bzip/blocksort.o
+
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_encoder.o: external/xz/src/liblzma/common/block_encoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/block_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_encoder.o
 
@@ -6203,16 +6191,29 @@ $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_buffer_encod
 $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o: external/xz/src/liblzma/common/block_buffer_decoder.c
 	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/block_buffer_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o
 
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/auto_decoder.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/alone_encoder.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common/alone_decoder.o
+
+$(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
+	$(CC) $(CFLAGS_LINUX64STATICRELEASE) $(INC_LINUX64STATICRELEASE) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check/sha256.o
+
 clean_linux64staticrelease: 
 	rm -f $(OBJ_LINUX64STATICRELEASE) $(OUT_LINUX64STATICRELEASE)
 	rm -rf bin/ReleaseStatic64
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/dictBuilder
-	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/src/cli
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/decompress
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/compress
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/common
+	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/src/cli
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/zstd/lib/common
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/zlib
+	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/compress
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/src/lib/hash
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/svfile/rebuild
@@ -6223,36 +6224,36 @@ clean_linux64staticrelease:
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/rebuild
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/decompress
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/src/lib/helper/compress
-	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/decompress
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/compress
+	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/src/lib/engine/patchstream/rebuild
+	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/lzma_sdk/C
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamlib
-	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/common
-	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lzfse/src
+	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/fastlzlib/fastlz
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/bzip
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/lzham/lzhamcomp
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/common
-	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma
-	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/simple
-	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/rangecoder
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lz
+	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/rangecoder
+	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/lzma
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/delta
 	rm -rf $(OBJDIR_LINUX64STATICRELEASE)/external/xz/src/liblzma/check
 
 before_linux32staticrelease: 
 	test -d bin/ReleaseStatic32 || mkdir -p bin/ReleaseStatic32
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder
-	test -d $(OBJDIR_LINUX32STATICRELEASE)/src/cli || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/src/cli
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/decompress || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/decompress
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common
+	test -d $(OBJDIR_LINUX32STATICRELEASE)/src/cli || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/src/cli
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/zlib || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/zlib
+	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/compress || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/compress
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/src/lib/hash || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/src/lib/hash
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/rebuild || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/rebuild
@@ -6263,24 +6264,23 @@ before_linux32staticrelease:
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/rebuild || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/rebuild
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/decompress || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/decompress
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/compress || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/compress
-	test -d $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/decompress || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/decompress
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/compress || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/compress
+	test -d $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild
+	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamlib || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamlib
-	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common
-	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src
+	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/fastlz || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/fastlz
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/bzip || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/bzip
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamcomp || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamcomp
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common
-	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma
-	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple
-	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/rangecoder
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lz || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lz
+	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/rangecoder
+	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/delta || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/delta
 	test -d $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check || mkdir -p $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check
 
@@ -6291,17 +6291,14 @@ linux32staticrelease: before_linux32staticrelease out_linux32staticrelease after
 out_linux32staticrelease: before_linux32staticrelease $(OBJ_LINUX32STATICRELEASE) $(DEP_LINUX32STATICRELEASE)
 	$(LD) $(LIBDIR_LINUX32STATICRELEASE) -o $(OUT_LINUX32STATICRELEASE) $(OBJ_LINUX32STATICRELEASE)  $(LDFLAGS_LINUX32STATICRELEASE) $(LIB_LINUX32STATICRELEASE)
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/divsufsort.o
-
 $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/zdict.o: external/zstd/lib/dictBuilder/zdict.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/dictBuilder/zdict.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/zdict.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/fastcover.o: external/zstd/lib/dictBuilder/fastcover.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/dictBuilder/fastcover.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/fastcover.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/cli/DfsCdLin.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/cli/DfsCdLin.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/divsufsort.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/cover.o: external/zstd/lib/dictBuilder/cover.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/dictBuilder/cover.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder/cover.o
@@ -6324,11 +6321,11 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/decompress/huf_decompress.o: ex
 $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstdmt_compress.o: external/zstd/lib/compress/zstdmt_compress.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/compress/zstdmt_compress.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstdmt_compress.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_preSplit.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsTool.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_opt.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/compress_store.o: src/lib/engine/patchstream/common/compress_store.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/common/compress_store.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/compress_store.o
@@ -6338,9 +6335,6 @@ $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/abstractDecompr
 
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o: src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp
 	$(CXX) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_preSplit.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o: src/lib/engine/patchstream/common/DfsIoMemMutex.cpp
 	$(CXX) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/common/DfsIoMemMutex.cpp -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/DfsIoMemMutex.o
@@ -6363,11 +6357,8 @@ $(OBJDIR_LINUX32STATICRELEASE)/src/cli/RawCompress.o: src/cli/RawCompress.c
 $(OBJDIR_LINUX32STATICRELEASE)/src/cli/DifstrmMainPosix.o: src/cli/DifstrmMainPosix.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/cli/DifstrmMainPosix.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/cli/DifstrmMainPosix.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/xxhash.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/common/threading.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/threading.o
+$(OBJDIR_LINUX32STATICRELEASE)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/cli/DfsCdLin.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/cli/DfsCdLin.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/pool.o: external/zstd/lib/common/pool.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/common/pool.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/pool.o
@@ -6381,11 +6372,11 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/error_private.o: externa
 $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/entropy_common.o: external/zstd/lib/common/entropy_common.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/common/entropy_common.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/entropy_common.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/zstd_common.o
-
 $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/debug.o: external/zstd/lib/common/debug.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/common/debug.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/debug.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/common/threading.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/threading.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/zlib/zutil.o: external/zlib/zutil.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zlib/zutil.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zlib/zutil.o
@@ -6411,8 +6402,20 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/zlib/deflate.o: external/zlib/deflate.c
 $(OBJDIR_LINUX32STATICRELEASE)/external/zlib/crc32.o: external/zlib/crc32.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zlib/crc32.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zlib/crc32.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_opt.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/zlib/adler32.o: external/zlib/adler32.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zlib/adler32.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zlib/adler32.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/x86.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/sparc.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_encoder.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_decoder.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_ldm.o: external/zstd/lib/compress/zstd_ldm.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/compress/zstd_ldm.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_ldm.o
@@ -6428,9 +6431,6 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_double_fast.o: ex
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o: external/zstd/lib/compress/zstd_compress_superblock.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/compress/zstd_compress_superblock.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_compress_superblock.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
-	$(CXX) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o: external/zstd/lib/compress/zstd_compress_sequences.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/compress/zstd_compress_sequences.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/zstd_compress_sequences.o
@@ -6449,6 +6449,12 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/hist.o: external/zstd/
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/fse_compress.o: external/zstd/lib/compress/fse_compress.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/compress/fse_compress.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress/fse_compress.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/zstd_common.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common/xxhash.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o: src/lib/engine/svfile/compress/DfsWrSet.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/svfile/compress/DfsWrSet.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/compress/DfsWrSet.o
@@ -6489,6 +6495,9 @@ $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/FileRefCounter.o: sr
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o: src/lib/engine/svfile/common/FileNameIndexer.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/svfile/common/FileNameIndexer.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/FileNameIndexer.o
 
+$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DirSet.o
+
 $(OBJDIR_LINUX32STATICRELEASE)/src/misc/minizip/zip.o: src/misc/minizip/zip.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/misc/minizip/zip.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/misc/minizip/zip.o
 
@@ -6504,9 +6513,6 @@ $(OBJDIR_LINUX32STATICRELEASE)/src/misc/lzma_sdk_crc_and_crc64_init.o: src/misc/
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/rebuild/ReMixHelper.o: src/lib/helper/rebuild/ReMixHelper.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/helper/rebuild/ReMixHelper.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/rebuild/ReMixHelper.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DirSet.o
-
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/decompress/ExtractHelper.o: src/lib/helper/decompress/ExtractHelper.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/helper/decompress/ExtractHelper.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/decompress/ExtractHelper.o
 
@@ -6518,9 +6524,6 @@ $(OBJDIR_LINUX32STATICRELEASE)/src/lib/hash/sha256_from_openssl.o: src/lib/hash/
 
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/hash/sha1dgst.o: src/lib/hash/sha1dgst.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/hash/sha1dgst.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/hash/sha1dgst.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/decompress/apldifst.o: src/lib/engine/patchstream/decompress/apldifst.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/decompress/apldifst.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/decompress/apldifst.o
@@ -6558,8 +6561,17 @@ $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/difstool.o: src
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolw.o: src/lib/engine/patchstream/common/dfsToolw.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/common/dfsToolw.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolw.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMtStr.o
+$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
+	$(CXX) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolWinRT.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsToolPosix.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common/dfsTool.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMFile.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsTagMg.o: src/lib/engine/svfile/common/DfsTagMg.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/svfile/common/DfsTagMg.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsTagMg.o
@@ -6573,14 +6585,14 @@ $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsSet.o: src/lib/engine/svfile/common/DfsSet.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/svfile/common/DfsSet.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsSet.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/zlib/adler32.o: external/zlib/adler32.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/zlib/adler32.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/zlib/adler32.o
+$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMtStr.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMTool.o: src/lib/engine/svfile/common/DfsMTool.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/svfile/common/DfsMTool.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMTool.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsMFile.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_coder.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o: src/lib/engine/svfile/common/DfsIntfWr.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/svfile/common/DfsIntfWr.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/common/DfsIntfWr.o
@@ -6596,6 +6608,18 @@ $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifWk.o: sr
 
 $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o: src/lib/engine/patchstream/rebuild/RamDifWS.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/rebuild/RamDifWS.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifWS.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild/RamDifTl.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
+	$(CXX) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_vector.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Alloc.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/7zStream.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/7zFile.o: external/lzma_sdk/C/7zFile.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/7zFile.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/7zFile.o
@@ -6627,11 +6651,8 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamlib/lzham_lib.o: external/lzh
 $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamlib/lzham_decomplib.o: external/lzham/lzhamlib/lzham_decomplib.cpp
 	$(CXX) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzham/lzhamlib/lzham_decomplib.cpp -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamlib/lzham_decomplib.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
-	$(CXX) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_vector.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/7zStream.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Bcj2.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_timer.o: external/lzham/lzhamdecomp/lzham_timer.cpp
 	$(CXX) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_timer.cpp -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_timer.o
@@ -6648,8 +6669,8 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_platform.o: exte
 $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_mem.o: external/lzham/lzhamdecomp/lzham_mem.cpp
 	$(CXX) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_mem.cpp -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_mem.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/LzmaDec.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Ppmd7.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_cgroup.o: external/xz/src/common/tuklib_cgroup.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/common/tuklib_cgroup.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_cgroup.o
@@ -6678,14 +6699,11 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Ppmd7Enc.o: external/lzma_sdk
 $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Ppmd7Dec.o: external/lzma_sdk/C/Ppmd7Dec.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/Ppmd7Dec.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Ppmd7Dec.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Ppmd7.o
-
 $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/LzmaEnc.o: external/lzma_sdk/C/LzmaEnc.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/LzmaEnc.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/LzmaEnc.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
-	$(CXX) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/LzmaDec.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Lzma86Dec.o: external/lzma_sdk/C/Lzma86Dec.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/Lzma86Dec.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Lzma86Dec.o
@@ -6717,15 +6735,6 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Bra86.o: external/lzma_sdk/C/
 $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Bra.o: external/lzma_sdk/C/Bra.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/Bra.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Bra.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Bcj2.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C/Alloc.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4/xxhash.o
-
 $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o: external/fastlzlib/lzfse/src/lzvn_encode_base.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/fastlzlib/lzfse/src/lzvn_encode_base.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src/lzvn_encode_base.o
 
@@ -6746,6 +6755,9 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_decode_base.o:
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o: external/fastlzlib/lzfse/src/lzfse_decode.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/fastlzlib/lzfse/src/lzfse_decode.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src/lzfse_decode.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4/xxhash.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4/lz4hc.o: external/fastlzlib/lz4/lz4hc.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/fastlzlib/lz4/lz4hc.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4/lz4hc.o
@@ -6780,6 +6792,9 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/bzip/compress.o: external/bzip/compress.
 $(OBJDIR_LINUX32STATICRELEASE)/external/bzip/bzlib.o: external/bzip/bzlib.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/bzip/bzlib.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/bzip/bzlib.o
 
+$(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
+	$(CXX) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+
 $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o: external/lzham/lzhamdecomp/lzham_lzdecomp.cpp
 	$(CXX) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzham/lzhamdecomp/lzham_lzdecomp.cpp -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp/lzham_lzdecomp.o
 
@@ -6810,21 +6825,6 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamcomp/lzham_lzcomp.o: external
 $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o: external/lzham/lzhamcomp/lzham_lzbase.cpp
 	$(CXX) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/lzham/lzhamcomp/lzham_lzbase.cpp -o $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamcomp/lzham_lzbase.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_common.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o
-
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder.o: external/xz/src/liblzma/common/stream_encoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/stream_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder.o
 
@@ -6846,14 +6846,17 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/outqueue.o: extern
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o: external/xz/src/liblzma/common/microlzma_encoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/microlzma_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/microlzma_encoder.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/string_conversion.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/microlzma_decoder.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/lzip_decoder.o: external/xz/src/liblzma/common/lzip_decoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/lzip_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/lzip_decoder.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/index_hash.o: external/xz/src/liblzma/common/index_hash.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/index_hash.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/index_hash.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_encoder_mt.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/index_encoder.o: external/xz/src/liblzma/common/index_encoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/index_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/index_encoder.o
@@ -6873,23 +6876,17 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/hardware_cputhread
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o: external/xz/src/liblzma/common/filter_flags_encoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/filter_flags_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_encoder.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/x86.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_encoder.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/sparc.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_decoder.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_encoder.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_decoder.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/simple_coder.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/powerpc.o: external/xz/src/liblzma/simple/powerpc.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/simple/powerpc.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple/powerpc.o
@@ -6918,8 +6915,8 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o: external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_flags_decoder.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_encoder.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o: external/xz/src/liblzma/lzma/lzma_decoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/lzma/lzma_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma_decoder.o
@@ -6933,8 +6930,8 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/lzma2_decoder.o: ext
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o: external/xz/src/liblzma/lzma/fastpos_table.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/lzma/fastpos_table.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma/fastpos_table.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder_mf.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder.o: external/xz/src/liblzma/lz/lz_encoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/lz/lz_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lz/lz_encoder.o
@@ -6960,17 +6957,20 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/vli_encoder.o: ext
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/vli_decoder.o: external/xz/src/liblzma/common/vli_decoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/vli_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/vli_decoder.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/string_conversion.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/alone_encoder.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_encoder.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/alone_decoder.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_decoder.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check/sha256.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/stream_flags_common.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_open_stdxxx.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check/crc64_fast.o: external/xz/src/liblzma/check/crc64_fast.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/check/crc64_fast.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check/crc64_fast.o
@@ -6987,11 +6987,8 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_progname.o: externa
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_physmem.o: external/xz/src/common/tuklib_physmem.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/common/tuklib_physmem.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_physmem.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_open_stdxxx.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/auto_decoder.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_mbstr_wrap.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_mbstr_width.o: external/xz/src/common/tuklib_mbstr_width.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/common/tuklib_mbstr_width.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_mbstr_width.o
@@ -7007,18 +7004,6 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_exit.o: external/xz
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_cpucores.o: external/xz/src/common/tuklib_cpucores.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/common/tuklib_cpucores.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common/tuklib_cpucores.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_encoder.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_decoder.o
-
-$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o: external/xz/src/liblzma/common/filter_buffer_encoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/filter_buffer_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/filter_buffer_encoder.o
@@ -7038,8 +7023,8 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_encoder_memus
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_encoder.o: external/xz/src/liblzma/common/easy_encoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/easy_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_encoder.o
 
-$(OBJDIR_LINUX32STATICRELEASE)/external/bzip/blocksort.o: external/bzip/blocksort.c
-	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/bzip/blocksort.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/bzip/blocksort.o
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_decoder_memusage.o
 
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o: external/xz/src/liblzma/common/easy_buffer_encoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/easy_buffer_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/easy_buffer_encoder.o
@@ -7056,6 +7041,9 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_header_encod
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_header_decoder.o: external/xz/src/liblzma/common/block_header_decoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/block_header_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_header_decoder.o
 
+$(OBJDIR_LINUX32STATICRELEASE)/external/bzip/blocksort.o: external/bzip/blocksort.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/bzip/blocksort.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/bzip/blocksort.o
+
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_encoder.o: external/xz/src/liblzma/common/block_encoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/block_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_encoder.o
 
@@ -7068,16 +7056,29 @@ $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_buffer_encod
 $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o: external/xz/src/liblzma/common/block_buffer_decoder.c
 	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/block_buffer_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/block_buffer_decoder.o
 
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/auto_decoder.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/alone_encoder.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common/alone_decoder.o
+
+$(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
+	$(CC) $(CFLAGS_LINUX32STATICRELEASE) $(INC_LINUX32STATICRELEASE) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check/sha256.o
+
 clean_linux32staticrelease: 
 	rm -f $(OBJ_LINUX32STATICRELEASE) $(OUT_LINUX32STATICRELEASE)
 	rm -rf bin/ReleaseStatic32
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/dictBuilder
-	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/src/cli
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/decompress
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/compress
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/common
+	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/src/cli
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/zstd/lib/common
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/zlib
+	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/compress
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/src/lib/hash
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/svfile/rebuild
@@ -7088,36 +7089,36 @@ clean_linux32staticrelease:
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/rebuild
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/decompress
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/src/lib/helper/compress
-	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/decompress
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/compress
+	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/src/lib/engine/patchstream/rebuild
+	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/lzma_sdk/C
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamlib
-	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/common
-	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lzfse/src
+	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/fastlzlib/fastlz
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/bzip
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/lzham/lzhamcomp
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/common
-	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma
-	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/simple
-	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/rangecoder
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lz
+	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/rangecoder
+	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/lzma
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/delta
 	rm -rf $(OBJDIR_LINUX32STATICRELEASE)/external/xz/src/liblzma/check
 
 before_debug32: 
 	test -d bin/Debug32 || mkdir -p bin/Debug32
 	test -d $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder || mkdir -p $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder
-	test -d $(OBJDIR_DEBUG32)/src/cli || mkdir -p $(OBJDIR_DEBUG32)/src/cli
 	test -d $(OBJDIR_DEBUG32)/external/zstd/lib/decompress || mkdir -p $(OBJDIR_DEBUG32)/external/zstd/lib/decompress
 	test -d $(OBJDIR_DEBUG32)/external/zstd/lib/compress || mkdir -p $(OBJDIR_DEBUG32)/external/zstd/lib/compress
 	test -d $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common || mkdir -p $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common
+	test -d $(OBJDIR_DEBUG32)/src/cli || mkdir -p $(OBJDIR_DEBUG32)/src/cli
 	test -d $(OBJDIR_DEBUG32)/external/zstd/lib/common || mkdir -p $(OBJDIR_DEBUG32)/external/zstd/lib/common
 	test -d $(OBJDIR_DEBUG32)/external/zlib || mkdir -p $(OBJDIR_DEBUG32)/external/zlib
+	test -d $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple
 	test -d $(OBJDIR_DEBUG32)/src/lib/engine/svfile/compress || mkdir -p $(OBJDIR_DEBUG32)/src/lib/engine/svfile/compress
 	test -d $(OBJDIR_DEBUG32)/src/lib/hash || mkdir -p $(OBJDIR_DEBUG32)/src/lib/hash
 	test -d $(OBJDIR_DEBUG32)/src/lib/engine/svfile/rebuild || mkdir -p $(OBJDIR_DEBUG32)/src/lib/engine/svfile/rebuild
@@ -7128,24 +7129,23 @@ before_debug32:
 	test -d $(OBJDIR_DEBUG32)/src/lib/helper/rebuild || mkdir -p $(OBJDIR_DEBUG32)/src/lib/helper/rebuild
 	test -d $(OBJDIR_DEBUG32)/src/lib/helper/decompress || mkdir -p $(OBJDIR_DEBUG32)/src/lib/helper/decompress
 	test -d $(OBJDIR_DEBUG32)/src/lib/helper/compress || mkdir -p $(OBJDIR_DEBUG32)/src/lib/helper/compress
-	test -d $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild
 	test -d $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/decompress || mkdir -p $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/decompress
 	test -d $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/compress || mkdir -p $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/compress
+	test -d $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild || mkdir -p $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild
+	test -d $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_DEBUG32)/external/lzma_sdk/C || mkdir -p $(OBJDIR_DEBUG32)/external/lzma_sdk/C
 	test -d $(OBJDIR_DEBUG32)/external/lzham/lzhamlib || mkdir -p $(OBJDIR_DEBUG32)/external/lzham/lzhamlib
-	test -d $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp || mkdir -p $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp
 	test -d $(OBJDIR_DEBUG32)/external/xz/src/common || mkdir -p $(OBJDIR_DEBUG32)/external/xz/src/common
-	test -d $(OBJDIR_DEBUG32)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_DEBUG32)/external/fastlzlib/lz4
 	test -d $(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src || mkdir -p $(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src
+	test -d $(OBJDIR_DEBUG32)/external/fastlzlib/lz4 || mkdir -p $(OBJDIR_DEBUG32)/external/fastlzlib/lz4
 	test -d $(OBJDIR_DEBUG32)/external/fastlzlib || mkdir -p $(OBJDIR_DEBUG32)/external/fastlzlib
 	test -d $(OBJDIR_DEBUG32)/external/fastlzlib/fastlz || mkdir -p $(OBJDIR_DEBUG32)/external/fastlzlib/fastlz
 	test -d $(OBJDIR_DEBUG32)/external/bzip || mkdir -p $(OBJDIR_DEBUG32)/external/bzip
 	test -d $(OBJDIR_DEBUG32)/external/lzham/lzhamcomp || mkdir -p $(OBJDIR_DEBUG32)/external/lzham/lzhamcomp
 	test -d $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common || mkdir -p $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common
-	test -d $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma
-	test -d $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple || mkdir -p $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple
-	test -d $(OBJDIR_DEBUG32)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_DEBUG32)/external/xz/src/liblzma/rangecoder
 	test -d $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lz || mkdir -p $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lz
+	test -d $(OBJDIR_DEBUG32)/external/xz/src/liblzma/rangecoder || mkdir -p $(OBJDIR_DEBUG32)/external/xz/src/liblzma/rangecoder
+	test -d $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma || mkdir -p $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma
 	test -d $(OBJDIR_DEBUG32)/external/xz/src/liblzma/delta || mkdir -p $(OBJDIR_DEBUG32)/external/xz/src/liblzma/delta
 	test -d $(OBJDIR_DEBUG32)/external/xz/src/liblzma/check || mkdir -p $(OBJDIR_DEBUG32)/external/xz/src/liblzma/check
 
@@ -7156,17 +7156,14 @@ debug32: before_debug32 out_debug32 after_debug32
 out_debug32: before_debug32 $(OBJ_DEBUG32) $(DEP_DEBUG32)
 	$(LD) $(LIBDIR_DEBUG32) -o $(OUT_DEBUG32) $(OBJ_DEBUG32)  $(LDFLAGS_DEBUG32) $(LIB_DEBUG32)
 
-$(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o
-
 $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/zdict.o: external/zstd/lib/dictBuilder/zdict.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/dictBuilder/zdict.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/zdict.o
 
 $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/fastcover.o: external/zstd/lib/dictBuilder/fastcover.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/dictBuilder/fastcover.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/fastcover.o
 
-$(OBJDIR_DEBUG32)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/cli/DfsCdLin.c -o $(OBJDIR_DEBUG32)/src/cli/DfsCdLin.o
+$(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o: external/zstd/lib/dictBuilder/divsufsort.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/dictBuilder/divsufsort.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/divsufsort.o
 
 $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/cover.o: external/zstd/lib/dictBuilder/cover.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/dictBuilder/cover.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder/cover.o
@@ -7189,11 +7186,11 @@ $(OBJDIR_DEBUG32)/external/zstd/lib/decompress/huf_decompress.o: external/zstd/l
 $(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstdmt_compress.o: external/zstd/lib/compress/zstdmt_compress.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/compress/zstdmt_compress.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstdmt_compress.o
 
-$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolPosix.o
+$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_preSplit.o
 
-$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsTool.o
+$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_opt.o
 
 $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/compress_store.o: src/lib/engine/patchstream/common/compress_store.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/common/compress_store.c -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/compress_store.o
@@ -7203,9 +7200,6 @@ $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/abstractDecompress.o: src/li
 
 $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o: src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp
 	$(CXX) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/common/DfsToolsPosixCPP.cpp -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/DfsToolsPosixCPP.o
-
-$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_preSplit.o: external/zstd/lib/compress/zstd_preSplit.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/compress/zstd_preSplit.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_preSplit.o
 
 $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/DfsIoMemMutex.o: src/lib/engine/patchstream/common/DfsIoMemMutex.cpp
 	$(CXX) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/common/DfsIoMemMutex.cpp -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/DfsIoMemMutex.o
@@ -7228,11 +7222,8 @@ $(OBJDIR_DEBUG32)/src/cli/RawCompress.o: src/cli/RawCompress.c
 $(OBJDIR_DEBUG32)/src/cli/DifstrmMainPosix.o: src/cli/DifstrmMainPosix.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/cli/DifstrmMainPosix.c -o $(OBJDIR_DEBUG32)/src/cli/DifstrmMainPosix.o
 
-$(OBJDIR_DEBUG32)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/common/xxhash.o
-
-$(OBJDIR_DEBUG32)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/common/threading.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/common/threading.o
+$(OBJDIR_DEBUG32)/src/cli/DfsCdLin.o: src/cli/DfsCdLin.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/cli/DfsCdLin.c -o $(OBJDIR_DEBUG32)/src/cli/DfsCdLin.o
 
 $(OBJDIR_DEBUG32)/external/zstd/lib/common/pool.o: external/zstd/lib/common/pool.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/common/pool.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/common/pool.o
@@ -7246,11 +7237,11 @@ $(OBJDIR_DEBUG32)/external/zstd/lib/common/error_private.o: external/zstd/lib/co
 $(OBJDIR_DEBUG32)/external/zstd/lib/common/entropy_common.o: external/zstd/lib/common/entropy_common.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/common/entropy_common.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/common/entropy_common.o
 
-$(OBJDIR_DEBUG32)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/common/zstd_common.o
-
 $(OBJDIR_DEBUG32)/external/zstd/lib/common/debug.o: external/zstd/lib/common/debug.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/common/debug.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/common/debug.o
+
+$(OBJDIR_DEBUG32)/external/zstd/lib/common/threading.o: external/zstd/lib/common/threading.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/common/threading.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/common/threading.o
 
 $(OBJDIR_DEBUG32)/external/zlib/zutil.o: external/zlib/zutil.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zlib/zutil.c -o $(OBJDIR_DEBUG32)/external/zlib/zutil.o
@@ -7276,8 +7267,20 @@ $(OBJDIR_DEBUG32)/external/zlib/deflate.o: external/zlib/deflate.c
 $(OBJDIR_DEBUG32)/external/zlib/crc32.o: external/zlib/crc32.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zlib/crc32.c -o $(OBJDIR_DEBUG32)/external/zlib/crc32.o
 
-$(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_opt.o: external/zstd/lib/compress/zstd_opt.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/compress/zstd_opt.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_opt.o
+$(OBJDIR_DEBUG32)/external/zlib/adler32.o: external/zlib/adler32.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zlib/adler32.c -o $(OBJDIR_DEBUG32)/external/zlib/adler32.o
+
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/x86.o
+
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/sparc.o
+
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_encoder.o
+
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_decoder.o
 
 $(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_ldm.o: external/zstd/lib/compress/zstd_ldm.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/compress/zstd_ldm.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_ldm.o
@@ -7293,9 +7296,6 @@ $(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_double_fast.o: external/zstd/l
 
 $(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_compress_superblock.o: external/zstd/lib/compress/zstd_compress_superblock.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/compress/zstd_compress_superblock.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_compress_superblock.o
-
-$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
-	$(CXX) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolWinRT.o
 
 $(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_compress_sequences.o: external/zstd/lib/compress/zstd_compress_sequences.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/compress/zstd_compress_sequences.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/compress/zstd_compress_sequences.o
@@ -7314,6 +7314,12 @@ $(OBJDIR_DEBUG32)/external/zstd/lib/compress/hist.o: external/zstd/lib/compress/
 
 $(OBJDIR_DEBUG32)/external/zstd/lib/compress/fse_compress.o: external/zstd/lib/compress/fse_compress.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/compress/fse_compress.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/compress/fse_compress.o
+
+$(OBJDIR_DEBUG32)/external/zstd/lib/common/zstd_common.o: external/zstd/lib/common/zstd_common.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/common/zstd_common.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/common/zstd_common.o
+
+$(OBJDIR_DEBUG32)/external/zstd/lib/common/xxhash.o: external/zstd/lib/common/xxhash.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zstd/lib/common/xxhash.c -o $(OBJDIR_DEBUG32)/external/zstd/lib/common/xxhash.o
 
 $(OBJDIR_DEBUG32)/src/lib/engine/svfile/compress/DfsWrSet.o: src/lib/engine/svfile/compress/DfsWrSet.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/svfile/compress/DfsWrSet.c -o $(OBJDIR_DEBUG32)/src/lib/engine/svfile/compress/DfsWrSet.o
@@ -7354,6 +7360,9 @@ $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/FileRefCounter.o: src/lib/engine/
 $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/FileNameIndexer.o: src/lib/engine/svfile/common/FileNameIndexer.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/svfile/common/FileNameIndexer.c -o $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/FileNameIndexer.o
 
+$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DirSet.o
+
 $(OBJDIR_DEBUG32)/src/misc/minizip/zip.o: src/misc/minizip/zip.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/misc/minizip/zip.c -o $(OBJDIR_DEBUG32)/src/misc/minizip/zip.o
 
@@ -7369,9 +7378,6 @@ $(OBJDIR_DEBUG32)/src/misc/lzma_sdk_crc_and_crc64_init.o: src/misc/lzma_sdk_crc_
 $(OBJDIR_DEBUG32)/src/lib/helper/rebuild/ReMixHelper.o: src/lib/helper/rebuild/ReMixHelper.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/helper/rebuild/ReMixHelper.c -o $(OBJDIR_DEBUG32)/src/lib/helper/rebuild/ReMixHelper.o
 
-$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DirSet.o: src/lib/engine/svfile/common/DirSet.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/svfile/common/DirSet.c -o $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DirSet.o
-
 $(OBJDIR_DEBUG32)/src/lib/helper/decompress/ExtractHelper.o: src/lib/helper/decompress/ExtractHelper.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/helper/decompress/ExtractHelper.c -o $(OBJDIR_DEBUG32)/src/lib/helper/decompress/ExtractHelper.o
 
@@ -7383,9 +7389,6 @@ $(OBJDIR_DEBUG32)/src/lib/hash/sha256_from_openssl.o: src/lib/hash/sha256_from_o
 
 $(OBJDIR_DEBUG32)/src/lib/hash/sha1dgst.o: src/lib/hash/sha1dgst.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/hash/sha1dgst.c -o $(OBJDIR_DEBUG32)/src/lib/hash/sha1dgst.o
-
-$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild/RamDifTl.o
 
 $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/decompress/apldifst.o: src/lib/engine/patchstream/decompress/apldifst.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/decompress/apldifst.c -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/decompress/apldifst.o
@@ -7423,8 +7426,17 @@ $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/difstool.o: src/lib/engine/p
 $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolw.o: src/lib/engine/patchstream/common/dfsToolw.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/common/dfsToolw.c -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolw.o
 
-$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMtStr.o
+$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolWinRT.o: src/lib/engine/patchstream/common/dfsToolWinRT.cpp
+	$(CXX) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/common/dfsToolWinRT.cpp -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolWinRT.o
+
+$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolPosix.o: src/lib/engine/patchstream/common/dfsToolPosix.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/common/dfsToolPosix.c -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsToolPosix.o
+
+$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsTool.o: src/lib/engine/patchstream/common/dfsTool.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/common/dfsTool.c -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common/dfsTool.o
+
+$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMFile.o
 
 $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsTagMg.o: src/lib/engine/svfile/common/DfsTagMg.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/svfile/common/DfsTagMg.c -o $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsTagMg.o
@@ -7438,14 +7450,14 @@ $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsTagBlockFloatEnd.o: src/lib/en
 $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsSet.o: src/lib/engine/svfile/common/DfsSet.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/svfile/common/DfsSet.c -o $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsSet.o
 
-$(OBJDIR_DEBUG32)/external/zlib/adler32.o: external/zlib/adler32.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/zlib/adler32.c -o $(OBJDIR_DEBUG32)/external/zlib/adler32.o
+$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMtStr.o: src/lib/engine/svfile/common/DfsMtStr.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/svfile/common/DfsMtStr.c -o $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMtStr.o
 
 $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMTool.o: src/lib/engine/svfile/common/DfsMTool.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/svfile/common/DfsMTool.c -o $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMTool.o
 
-$(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMFile.o: src/lib/engine/svfile/common/DfsMFile.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/svfile/common/DfsMFile.c -o $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsMFile.o
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_coder.o
 
 $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsIntfWr.o: src/lib/engine/svfile/common/DfsIntfWr.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/svfile/common/DfsIntfWr.c -o $(OBJDIR_DEBUG32)/src/lib/engine/svfile/common/DfsIntfWr.o
@@ -7461,6 +7473,18 @@ $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild/RamDifWk.o: src/lib/engine/
 
 $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild/RamDifWS.o: src/lib/engine/patchstream/rebuild/RamDifWS.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/rebuild/RamDifWS.c -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild/RamDifWS.o
+
+$(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild/RamDifTl.o: src/lib/engine/patchstream/rebuild/RamDifTl.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c src/lib/engine/patchstream/rebuild/RamDifTl.c -o $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild/RamDifTl.o
+
+$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
+	$(CXX) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_vector.o
+
+$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Alloc.o
+
+$(OBJDIR_DEBUG32)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/7zStream.o
 
 $(OBJDIR_DEBUG32)/external/lzma_sdk/C/7zFile.o: external/lzma_sdk/C/7zFile.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/7zFile.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/7zFile.o
@@ -7492,11 +7516,8 @@ $(OBJDIR_DEBUG32)/external/lzham/lzhamlib/lzham_lib.o: external/lzham/lzhamlib/l
 $(OBJDIR_DEBUG32)/external/lzham/lzhamlib/lzham_decomplib.o: external/lzham/lzhamlib/lzham_decomplib.cpp
 	$(CXX) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzham/lzhamlib/lzham_decomplib.cpp -o $(OBJDIR_DEBUG32)/external/lzham/lzhamlib/lzham_decomplib.o
 
-$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_vector.o: external/lzham/lzhamdecomp/lzham_vector.cpp
-	$(CXX) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzham/lzhamdecomp/lzham_vector.cpp -o $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_vector.o
-
-$(OBJDIR_DEBUG32)/external/lzma_sdk/C/7zStream.o: external/lzma_sdk/C/7zStream.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/7zStream.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/7zStream.o
+$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Bcj2.o
 
 $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_timer.o: external/lzham/lzhamdecomp/lzham_timer.cpp
 	$(CXX) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzham/lzhamdecomp/lzham_timer.cpp -o $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_timer.o
@@ -7513,8 +7534,8 @@ $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_platform.o: external/lzham/lz
 $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_mem.o: external/lzham/lzhamdecomp/lzham_mem.cpp
 	$(CXX) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzham/lzhamdecomp/lzham_mem.cpp -o $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_mem.o
 
-$(OBJDIR_DEBUG32)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/LzmaDec.o
+$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Ppmd7.o
 
 $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_cgroup.o: external/xz/src/common/tuklib_cgroup.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/common/tuklib_cgroup.c -o $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_cgroup.o
@@ -7543,14 +7564,11 @@ $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Ppmd7Enc.o: external/lzma_sdk/C/Ppmd7Enc.c
 $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Ppmd7Dec.o: external/lzma_sdk/C/Ppmd7Dec.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/Ppmd7Dec.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Ppmd7Dec.o
 
-$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Ppmd7.o: external/lzma_sdk/C/Ppmd7.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/Ppmd7.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Ppmd7.o
-
 $(OBJDIR_DEBUG32)/external/lzma_sdk/C/LzmaEnc.o: external/lzma_sdk/C/LzmaEnc.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/LzmaEnc.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/LzmaEnc.o
 
-$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
-	$(CXX) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+$(OBJDIR_DEBUG32)/external/lzma_sdk/C/LzmaDec.o: external/lzma_sdk/C/LzmaDec.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/LzmaDec.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/LzmaDec.o
 
 $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Lzma86Dec.o: external/lzma_sdk/C/Lzma86Dec.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/Lzma86Dec.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Lzma86Dec.o
@@ -7582,15 +7600,6 @@ $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Bra86.o: external/lzma_sdk/C/Bra86.c
 $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Bra.o: external/lzma_sdk/C/Bra.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/Bra.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Bra.o
 
-$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Bcj2.o: external/lzma_sdk/C/Bcj2.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/Bcj2.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Bcj2.o
-
-$(OBJDIR_DEBUG32)/external/lzma_sdk/C/Alloc.o: external/lzma_sdk/C/Alloc.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzma_sdk/C/Alloc.c -o $(OBJDIR_DEBUG32)/external/lzma_sdk/C/Alloc.o
-
-$(OBJDIR_DEBUG32)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_DEBUG32)/external/fastlzlib/lz4/xxhash.o
-
 $(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src/lzvn_encode_base.o: external/fastlzlib/lzfse/src/lzvn_encode_base.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/fastlzlib/lzfse/src/lzvn_encode_base.c -o $(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src/lzvn_encode_base.o
 
@@ -7611,6 +7620,9 @@ $(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src/lzfse_decode_base.o: external/fas
 
 $(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src/lzfse_decode.o: external/fastlzlib/lzfse/src/lzfse_decode.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/fastlzlib/lzfse/src/lzfse_decode.c -o $(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src/lzfse_decode.o
+
+$(OBJDIR_DEBUG32)/external/fastlzlib/lz4/xxhash.o: external/fastlzlib/lz4/xxhash.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/fastlzlib/lz4/xxhash.c -o $(OBJDIR_DEBUG32)/external/fastlzlib/lz4/xxhash.o
 
 $(OBJDIR_DEBUG32)/external/fastlzlib/lz4/lz4hc.o: external/fastlzlib/lz4/lz4hc.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/fastlzlib/lz4/lz4hc.c -o $(OBJDIR_DEBUG32)/external/fastlzlib/lz4/lz4hc.o
@@ -7645,6 +7657,9 @@ $(OBJDIR_DEBUG32)/external/bzip/compress.o: external/bzip/compress.c
 $(OBJDIR_DEBUG32)/external/bzip/bzlib.o: external/bzip/bzlib.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/bzip/bzlib.c -o $(OBJDIR_DEBUG32)/external/bzip/bzlib.o
 
+$(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o: external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp
+	$(CXX) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzham/lzhamdecomp/lzham_lzdecompbase.cpp -o $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_lzdecompbase.o
+
 $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_lzdecomp.o: external/lzham/lzhamdecomp/lzham_lzdecomp.cpp
 	$(CXX) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzham/lzhamdecomp/lzham_lzdecomp.cpp -o $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp/lzham_lzdecomp.o
 
@@ -7675,21 +7690,6 @@ $(OBJDIR_DEBUG32)/external/lzham/lzhamcomp/lzham_lzcomp.o: external/lzham/lzhamc
 $(OBJDIR_DEBUG32)/external/lzham/lzhamcomp/lzham_lzbase.o: external/lzham/lzhamcomp/lzham_lzbase.cpp
 	$(CXX) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/lzham/lzhamcomp/lzham_lzbase.cpp -o $(OBJDIR_DEBUG32)/external/lzham/lzhamcomp/lzham_lzbase.o
 
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/microlzma_decoder.o
-
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_encoder.o
-
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_decoder.o
-
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_common.o
-
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_encoder_mt.o
-
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_encoder.o: external/xz/src/liblzma/common/stream_encoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/stream_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_encoder.o
 
@@ -7711,14 +7711,17 @@ $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/outqueue.o: external/xz/src/lib
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/microlzma_encoder.o: external/xz/src/liblzma/common/microlzma_encoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/microlzma_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/microlzma_encoder.o
 
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/string_conversion.o
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/microlzma_decoder.o: external/xz/src/liblzma/common/microlzma_decoder.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/microlzma_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/microlzma_decoder.o
 
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/lzip_decoder.o: external/xz/src/liblzma/common/lzip_decoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/lzip_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/lzip_decoder.o
 
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/index_hash.o: external/xz/src/liblzma/common/index_hash.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/index_hash.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/index_hash.o
+
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_encoder_mt.o: external/xz/src/liblzma/common/stream_encoder_mt.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/stream_encoder_mt.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_encoder_mt.o
 
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/index_encoder.o: external/xz/src/liblzma/common/index_encoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/index_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/index_encoder.o
@@ -7738,23 +7741,17 @@ $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/hardware_cputhreads.o: external
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_flags_encoder.o: external/xz/src/liblzma/common/filter_flags_encoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/filter_flags_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_flags_encoder.o
 
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_encoder.o
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_flags_decoder.o
 
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/x86.o: external/xz/src/liblzma/simple/x86.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/simple/x86.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/x86.o
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_encoder.o
 
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/sparc.o: external/xz/src/liblzma/simple/sparc.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/simple/sparc.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/sparc.o
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_decoder.o
 
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_encoder.o: external/xz/src/liblzma/simple/simple_encoder.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/simple/simple_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_encoder.o
-
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_decoder.o: external/xz/src/liblzma/simple/simple_decoder.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/simple/simple_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_decoder.o
-
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_coder.o: external/xz/src/liblzma/simple/simple_coder.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/simple/simple_coder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/simple_coder.o
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lz/lz_encoder_mf.o
 
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/powerpc.o: external/xz/src/liblzma/simple/powerpc.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/simple/powerpc.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple/powerpc.o
@@ -7783,8 +7780,8 @@ $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_normal.o: ex
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o: external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_encoder_optimum_fast.o
 
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_flags_decoder.o: external/xz/src/liblzma/common/filter_flags_decoder.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/filter_flags_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_flags_decoder.o
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_encoder.o: external/xz/src/liblzma/lzma/lzma_encoder.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/lzma/lzma_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_encoder.o
 
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_decoder.o: external/xz/src/liblzma/lzma/lzma_decoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/lzma/lzma_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma_decoder.o
@@ -7798,8 +7795,8 @@ $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/lzma2_decoder.o: external/xz/src/
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/fastpos_table.o: external/xz/src/liblzma/lzma/fastpos_table.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/lzma/fastpos_table.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma/fastpos_table.o
 
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/lz/lz_encoder_mf.o: external/xz/src/liblzma/lz/lz_encoder_mf.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/lz/lz_encoder_mf.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lz/lz_encoder_mf.o
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lz/lz_encoder.o: external/xz/src/liblzma/lz/lz_encoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/lz/lz_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lz/lz_encoder.o
@@ -7825,17 +7822,20 @@ $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/vli_encoder.o: external/xz/src/
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/vli_decoder.o: external/xz/src/liblzma/common/vli_decoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/vli_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/vli_decoder.o
 
-$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_mbstr_wrap.o
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/string_conversion.o: external/xz/src/liblzma/common/string_conversion.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/string_conversion.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/string_conversion.o
 
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/alone_encoder.o
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_encoder.o: external/xz/src/liblzma/common/stream_flags_encoder.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/stream_flags_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_encoder.o
 
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/alone_decoder.o
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_decoder.o: external/xz/src/liblzma/common/stream_flags_decoder.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/stream_flags_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_decoder.o
 
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/check/sha256.o
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_common.o: external/xz/src/liblzma/common/stream_flags_common.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/stream_flags_common.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/stream_flags_common.o
+
+$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_open_stdxxx.o
 
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/check/crc64_fast.o: external/xz/src/liblzma/check/crc64_fast.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/check/crc64_fast.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/check/crc64_fast.o
@@ -7852,11 +7852,8 @@ $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_progname.o: external/xz/src/comm
 $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_physmem.o: external/xz/src/common/tuklib_physmem.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/common/tuklib_physmem.c -o $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_physmem.o
 
-$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_open_stdxxx.o: external/xz/src/common/tuklib_open_stdxxx.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/common/tuklib_open_stdxxx.c -o $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_open_stdxxx.o
-
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/auto_decoder.o
+$(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_mbstr_wrap.o: external/xz/src/common/tuklib_mbstr_wrap.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/common/tuklib_mbstr_wrap.c -o $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_mbstr_wrap.o
 
 $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_mbstr_width.o: external/xz/src/common/tuklib_mbstr_width.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/common/tuklib_mbstr_width.c -o $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_mbstr_width.o
@@ -7872,18 +7869,6 @@ $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_exit.o: external/xz/src/common/t
 
 $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_cpucores.o: external/xz/src/common/tuklib_cpucores.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/common/tuklib_cpucores.c -o $(OBJDIR_DEBUG32)/external/xz/src/common/tuklib_cpucores.o
-
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_decoder_memusage.o
-
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_encoder.o: external/xz/src/liblzma/common/filter_encoder.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/filter_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_encoder.o
-
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_decoder.o: external/xz/src/liblzma/common/filter_decoder.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/filter_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_decoder.o
-
-$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_common.o: external/xz/src/liblzma/common/filter_common.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/filter_common.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_common.o
 
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_buffer_encoder.o: external/xz/src/liblzma/common/filter_buffer_encoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/filter_buffer_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/filter_buffer_encoder.o
@@ -7903,8 +7888,8 @@ $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_encoder_memusage.o: extern
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_encoder.o: external/xz/src/liblzma/common/easy_encoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/easy_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_encoder.o
 
-$(OBJDIR_DEBUG32)/external/bzip/blocksort.o: external/bzip/blocksort.c
-	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/bzip/blocksort.c -o $(OBJDIR_DEBUG32)/external/bzip/blocksort.o
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_decoder_memusage.o: external/xz/src/liblzma/common/easy_decoder_memusage.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/easy_decoder_memusage.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_decoder_memusage.o
 
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_buffer_encoder.o: external/xz/src/liblzma/common/easy_buffer_encoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/easy_buffer_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/easy_buffer_encoder.o
@@ -7921,6 +7906,9 @@ $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_header_encoder.o: externa
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_header_decoder.o: external/xz/src/liblzma/common/block_header_decoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/block_header_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_header_decoder.o
 
+$(OBJDIR_DEBUG32)/external/bzip/blocksort.o: external/bzip/blocksort.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/bzip/blocksort.c -o $(OBJDIR_DEBUG32)/external/bzip/blocksort.o
+
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_encoder.o: external/xz/src/liblzma/common/block_encoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/block_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_encoder.o
 
@@ -7933,16 +7921,29 @@ $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_buffer_encoder.o: externa
 $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_buffer_decoder.o: external/xz/src/liblzma/common/block_buffer_decoder.c
 	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/block_buffer_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/block_buffer_decoder.o
 
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/auto_decoder.o: external/xz/src/liblzma/common/auto_decoder.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/auto_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/auto_decoder.o
+
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/alone_encoder.o: external/xz/src/liblzma/common/alone_encoder.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/alone_encoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/alone_encoder.o
+
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/alone_decoder.o: external/xz/src/liblzma/common/alone_decoder.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/common/alone_decoder.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common/alone_decoder.o
+
+$(OBJDIR_DEBUG32)/external/xz/src/liblzma/check/sha256.o: external/xz/src/liblzma/check/sha256.c
+	$(CC) $(CFLAGS_DEBUG32) $(INC_DEBUG32) -c external/xz/src/liblzma/check/sha256.c -o $(OBJDIR_DEBUG32)/external/xz/src/liblzma/check/sha256.o
+
 clean_debug32: 
 	rm -f $(OBJ_DEBUG32) $(OUT_DEBUG32)
 	rm -rf bin/Debug32
 	rm -rf $(OBJDIR_DEBUG32)/external/zstd/lib/dictBuilder
-	rm -rf $(OBJDIR_DEBUG32)/src/cli
 	rm -rf $(OBJDIR_DEBUG32)/external/zstd/lib/decompress
 	rm -rf $(OBJDIR_DEBUG32)/external/zstd/lib/compress
 	rm -rf $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/common
+	rm -rf $(OBJDIR_DEBUG32)/src/cli
 	rm -rf $(OBJDIR_DEBUG32)/external/zstd/lib/common
 	rm -rf $(OBJDIR_DEBUG32)/external/zlib
+	rm -rf $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple
 	rm -rf $(OBJDIR_DEBUG32)/src/lib/engine/svfile/compress
 	rm -rf $(OBJDIR_DEBUG32)/src/lib/hash
 	rm -rf $(OBJDIR_DEBUG32)/src/lib/engine/svfile/rebuild
@@ -7953,24 +7954,23 @@ clean_debug32:
 	rm -rf $(OBJDIR_DEBUG32)/src/lib/helper/rebuild
 	rm -rf $(OBJDIR_DEBUG32)/src/lib/helper/decompress
 	rm -rf $(OBJDIR_DEBUG32)/src/lib/helper/compress
-	rm -rf $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild
 	rm -rf $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/decompress
 	rm -rf $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/compress
+	rm -rf $(OBJDIR_DEBUG32)/src/lib/engine/patchstream/rebuild
+	rm -rf $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_DEBUG32)/external/lzma_sdk/C
 	rm -rf $(OBJDIR_DEBUG32)/external/lzham/lzhamlib
-	rm -rf $(OBJDIR_DEBUG32)/external/lzham/lzhamdecomp
 	rm -rf $(OBJDIR_DEBUG32)/external/xz/src/common
-	rm -rf $(OBJDIR_DEBUG32)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_DEBUG32)/external/fastlzlib/lzfse/src
+	rm -rf $(OBJDIR_DEBUG32)/external/fastlzlib/lz4
 	rm -rf $(OBJDIR_DEBUG32)/external/fastlzlib
 	rm -rf $(OBJDIR_DEBUG32)/external/fastlzlib/fastlz
 	rm -rf $(OBJDIR_DEBUG32)/external/bzip
 	rm -rf $(OBJDIR_DEBUG32)/external/lzham/lzhamcomp
 	rm -rf $(OBJDIR_DEBUG32)/external/xz/src/liblzma/common
-	rm -rf $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma
-	rm -rf $(OBJDIR_DEBUG32)/external/xz/src/liblzma/simple
-	rm -rf $(OBJDIR_DEBUG32)/external/xz/src/liblzma/rangecoder
 	rm -rf $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lz
+	rm -rf $(OBJDIR_DEBUG32)/external/xz/src/liblzma/rangecoder
+	rm -rf $(OBJDIR_DEBUG32)/external/xz/src/liblzma/lzma
 	rm -rf $(OBJDIR_DEBUG32)/external/xz/src/liblzma/delta
 	rm -rf $(OBJDIR_DEBUG32)/external/xz/src/liblzma/check
 
