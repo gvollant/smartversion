@@ -872,7 +872,7 @@ int SVFAPI ApplyMonofilePatchMemoryToMemoryEx2(const char* base, int base_only_d
 			}
 			else
 			{
-			    dataBuf = (void*)malloc(return_size);
+			    dataBuf = (void*)DfsMalloc(return_size);
 			}
 		}
 		if (dataBuf != NULL)
