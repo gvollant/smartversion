@@ -1,0 +1,14 @@
+// Microsoft Visual C++ generated resource script.
+//
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// RT_MANIFEST
+//
+#ifndef RT_MANIFEST
+#define RT_MANIFEST                        24
+#define CREATEPROCESS_MANIFEST_RESOURCE_ID  1
+#endif
+
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "manifest.txt"
