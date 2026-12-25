@@ -53,16 +53,7 @@ DRPFIL_DROPCP           CURSOR                  "DF_DROPC.CUR"
 #endif
 
 
-#ifdef WINX64
-CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "manifestx64.txt"
-#else
-#ifdef WINIA64
-CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "manifestia64.txt"
-#else
-// 32 bits
 CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "manifest.txt"
-#endif
-#endif
 
 
 /////////////////////////////////////////////////////////////////////////////
