@@ -3151,7 +3151,7 @@ HBITMAP LoadBitmapResMutltiTrans(IN HINSTANCE hInstance,IN LPCTSTR lpBitmapName,
 						DWORD dwGreenMask=((BITMAPV4HEADER*)(&(lpBmiRead->bmiHeader)))->bV4GreenMask;
 						DWORD dwAlphaMask=((BITMAPV4HEADER*)(&(lpBmiRead->bmiHeader)))->bV4AlphaMask;
 
-			
+
                         rgbQuadOld.rgbBlue = 0;
                         rgbQuadOld.rgbGreen = 0;
                         rgbQuadOld.rgbRed = 0;
@@ -3176,10 +3176,10 @@ HBITMAP LoadBitmapResMutltiTrans(IN HINSTANCE hInstance,IN LPCTSTR lpBitmapName,
 						if (rgbQuadOld.rgbReserved!=0)
 							rgbQuadOld.rgbReserved+=0;
 						rgbQuadOld.rgbReserved=240;
-			
+
 						*/
 						//rgbQuadOld = *(RGBQUAD*)lpPosBmpRead;
-			
+
 						if ((rgbQuadOld.rgbReserved!=0) &&  (rgbQuadOld.rgbReserved!=0xff))
 							rgbQuadOld.rgbReserved+=0;
 						rgbQuadOld.rgbReserved=0xff;
@@ -3188,7 +3188,7 @@ HBITMAP LoadBitmapResMutltiTrans(IN HINSTANCE hInstance,IN LPCTSTR lpBitmapName,
                     if (dwSizePixelRead==4)
 					{
                         rgbQuadOld = *(RGBQUAD*)lpPosBmpRead;
-			
+
 						if ((rgbQuadOld.rgbReserved!=0) &&  (rgbQuadOld.rgbReserved!=0xff))
 							rgbQuadOld.rgbReserved+=0;
 					}
