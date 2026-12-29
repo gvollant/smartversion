@@ -846,15 +846,13 @@ void ClearXZEmbeddedDecompressStream(xz_embedded_stream_t* strm)
 int xz_embedded_abstract_decompress(struct abs_stream_s* strm,int flush)
 {
     enum xz_ret xzret;
-    dfuLong64 previousTotalIn,previousTotalOut;
     union_native_stream* native_stream = (union_native_stream*)strm->p_native_stream;
+    (void)flush;
 
-    previousTotalIn = (strm->total_in - strm->size_prefix);
     native_stream->xz_embedded_stream.buf.in = (const unsigned char*)strm->next_in;
     native_stream->xz_embedded_stream.buf.in_pos = 0;
     native_stream->xz_embedded_stream.buf.in_size = strm->avail_in;
 
-    previousTotalOut = (size_t)strm->total_out;
     native_stream->xz_embedded_stream.buf.out = strm->next_out;
     native_stream->xz_embedded_stream.buf.out_pos = 0;
     native_stream->xz_embedded_stream.buf.out_size = strm->avail_out;
